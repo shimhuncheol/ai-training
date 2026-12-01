@@ -11,6 +11,10 @@
 
 // 시트 주소의 /d/ 와 /edit 사이 값. 시트에서 직접 Apps Script를 열었다면 비워 두어도 됩니다.
 const SHEET_ID = '1gl0ywtK0Cpare6lKb1jD4s0V5wCTBbziixicV8SJuek';
+// 회차(session)별로 다른 시트에 모읍니다. 목록에 없는 회차는 위 SHEET_ID 로 갑니다.
+const SESSION_SHEETS = {
+  teacher: '1nfazKUIj9_vVrPrj1hnHxSA4cOr-6EoAFKRcPC5-KPM'  // 교사용 연수
+};
 const QUIZ_SHEET = '퀴즈기록';
 const TASK_SHEET = '해볼업무';
 
@@ -20,7 +24,7 @@ function doPost(e) {
   try {
     const d = JSON.parse(e.postData.contents);
     const isTask = d.type === 'task';
-    const sh = sheet_(isTask ? TASK_SHEET : QUIZ_SHEET);
+    const sh = sheet_(isTask ? TASK_SHEET : QUIZ_SHEET, d.session);
     const who = String(d.name || '이름 없음').slice(0, 40);
     if (isTask) {
       sh.appendRow([new Date(), who, String(d.text || '').slice(0, 1000), d.session || '']);
@@ -37,7 +41,7 @@ function doPost(e) {
 function doGet(e) {
   const session = (e && e.parameter && e.parameter.session) || '';
   const read = n => {
-    const sh = book_().getSheetByName(n);
+    const sh = book_(session).getSheetByName(n);
     if (!sh || sh.getLastRow() < 2) return [];
     return sh.getRange(2, 1, sh.getLastRow() - 1, sh.getLastColumn()).getValues().filter(r => r[1] !== '');
   };
@@ -51,10 +55,10 @@ function doGet(e) {
 }
 
 // ▶ 리허설용: 가상 참여자 8명의 답을 넣어 점수판이 채워지는 모습을 미리 봅니다.
-function 시연데이터넣기() {
-  const sh = sheet_(QUIZ_SHEET);
+function 시연데이터넣기(session) {
+  const sh = sheet_(QUIZ_SHEET, session);
   const answer = ['O', 'X', 'X', 'O', 'O'];
-  const names = ['가온초 교감', '나래초 교감', '다솜초 교장', '라온초 교감', '마루초 교감', '바다초 교장', '사랑초 교감', '아름초 교감'];
+  const names = ['가온초', '나래초', '다솜초', '라온초', '마루초', '바다초', '사랑초', '아름초'];
   names.forEach((n, i) => {
     for (let q = 1; q <= 5; q++) {
       const ok = Math.random() < 0.55 + i * 0.05;
@@ -65,15 +69,19 @@ function 시연데이터넣기() {
 }
 
 // ▶ 연수 시작 전: 퀴즈기록과 해볼업무를 모두 지웁니다. (점수판은 자동으로 비워져요)
-function 기록지우기() {
+function 기록지우기(session) {
   [QUIZ_SHEET, TASK_SHEET].forEach(n => {
-    const sh = sheet_(n);
+    const sh = sheet_(n, session);
     if (sh.getLastRow() > 1) sh.getRange(2, 1, sh.getLastRow() - 1, sh.getLastColumn()).clearContent();
   });
 }
 
-function sheet_(name) {
-  const ss = book_();
+// ▶ 교사용 연수 시트에서 리허설·초기화
+function 교사용_시연데이터넣기() { 시연데이터넣기('teacher'); }
+function 교사용_기록지우기() { 기록지우기('teacher'); }
+
+function sheet_(name, session) {
+  const ss = book_(session);
   let sh = ss.getSheetByName(name);
   if (!sh) {
     sh = ss.insertSheet(name);
@@ -84,8 +92,9 @@ function sheet_(name) {
   return sh;
 }
 
-function book_() {
-  return SHEET_ID ? SpreadsheetApp.openById(SHEET_ID) : SpreadsheetApp.getActiveSpreadsheet();
+function book_(session) {
+  const id = SESSION_SHEETS[session] || SHEET_ID;
+  return id ? SpreadsheetApp.openById(id) : SpreadsheetApp.getActiveSpreadsheet();
 }
 
 function out_(o) {
