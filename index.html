@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI 업무 실습 · 교사용</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic+Coding:wght@400;700&family=Nanum+Myeongjo:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE work: 관리자 연수용 16:9 발표 겸 실습 화면
    IDEA 대화형 AI 채팅 화면: 왼쪽 사이드바가 목차, 프롬프트는 회색 말풍선, 결과는 답변처럼
@@ -380,6 +380,37 @@ button:focus-visible,.pill:focus-visible{outline:3px solid var(--ok);outline-off
 .composer:hover{box-shadow:0 10px 30px rgba(0,0,0,.10)}
 .club .qr:hover,.qr:hover svg{cursor:zoom-in}
 }
+
+/* K-에듀파인 화면 맞춤 (사진 기준) */
+.ef-rt{display:flex;flex-direction:column;align-items:stretch;gap:12px;margin-bottom:0}
+.ef-btns{display:flex;justify-content:flex-end;gap:6px;height:24px}
+.ef-btns .ef-copy{margin:0;padding:4px 10px;font-size:13px;border-radius:2px;background:#2e8b2e}
+.ef-rt .ef-tab{flex-basis:auto}
+.ef-l{padding-top:36px}
+.ef-tab{border-bottom:2px solid #1f3654}
+.ef-tab span.on{padding:7px 18px}
+.ef-h .ib{display:grid;place-items:center;width:32px;height:22px}
+.ef .fld.cal{display:inline-block;width:150px;height:18px;border:1px solid #c9cfd6;vertical-align:-4px;background:#fff linear-gradient(90deg,transparent calc(100% - 22px),#eef3fb 0)}
+.hpg{max-width:none;margin:0;padding:34px 40px 40px 60px;font:17px/2.05 "굴림체","GulimChe","굴림","Gulim","Nanum Gothic Coding",monospace;letter-spacing:.04em;color:#111;box-shadow:none;border-left:1px solid #c3c9cf}
+.hc{padding:0 0 0 22px;background:#cfd4da}
+.hpg .org{font-size:28px;letter-spacing:.02em}
+.hpg .i1{padding-left:1.4em}.hpg .i2{padding-left:2.4em}
+.hpg .ht.ys{font-size:16px;line-height:1.35;border-collapse:collapse}
+.hpg .ht.ys th,.hpg .ht.ys td{background:#fff2c8;border:1.5px solid #111;padding:4px 6px}
+.hpg .ht.ys th{font-weight:400;font-size:17px;padding:2px 6px}
+.hpg .ht.ys td.t{line-height:1.3}
+.hs span:nth-child(2){min-width:70px}
+.ef-info th,.ef-info td{padding:2px 8px;font-size:12.5px;line-height:1.5}
+.ef-path th,.ef-path td{padding:3px 5px}
+.ef-sec{margin:6px 0 4px}
+.ef-tab span{padding:5px 14px}
+.hpg>p:not(.i1):not(.i2):not(.org){padding-left:1.3em;text-indent:-1.3em}
+.hpg .ht.ys{table-layout:fixed;font-size:15px;letter-spacing:0}
+.hpg .ht.ys th{text-align:center}
+.hpg .ht.ys td{text-align:center;word-break:keep-all}
+.hpg .ht.ys td.t{text-align:left;word-break:normal}
+.hpg .ht.ys td.nw2{white-space:normal}
+.ef-l{overflow:auto}
 </style>
 <script src="config.js"></script>
 </head>
@@ -505,27 +536,31 @@ button:focus-visible,.pill:focus-visible{outline:3px solid var(--ok);outline-off
   <div class="cap4"><div><p class="k" style="margin:0">1단계 · 실습 자료</p><h3 style="margin:0">K-에듀파인에서 공문을 열고, 오른쪽 위 <span class="gk">본문복사</span>를 누릅니다</h3></div><span></span></div>
   <div class="ef widget">
     <div class="ef-t"><i class="ef-ico"></i>[협조] 2027학년도 경기도구리남양주교육지원청부설영재교육원 영재교육대상자 선발 일정 안내<span class="w"><span>─</span><span>☐</span><span>✕</span></span></div>
-    <div class="ef-h">문서관리카드조회<span class="r"><i class="ib"></i><i class="ib"></i><span>닫기 ✕</span></span></div>
+    <div class="ef-h">문서관리카드조회<span class="r"><i class="ib"><svg viewBox="0 0 16 16" width="15" height="15"><path d="M2 2h10l2 2v10H2z" fill="#3a4a5c"/><rect x="4.5" y="2.6" width="6" height="3.6" fill="#fff"/><rect x="4" y="9" width="8" height="4.4" fill="#fff"/></svg></i><i class="ib"><svg viewBox="0 0 16 16" width="16" height="16"><rect x="4" y="2" width="8" height="4" fill="#3a4a5c"/><rect x="1.5" y="6" width="13" height="6" rx="1" fill="#3a4a5c"/><rect x="4" y="10" width="8" height="4.5" fill="#fff" stroke="#3a4a5c"/></svg></i><span>닫기✕</span></span></div>
     <div class="ef-b">
       <div class="ef-l">
-        <div class="ef-tab"><span class="on">결재정보 3</span></div>
+        <div class="ef-tab"><span class="on">결재정보 <svg viewBox="0 0 16 16" width="12" height="12" style="vertical-align:-1px"><path d="M10.5 3.5l-5.8 5.8a1.6 1.6 0 002.3 2.3l6-6a2.8 2.8 0 00-4-4l-6 6a4 4 0 005.7 5.7l4.6-4.6" fill="none" stroke="#fff" stroke-width="1.4"/></svg> 3</span></div>
         <div class="ef-sec">문서정보</div>
         <table class="ef-info"><tbody>
           <tr><th>제목</th><td>[협조] 2027학년도 경기도구리남양주교육지원청부설영재교육원 영재교육대상자 선발 일정 안내 <span class="mut"><i class="ck"></i>긴급</span></td></tr>
           <tr><th>문서번호</th><td>오남초등학교-12384</td></tr>
           <tr><th>과제카드</th><td><span class="tagg">단위</span> [학습학력신장교육활동] 학습학력신장교육활동 (5년)</td></tr>
           <tr><th>관련정보</th><td><span class="fld"></span></td></tr>
+          <tr><th>문서요지</th><td></td></tr>
           <tr><th>키워드</th><td><span class="fld ph">예시) #학교 #문서 #결재 #보고</span></td></tr>
           <tr><th>대국민공개여부</th><td><i class="rd"></i>공개 <i class="rd"></i>부분공개 <i class="rd on"></i>비공개 &nbsp;( 정보공개포털 목록 : <i class="rd on"></i>공개 <i class="rd"></i>비공개 )</td></tr>
           <tr><th>공개제한근거</th><td><span class="gb">관계법령</span> <i class="ck"></i>1호 <i class="ck"></i>2호 <i class="ck"></i>3호 <i class="ck"></i>4호 <i class="ck"></i>5호 <i class="ck on"></i>6호 <i class="ck"></i>7호 <i class="ck"></i>8호 </td></tr>
-          <tr><th>직원열람제한</th><td><i class="rd"></i>설정안함 <i class="rd"></i>결재완료일까지 <i class="rd"></i>지정날짜까지 <i class="rd on"></i>영구</td></tr>
+          <tr><th>공개제한사유</th><td><span class="fld" style="background:#f1f1f1"></span></td></tr>
+          <tr><th>직원열람제한</th><td><i class="rd"></i>설정안함 <i class="rd"></i>결재완료일까지 <i class="rd"></i>지정날짜까지 <span class="fld cal"></span> <i class="rd on"></i>영구</td></tr>
+          <tr><th>기타보안</th><td><i class="ck"></i>열람시암호확인 <i class="ck"></i>문서암호화(DRM)</td></tr>
+          <tr><th>결재완료 알림</th><td><i class="ck"></i>결재완료시 기안자에게 내부메일 발송</td></tr>
           <tr><th>발신기관명</th><td>경기도구리남양주교육지원청 지역교육과</td></tr>
         </tbody></table>
         <div class="ef-tab" style="margin-top:12px"><span class="on">결재경로</span><span>공람 (23)</span><span>지식공유</span></div>
         <div class="ef-sec">결재경로</div>
-        <table class="ef-path"><thead><tr><th>순번</th><th>처리방법</th><th>직위(직급)</th><th>처리자</th><th>처리상태</th><th>처리일시</th></tr></thead><tbody>
-          <tr><td>2</td><td>업무담당자</td><td>교사</td><td>박○○</td><td>완료</td><td>{{-1:Y}} 11:40</td></tr>
-          <tr><td>1</td><td>접수</td><td>행정실무사</td><td>홍○○</td><td>완료</td><td>{{-8:Y}} 14:01</td></tr>
+        <table class="ef-path"><thead><tr><th>순번</th><th>처리방법</th><th>직위(직급)</th><th>처리자</th><th>처리상태</th><th>처리일시</th><th>의견</th></tr></thead><tbody>
+          <tr><td>2</td><td>업무담당자</td><td>교사</td><td>박○○</td><td>완료</td><td>{{-1:Y}} 11:40</td><td></td></tr>
+          <tr><td>1</td><td>접수</td><td>행정실무사</td><td>홍○○</td><td>완료</td><td>{{-8:Y}} 14:01</td><td></td></tr>
         </tbody></table>
         <div class="ef-sec" style="display:flex;justify-content:space-between;align-items:center;border:0;padding:0"><span style="border-left:3px solid #2b86c5;padding-left:6px">첨부</span><span><span class="gb">첨부파일 오류 조치방안</span> <span class="gb">파일읽기</span> <span class="gb">PC저장</span></span></div>
         <table class="ef-files"><thead><tr><th></th><th>파일명</th><th>용량</th><th>공개여부</th></tr></thead><tbody>
@@ -535,7 +570,7 @@ button:focus-visible,.pill:focus-visible{outline:3px solid var(--ok);outline-off
         </tbody></table>
       </div>
       <div class="ef-r">
-        <div class="ef-rt"><div class="ef-tab" style="margin:0;flex:1"><span class="on">본문</span></div><button class="ef-copy cp2" data-t="doc">본문복사</button><button class="ef-copy cp2" data-t="docno">재작성</button><button class="ef-copy cp2" data-t="docno">문서번호복사</button></div>
+        <div class="ef-rt"><div class="ef-btns"><button class="ef-copy cp2" data-t="docno">문서번호복사</button><button class="ef-copy cp2" data-t="docno">재작성</button><button class="ef-copy cp2" data-t="doc">본문복사</button></div><div class="ef-tab"><span class="on">본문</span></div></div>
         <div class="hwp">
           <div class="hm"><span>파일(F)</span><span>편집(E)</span><span>보기(U)</span><span>입력(D)</span><span>모양(J)</span><span>도구(K)</span><span>표(Q)</span><span>도움말(H)</span></div>
           <div class="hb"><i class="ic" style="width:16px"></i><i class="ic" style="width:16px"></i><i class="sp"></i><i class="ic" style="width:16px"></i><i class="ic" style="width:16px"></i><i class="sp"></i><i class="ic" style="width:16px"></i><i class="ic" style="width:16px"></i><i class="ic" style="width:16px"></i><i class="sp"></i><i class="ic" style="width:16px"></i><i class="ic" style="width:16px"></i><i class="ic" style="width:16px"></i><i class="ic" style="width:16px"></i><i class="ic" style="width:16px"></i><i class="ic" style="width:16px"></i><i class="sp"></i><i class="ic" style="width:16px"></i><i class="ic" style="width:16px"></i></div>
@@ -550,7 +585,7 @@ button:focus-visible,.pill:focus-visible{outline:3px solid var(--ok);outline-off
             <p class="i1">가. 지원 자격:</p>
             <p class="i2">1) 2027학년도 3월 기준 구리남양주 관내 초3~6학년, 중1~2학년에 재학 예정인 학생<br>2) 구리남양주 관내에 거주하고 있는 2013년~2018년에 출생한 학교 밖 청소년</p>
             <p class="i1">나. 선발 절차 및 일정</p>
-            <table class="ht ys"><thead><tr><th>구분</th><th>내용</th><th>일시</th><th>비고</th></tr></thead><tbody><tr><td>교육<br>지원청</td><td>선발 요강 등록</td><td class="nw2">~ {{-1:F}}</td><td class="t">• 선발 요강 등록(GED 시스템 및 홈페이지)</td></tr><tr><td>학생</td><td>온라인 지원</td><td class="nw2">{{+1:F}}<br>~ {{+5:S}} 23:59</td><td class="t">• GED 시스템에서 지원 (※ 이중 지원 불가)<br>• 학생 아이디로 로그인 후 지원<br>• 지원 마감 시간 이후 지원 불가</td></tr><tr><td>학교</td><td>교사 추천</td><td class="nw2">{{+6:F}}<br>~ {{+8:S}}</td><td class="t">• GED 시스템에서 지원 학생 명단 확인 및 추천 대상자 학교장 내부 결재<br>• GED 시스템에서 학교 담임 또는 영재업무담당 교사가 추천 ※ 학교추천위원회 생략</td></tr><tr><td rowspan="2">학생</td><td>온라인 선교육<br>오리엔테이션</td><td class="nw2">{{+9:F}}<br>17:00~17:30</td><td class="t">• 선교육 참여 방법 및 이수 조건 안내<br>• 선교육 대상자 참석 권장(학생, 학부모)</td></tr><tr><td>온라인 선교육</td><td class="nw2">{{+10:F}}<br>~ {{+30:S}}</td><td class="t">• GED 시스템 온라인 학습에서 동영상 시청<br>• 선교육(15차시) 개별 참여</td></tr><tr><td>교육<br>지원청</td><td>선발평가<br>응시대상자 안내</td><td class="nw2">{{+36:F}} 17:00 예정</td><td class="t">• 대상: 선교육 이수 학생<br>• GED 시스템(*나의 지원보기)에서 개별 확인</td></tr><tr><td>학생</td><td>선발평가<br>수험표 출력</td><td class="nw2">{{+37:F}}<br>09:00 ~</td><td class="t">• GED 시스템에서 출력(선발평가 응시대상자)<br>• 수험표에서 선발평가 안내 사항 확인</td></tr><tr><td rowspan="2">교육<br>지원청</td><td>영재교육대상자<br>선발평가</td><td class="nw2">{{+39~6:F}} 10:00 예정</td><td class="t">• 장소 및 일정은 수험표에서 확인<br>• KEDI 영재성 검사 도구 및 자체 개발 문항</td></tr><tr><td>영재교육대상자 발표<br>(최종합격자 발표)</td><td class="nw2">{{+52:F}} 17:00~ 예정</td><td class="t">• GED 시스템(*나의 지원보기)에서 개별 확인</td></tr></tbody></table>
+            <table class="ht ys"><colgroup><col style="width:9%"><col style="width:18%"><col style="width:25%"><col></colgroup><thead><tr><th>구분</th><th>내용</th><th>일시</th><th>비고</th></tr></thead><tbody><tr><td>교육<br>지원청</td><td>선발 요강 등록</td><td class="nw2">~ {{-1:F}}</td><td class="t">• 선발 요강 등록(GED 시스템 및 홈페이지)</td></tr><tr><td>학생</td><td>온라인 지원</td><td class="nw2">{{+1:F}}<br>~ {{+5:S}} 23:59</td><td class="t">• GED 시스템에서 지원 (※ 이중 지원 불가)<br>• 학생 아이디로 로그인 후 지원<br>• 지원 마감 시간 이후 지원 불가</td></tr><tr><td>학교</td><td>교사 추천</td><td class="nw2">{{+6:F}}<br>~ {{+8:S}}</td><td class="t">• GED 시스템에서 지원 학생 명단 확인 및 추천 대상자 학교장 내부 결재<br>• GED 시스템에서 학교 담임 또는 영재업무담당 교사가 추천 ※ 학교추천위원회 생략</td></tr><tr><td rowspan="2">학생</td><td>온라인 선교육<br>오리엔테이션</td><td class="nw2">{{+9:F}}<br>17:00~17:30</td><td class="t">• 선교육 참여 방법 및 이수 조건 안내<br>• 선교육 대상자 참석 권장(학생, 학부모)</td></tr><tr><td>온라인 선교육</td><td class="nw2">{{+10:F}}<br>~ {{+30:S}}</td><td class="t">• GED 시스템 온라인 학습에서 동영상 시청<br>• 선교육(15차시) 개별 참여</td></tr><tr><td>교육<br>지원청</td><td>선발평가<br>응시대상자 안내</td><td class="nw2">{{+36:F}} 17:00 예정</td><td class="t">• 대상: 선교육 이수 학생<br>• GED 시스템(*나의 지원보기)에서 개별 확인</td></tr><tr><td>학생</td><td>선발평가<br>수험표 출력</td><td class="nw2">{{+37:F}}<br>09:00 ~</td><td class="t">• GED 시스템에서 출력(선발평가 응시대상자)<br>• 수험표에서 선발평가 안내 사항 확인</td></tr><tr><td rowspan="2">교육<br>지원청</td><td>영재교육대상자<br>선발평가</td><td class="nw2">{{+39~6:F}} 10:00 예정</td><td class="t">• 장소 및 일정은 수험표에서 확인<br>• KEDI 영재성 검사 도구 및 자체 개발 문항</td></tr><tr><td>영재교육대상자 발표<br>(최종합격자 발표)</td><td class="nw2">{{+52:F}} 17:00~ 예정</td><td class="t">• GED 시스템(*나의 지원보기)에서 개별 확인</td></tr></tbody></table>
             <p class="i1">다. 교사 추천 유의사항</p>
             <p class="i2">1) GED 시스템에서 지원학생 목록을 확인하여 누락 학생이 발생하지 않도록 주의<br>2) 추천 학생 명단 내부 결재 필수. 교사 추천을 학교장 추천으로 갈음함(학교추천위원회 생략)<br>3) 사회통합전형 지원 학생이 제출한 증빙 서류는 담임 또는 영재업무담당교사가 확인 후 [붙임2] 학교장확인서를 작성・스캔하여 GED시스템에서 교사 추천 시 PDF 파일로 첨부. 증빙 서류는 학교 자체 보관</p>
             <p class="i1">라. 문의: 070-4742-1955(경기도구리남양주교육지원청부설영재교육원)</p>
@@ -559,7 +594,7 @@ button:focus-visible,.pill:focus-visible{outline:3px solid var(--ok);outline-off
             <p style="margin-top:18px">본 문서는 구리남양주 관내 초,중학교에 발송합니다.</p>
             <table class="ht sm"><tr><th>제출</th><th>출장</th><th>자료집계</th><th>자체계획수립</th><th>위원회심의</th><th>교육과정반영</th><th>자체연수</th><th>의견조사</th></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table>
           </div></div>
-          <div class="hs"><span>1쪽</span><span>1단</span><span>10줄 67칸</span><span>[본문]</span><span>1/1 구역</span><span>삽입</span></div>
+          <div class="hs"><span>1쪽</span><span>1단</span><span>3줄&nbsp;&nbsp;&nbsp;11칸</span><span>[본문]</span><span>1/&nbsp;&nbsp;1 구역</span><span>삽입</span></div>
         </div>
       </div>
     </div>
@@ -1152,7 +1187,7 @@ function fmtD(d,c){const y=d.getFullYear(),mo=d.getMonth()+1,da=d.getDate(),w=WD
 const DRE=/\{\{([+-]\d+(?:~\d)?):([A-Za-z])\}\}/g;const DT=t=>t.replace(DRE,(_,a,c)=>fmtD(dAt(a),c));
 {const tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while((n=tw.nextNode()))if(n.nodeValue.indexOf('{{')>-1)n.nodeValue=DT(n.nodeValue);}
 
-const VER='t11';
+const VER='t12';
 const store={get(k,d){try{const v=localStorage.getItem('teacherkit:'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('teacherkit:'+k,JSON.stringify(v))}catch(e){}}};
 const stage=$('#stage');
 const secs=[['start','시작',10],['p1','1 업무·보고서',20],['p2','2 안내·홍보·영상',30],['p3','3 HTML 발표',15],['p4','4 참여형 퀴즈',10],['p5','5 업무 웹앱',20],['mcp','6 연결 MCP',15],['p6','마무리',10]];
@@ -1336,6 +1371,8 @@ const h0=parseInt((location.hash.match(/^#s(\d+)$/)||[])[1]);go(h0?h0-1:0);
  function loop(){clearInterval(tm);tm=setInterval(()=>show(k+1),5500)}
  show(0);loop();}}
 
+
+{const efS=document.querySelector('.ef')&&document.querySelector('.ef').closest('.slide');if(efS){const sc=()=>{if(!efS.classList.contains('on')||efS.dataset.sc)return;const hc=efS.querySelector('.hc'),p=[...hc.querySelectorAll('p')].find(x=>x.textContent.trim().startsWith('1. 관련'));if(p&&hc.clientHeight){hc.scrollTop+=p.getBoundingClientRect().top-hc.getBoundingClientRect().top-14;efS.dataset.sc=1}};new MutationObserver(sc).observe(efS,{attributes:true,attributeFilter:['class']});setTimeout(sc,300)}}
 </script>
 </body>
 </html>
