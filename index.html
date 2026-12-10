@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>2026 안성 학교관리자 직무연수</title>
+<title>AI 업무 실습 · 교사용</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -250,6 +250,9 @@ button:focus-visible,.pill:focus-visible{outline:3px solid var(--ok);outline-off
 .hpg .ht th{border-top:2px solid #111;border-bottom:1px solid #111;background:#eee;padding:4px;font-weight:700}
 .hpg .ht td{border-bottom:1px solid #999;padding:4px 6px;text-align:center;vertical-align:middle}
 .hpg .ht td.t{text-align:left}
+.hpg .ht.ys th{background:#fdf2cc}
+.hpg .ht td.nw2{white-space:nowrap}
+.fi.p{background:#8a8f98}
 .hpg .ht.sm{font-size:12px;margin-top:10px}
 .hs{display:flex;gap:28px;font-size:11.5px;padding:2px 12px;color:#444;border-top:1px solid #dde2e7;background:#eef0f3}
 .qr{width:440px;height:440px;background:#fff;border-radius:28px;padding:18px;box-shadow:0 0 0 1px var(--line)}
@@ -270,6 +273,8 @@ button:focus-visible,.pill:focus-visible{outline:3px solid var(--ok);outline-off
 .gm-h .dl{color:#555;font-size:13px}
 .gm-c{padding:6px 10px;display:flex;flex-wrap:wrap;gap:6px}
 .gm .chip{display:inline-flex;align-items:center;gap:6px;border:1px solid #b8d0ee;border-radius:999px;padding:2px 12px 2px 3px;font-size:13px;background:#fff}
+.gm .chip.me{background:#fff2b3;border-color:#e6c84a}
+.gm-b .rd2{color:#e0157a;text-decoration:underline}
 .gm .chip small{color:#888;margin-left:4px}
 .gav{width:22px;height:22px;border-radius:50%;background:linear-gradient(#b9c8db,#8fa4bf);display:inline-block}
 .gm .hw{width:22px;height:22px;border-radius:50%;background:#1d7fe0;color:#fff;font-style:normal;font-size:12px;display:grid;place-items:center}
@@ -287,6 +292,31 @@ button:focus-visible,.pill:focus-visible{outline:3px solid var(--ok);outline-off
 .lvr b{font-variant-numeric:tabular-nums;white-space:nowrap}
 .lvr em{font-style:normal;color:var(--mut);margin-right:12px;font-variant-numeric:tabular-nums}
 @media(prefers-reduced-motion:reduce){.lvb .tr i{transition:none}}
+.nz-news{position:relative;height:600px;border:1px solid var(--line);border-radius:32px;overflow:hidden;background:var(--bub)}
+.nz-nw{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center;padding:44px 56px 64px;opacity:0;transform:translateX(40px);transition:opacity .6s,transform .6s;pointer-events:none}
+.nz-nw.nz-on{opacity:1;transform:none;pointer-events:auto}
+.nz-nv{background:#fff;border-radius:26px;box-shadow:0 0 0 1px var(--line);padding:30px 34px;height:440px;position:relative;overflow:hidden}
+.nz-nv .nz-ch{margin:0 0 16px;font-size:20px;color:var(--mut);font-weight:600}
+.nz-nt{min-width:0}.nz-nt .d{white-space:normal;word-break:keep-all}.nz-nt h3{font-size:50px;line-height:1.25;margin:6px 0 18px;letter-spacing:-.02em}.nz-nt .d{font-size:25px;margin:0 0 26px}.nz-nd{margin:0;font-size:21px;color:var(--mut)}
+.nz-rk{display:flex;align-items:center;gap:20px;padding:11px 16px;border-radius:16px;font-size:24px}.nz-rk b{width:30px;font-size:28px}.nz-rk span{flex:1;display:flex;flex-direction:column}.nz-rk i{font-style:normal;font-size:18px;color:var(--mut)}
+.nz-rk.nz-r1{background:#0d0d0d;color:#fff}.nz-rk.nz-r1 i{color:#bbb}.nz-rk em{font-style:normal;font-size:16px;font-weight:700;background:#fde047;color:#0d0d0d;border-radius:99px;padding:4px 12px}
+.nz-nw.nz-on .nz-rk.nz-r1{animation:rkup 1.1s .2s both cubic-bezier(.2,.8,.2,1)}@keyframes rkup{from{transform:translateY(240px);opacity:.3}to{transform:none;opacity:1}}
+.nz-tm{display:flex;justify-content:space-between;font-size:28px;padding:12px 4px;border-bottom:1px solid var(--line)}.nz-tm span{color:var(--mut)}
+.nz-nw.nz-on .nz-tm{animation:fin .5s both}.nz-nw.nz-on .nz-tm:nth-of-type(2){animation-delay:.35s}.nz-nw.nz-on .nz-tm:nth-of-type(3){animation-delay:.7s}@keyframes fin{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:none}}
+.nz-tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:22px}.nz-tot span{font-size:26px;font-weight:700}.nz-tot b{font-size:72px;font-variant-numeric:tabular-nums}
+.nz-stamp{position:absolute;left:150px;bottom:34px;border:6px solid #e11d48;color:#e11d48;font-weight:800;font-size:40px;padding:4px 20px;border-radius:14px;transform:rotate(-12deg);opacity:0}
+.nz-nw.nz-on .nz-stamp{animation:stp .4s 2.2s both}@keyframes stp{from{opacity:0;transform:rotate(-12deg) scale(2)}to{opacity:.9;transform:rotate(-12deg) scale(1)}}
+.nz-nv.nz-phone{background:#f4f4f5;display:flex;flex-direction:column;align-items:center}
+.nz-ph{width:300px;height:360px;background:#111;border-radius:40px;padding:22px 16px;display:flex;flex-direction:column;gap:12px}.nz-pt{margin:0 0 6px;color:#fff;text-align:center;font-size:34px;font-weight:300}
+.nz-al{background:rgba(255,255,255,.93);border-radius:16px;padding:12px 14px;font-size:16px;display:flex;flex-direction:column;gap:2px}.nz-al b{color:#dc2626;font-size:15px}
+.nz-nw.nz-on .nz-al{animation:alin .45s both}.nz-nw.nz-on .nz-al:nth-child(3){animation-delay:.9s}.nz-nw.nz-on .nz-al:nth-child(4){animation-delay:1.8s}.nz-nw.nz-on .nz-al:nth-child(2){animation-delay:0s}
+@keyframes alin{from{opacity:0;transform:translateY(-24px) scale(.96)}to{opacity:1;transform:none}}
+.nz-rep{margin:10px 0 0;font-size:15px;color:var(--mut)}
+.nz-nv.nz-hide{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.nz-gl{width:240px;color:#0d0d0d}.nz-nw.nz-on .nz-gl{animation:blink 2s infinite}@keyframes blink{50%{opacity:.35}}
+.nz-who3{display:flex;gap:16px;margin-top:26px}.nz-who3 span{background:#0d0d0d;color:transparent;text-shadow:0 0 12px rgba(255,255,255,.9);border-radius:12px;padding:10px 16px;font-size:22px}
+.nz-ndots{position:absolute;left:56px;bottom:24px;display:flex;gap:10px}.nz-ndots button{width:12px;height:12px;border-radius:99px;border:0;background:#d4d4d4;padding:0;cursor:pointer;transition:width .3s}.nz-ndots button.nz-on{width:44px;background:#0d0d0d}
+.clubs{display:grid;grid-template-columns:1fr 1fr;gap:36px}.club{display:flex;gap:30px;word-break:keep-all;align-items:center;border:1px solid var(--line);border-radius:32px;padding:34px;background:var(--bub)}.club .addr{margin:14px 0 0;font-size:21px;color:var(--mut);white-space:nowrap}
+.refbox{margin-top:22px;border:1px solid var(--line);border-radius:20px;padding:18px 22px}
 .cmp{width:100%;border-collapse:collapse;font-size:21px;margin-top:8px}
 @media(prefers-reduced-motion:reduce){.tb-wrap{transition:none}.mg *{animation:none!important}}
 </style>
@@ -295,10 +325,10 @@ button:focus-visible,.pill:focus-visible{outline:3px solid var(--ok);outline-off
 <body>
 <div id="stage">
   <aside class="side">
-    <div class="new" id="home"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span data-ek>학교관리자 직무연수</span></div>
+    <div class="new" id="home"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span data-ek>교원 AI 업무 연수</span></div>
     <div class="cap">오늘의 순서</div>
     <div id="toc"></div>
-    <div class="me"><div class="av">심</div><div><div data-ek>심훈철</div><div style="font-size:17px;color:var(--mut)" data-ek>강사 · 2026 안성 학교관리자 직무연수</div></div></div>
+    <a class="me" href="https://shimhuncheol.github.io/portfolio/" target="_blank" rel="noopener" style="color:inherit;text-decoration:none" title="포트폴리오 보기"><div class="av">심</div><div><div data-ek>심훈철</div><div style="font-size:17px;color:var(--mut)" data-ek>오남초등학교</div></div></a>
   </aside>
   <div class="main">
     <div class="bar"><div><b id="bSec"></b><span id="bTitle"></span></div><div id="bPg" style="color:var(--mut);font-variant-numeric:tabular-nums"></div></div>
@@ -306,10 +336,70 @@ button:focus-visible,.pill:focus-visible{outline:3px solid var(--ok);outline-off
 
 <!-- 1 표지 -->
 <section class="slide" data-sec="start" data-t="표지"><div class="full" style="text-align:center;align-items:center">
-  <p class="k">학교관리자 직무연수 · 실습</p>
-  <h1 style="font-size:66px">2026 안성 AI 디지털 기반<br>교육혁신 학교관리자 직무연수</h1>
+  <p class="k">교원 연수 · 실습</p>
+  <h1>AI로 돕는 학교 업무<br>딸각부터 웹앱까지</h1>
   <div class="composer"><span style="font-size:40px;color:var(--mut)">+</span><span class="t" data-ek>위 내용을 요약해줘.</span><span class="send"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span></div>
-  <p class="d" style="margin-top:36px">AI로 돕는 학교 업무, 딸각부터 웹앱까지 · 강사 심훈철</p>
+  <p class="d" style="margin-top:36px">공문 하나로, 프롬프트에 한 줄씩 더해 갑니다 · 강사 심훈철</p>
+</div></section>
+
+<!-- 1b 강사 소개 -->
+<section class="slide" data-sec="start" data-t="강사 소개"><div class="two" style="grid-template-columns:5fr 7fr;gap:64px">
+  <div><p class="k">강사 소개</p><h2 style="margin-bottom:6px">심훈철</h2><p class="d" style="margin-bottom:22px" data-ek>오남초등학교</p>
+    <ul class="d" style="padding-left:1.1em;font-size:24px;margin:0 0 24px">
+      <li data-ek>경기도교육청 초등교사 16년</li>
+      <li data-ek>한국교원대학교 인공지능융합교육 석사</li>
+      <li data-ek>『어린이 IT 원정대 : 메타버스의 수상한 초대』 저자</li>
+      <li data-ek>교육부 2022 개정교육과정 선도교원</li>
+      <li data-ek>선도교사 연수 강사 (교실혁명·교육혁신·AI 활용)</li></ul>
+    <div style="display:flex;gap:24px;align-items:center">
+      <div class="qr" style="width:180px;height:180px;padding:10px;border-radius:18px"><svg width="100%" height="100%" version="1.1" viewBox="0 0 31 31" xmlns="http://www.w3.org/2000/svg"><path fill="#0d0d0d" d="M1,1H2V2H1zM2,1H3V2H2zM3,1H4V2H3zM4,1H5V2H4zM5,1H6V2H5zM6,1H7V2H6zM7,1H8V2H7zM11,1H12V2H11zM12,1H13V2H12zM15,1H16V2H15zM19,1H20V2H19zM23,1H24V2H23zM24,1H25V2H24zM25,1H26V2H25zM26,1H27V2H26zM27,1H28V2H27zM28,1H29V2H28zM29,1H30V2H29zM1,2H2V3H1zM7,2H8V3H7zM9,2H10V3H9zM11,2H12V3H11zM12,2H13V3H12zM14,2H15V3H14zM15,2H16V3H15zM19,2H20V3H19zM21,2H22V3H21zM23,2H24V3H23zM29,2H30V3H29zM1,3H2V4H1zM3,3H4V4H3zM4,3H5V4H4zM5,3H6V4H5zM7,3H8V4H7zM9,3H10V4H9zM12,3H13V4H12zM15,3H16V4H15zM17,3H18V4H17zM20,3H21V4H20zM21,3H22V4H21zM23,3H24V4H23zM25,3H26V4H25zM26,3H27V4H26zM27,3H28V4H27zM29,3H30V4H29zM1,4H2V5H1zM3,4H4V5H3zM4,4H5V5H4zM5,4H6V5H5zM7,4H8V5H7zM9,4H10V5H9zM11,4H12V5H11zM12,4H13V5H12zM13,4H14V5H13zM14,4H15V5H14zM17,4H18V5H17zM18,4H19V5H18zM21,4H22V5H21zM23,4H24V5H23zM25,4H26V5H25zM26,4H27V5H26zM27,4H28V5H27zM29,4H30V5H29zM1,5H2V6H1zM3,5H4V6H3zM4,5H5V6H4zM5,5H6V6H5zM7,5H8V6H7zM13,5H14V6H13zM14,5H15V6H14zM17,5H18V6H17zM20,5H21V6H20zM21,5H22V6H21zM23,5H24V6H23zM25,5H26V6H25zM26,5H27V6H26zM27,5H28V6H27zM29,5H30V6H29zM1,6H2V7H1zM7,6H8V7H7zM11,6H12V7H11zM13,6H14V7H13zM15,6H16V7H15zM23,6H24V7H23zM29,6H30V7H29zM1,7H2V8H1zM2,7H3V8H2zM3,7H4V8H3zM4,7H5V8H4zM5,7H6V8H5zM6,7H7V8H6zM7,7H8V8H7zM9,7H10V8H9zM11,7H12V8H11zM13,7H14V8H13zM15,7H16V8H15zM17,7H18V8H17zM19,7H20V8H19zM21,7H22V8H21zM23,7H24V8H23zM24,7H25V8H24zM25,7H26V8H25zM26,7H27V8H26zM27,7H28V8H27zM28,7H29V8H28zM29,7H30V8H29zM9,8H10V9H9zM10,8H11V9H10zM11,8H12V9H11zM17,8H18V9H17zM19,8H20V9H19zM20,8H21V9H20zM21,8H22V9H21zM1,9H2V10H1zM7,9H8V10H7zM9,9H10V10H9zM11,9H12V10H11zM12,9H13V10H12zM13,9H14V10H13zM14,9H15V10H14zM15,9H16V10H15zM16,9H17V10H16zM17,9H18V10H17zM18,9H19V10H18zM20,9H21V10H20zM22,9H23V10H22zM23,9H24V10H23zM26,9H27V10H26zM27,9H28V10H27zM28,9H29V10H28zM2,10H3V11H2zM3,10H4V11H3zM4,10H5V11H4zM5,10H6V11H5zM6,10H7V11H6zM9,10H10V11H9zM12,10H13V11H12zM13,10H14V11H13zM14,10H15V11H14zM15,10H16V11H15zM16,10H17V11H16zM18,10H19V11H18zM19,10H20V11H19zM20,10H21V11H20zM21,10H22V11H21zM24,10H25V11H24zM25,10H26V11H25zM27,10H28V11H27zM28,10H29V11H28zM1,11H2V12H1zM3,11H4V12H3zM7,11H8V12H7zM8,11H9V12H8zM9,11H10V12H9zM13,11H14V12H13zM16,11H17V12H16zM19,11H20V12H19zM22,11H23V12H22zM23,11H24V12H23zM24,11H25V12H24zM25,11H26V12H25zM2,12H3V13H2zM3,12H4V13H3zM15,12H16V13H15zM16,12H17V13H16zM19,12H20V13H19zM21,12H22V13H21zM24,12H25V13H24zM26,12H27V13H26zM3,13H4V14H3zM4,13H5V14H4zM5,13H6V14H5zM7,13H8V14H7zM11,13H12V14H11zM13,13H14V14H13zM16,13H17V14H16zM21,13H22V14H21zM23,13H24V14H23zM24,13H25V14H24zM29,13H30V14H29zM1,14H2V15H1zM3,14H4V15H3zM6,14H7V15H6zM8,14H9V15H8zM12,14H13V15H12zM14,14H15V15H14zM16,14H17V15H16zM17,14H18V15H17zM20,14H21V15H20zM21,14H22V15H21zM22,14H23V15H22zM23,14H24V15H23zM24,14H25V15H24zM25,14H26V15H25zM28,14H29V15H28zM29,14H30V15H29zM3,15H4V16H3zM7,15H8V16H7zM8,15H9V16H8zM9,15H10V16H9zM11,15H12V16H11zM13,15H14V16H13zM14,15H15V16H14zM15,15H16V16H15zM16,15H17V16H16zM17,15H18V16H17zM21,15H22V16H21zM24,15H25V16H24zM25,15H26V16H25zM26,15H27V16H26zM27,15H28V16H27zM1,16H2V17H1zM2,16H3V17H2zM4,16H5V17H4zM5,16H6V17H5zM9,16H10V17H9zM16,16H17V17H16zM20,16H21V17H20zM22,16H23V17H22zM23,16H24V17H23zM27,16H28V17H27zM29,16H30V17H29zM2,17H3V18H2zM4,17H5V18H4zM5,17H6V18H5zM6,17H7V18H6zM7,17H8V18H7zM11,17H12V18H11zM13,17H14V18H13zM14,17H15V18H14zM18,17H19V18H18zM20,17H21V18H20zM26,17H27V18H26zM27,17H28V18H27zM1,18H2V19H1zM2,18H3V19H2zM4,18H5V19H4zM5,18H6V19H5zM9,18H10V19H9zM13,18H14V19H13zM14,18H15V19H14zM16,18H17V19H16zM17,18H18V19H17zM19,18H20V19H19zM20,18H21V19H20zM21,18H22V19H21zM23,18H24V19H23zM24,18H25V19H24zM25,18H26V19H25zM27,18H28V19H27zM28,18H29V19H28zM29,18H30V19H29zM1,19H2V20H1zM2,19H3V20H2zM7,19H8V20H7zM8,19H9V20H8zM9,19H10V20H9zM16,19H17V20H16zM17,19H18V20H17zM19,19H20V20H19zM20,19H21V20H20zM24,19H25V20H24zM25,19H26V20H25zM26,19H27V20H26zM29,19H30V20H29zM1,20H2V21H1zM3,20H4V21H3zM5,20H6V21H5zM10,20H11V21H10zM11,20H12V21H11zM12,20H13V21H12zM15,20H16V21H15zM19,20H20V21H19zM21,20H22V21H21zM23,20H24V21H23zM1,21H2V22H1zM3,21H4V22H3zM5,21H6V22H5zM6,21H7V22H6zM7,21H8V22H7zM8,21H9V22H8zM9,21H10V22H9zM10,21H11V22H10zM11,21H12V22H11zM16,21H17V22H16zM17,21H18V22H17zM18,21H19V22H18zM19,21H20V22H19zM21,21H22V22H21zM22,21H23V22H22zM23,21H24V22H23zM24,21H25V22H24zM25,21H26V22H25zM27,21H28V22H27zM28,21H29V22H28zM29,21H30V22H29zM9,22H10V23H9zM14,22H15V23H14zM15,22H16V23H15zM16,22H17V23H16zM18,22H19V23H18zM19,22H20V23H19zM21,22H22V23H21zM25,22H26V23H25zM26,22H27V23H26zM1,23H2V24H1zM2,23H3V24H2zM3,23H4V24H3zM4,23H5V24H4zM5,23H6V24H5zM6,23H7V24H6zM7,23H8V24H7zM10,23H11V24H10zM11,23H12V24H11zM14,23H15V24H14zM15,23H16V24H15zM16,23H17V24H16zM17,23H18V24H17zM18,23H19V24H18zM20,23H21V24H20zM21,23H22V24H21zM23,23H24V24H23zM25,23H26V24H25zM26,23H27V24H26zM27,23H28V24H27zM1,24H2V25H1zM7,24H8V25H7zM11,24H12V25H11zM14,24H15V25H14zM16,24H17V25H16zM17,24H18V25H17zM19,24H20V25H19zM20,24H21V25H20zM21,24H22V25H21zM25,24H26V25H25zM28,24H29V25H28zM1,25H2V26H1zM3,25H4V26H3zM4,25H5V26H4zM5,25H6V26H5zM7,25H8V26H7zM10,25H11V26H10zM12,25H13V26H12zM13,25H14V26H13zM14,25H15V26H14zM17,25H18V26H17zM20,25H21V26H20zM21,25H22V26H21zM22,25H23V26H22zM23,25H24V26H23zM24,25H25V26H24zM25,25H26V26H25zM26,25H27V26H26zM28,25H29V26H28zM1,26H2V27H1zM3,26H4V27H3zM4,26H5V27H4zM5,26H6V27H5zM7,26H8V27H7zM10,26H11V27H10zM13,26H14V27H13zM14,26H15V27H14zM16,26H17V27H16zM18,26H19V27H18zM19,26H20V27H19zM22,26H23V27H22zM26,26H27V27H26zM27,26H28V27H27zM29,26H30V27H29zM1,27H2V28H1zM3,27H4V28H3zM4,27H5V28H4zM5,27H6V28H5zM7,27H8V28H7zM11,27H12V28H11zM12,27H13V28H12zM13,27H14V28H13zM14,27H15V28H14zM15,27H16V28H15zM16,27H17V28H16zM17,27H18V28H17zM19,27H20V28H19zM21,27H22V28H21zM22,27H23V28H22zM23,27H24V28H23zM24,27H25V28H24zM25,27H26V28H25zM26,27H27V28H26zM27,27H28V28H27zM28,27H29V28H28zM1,28H2V29H1zM7,28H8V29H7zM10,28H11V29H10zM11,28H12V29H11zM12,28H13V29H12zM14,28H15V29H14zM15,28H16V29H15zM16,28H17V29H16zM23,28H24V29H23zM24,28H25V29H24zM26,28H27V29H26zM27,28H28V29H27zM29,28H30V29H29zM1,29H2V30H1zM2,29H3V30H2zM3,29H4V30H3zM4,29H5V30H4zM5,29H6V30H5zM6,29H7V30H6zM7,29H8V30H7zM9,29H10V30H9zM11,29H12V30H11zM12,29H13V30H12zM13,29H14V30H13zM15,29H16V30H15zM18,29H19V30H18zM20,29H21V30H20zM23,29H24V30H23zM25,29H26V30H25zM26,29H27V30H26zM27,29H28V30H27z" id="qr-path" fill="#000000" fill-opacity="1" fill-rule="nonzero" stroke="none"/></svg></div>
+      <div><p class="d" style="font-size:22px;margin:0 0 12px">오늘 쓰는 차곡을 비롯해<br>만든 작품을 한곳에 모았어요</p><a class="pill dark" href="https://shimhuncheol.github.io/portfolio/" target="_blank" rel="noopener">포트폴리오 보기</a></div></div></div>
+  <a class="widget" href="https://shimhuncheol.github.io/portfolio/" target="_blank" rel="noopener" style="display:block"><img class="shot" src="img/portfolio.jpg" alt="심훈철 작품집 포트폴리오 사이트 첫 화면"></a>
+</div></section>
+
+<!-- 1c 요즘 AI -->
+<section class="slide" data-sec="start" data-t="요즘 AI, 어디까지"><div class="full">
+  <p class="k">이야기의 시작</p><h2 style="margin-bottom:34px" data-ek>요즘 AI, 어디까지 왔을까요?</h2>
+  <div class="nz-news widget" id="nzNews">
+    <div class="nz-nw nz-on">
+      <div class="nz-nv nz-chart">
+        <p class="nz-ch">음원 차트 TOP100</p>
+        <div class="nz-rk nz-r1"><b>1</b><span>꿈꾸던 어른이 되었나요?<i>머무르 · AI 보컬</i></span><em>AI</em></div>
+        <div class="nz-rk"><b>2</b><span>NEON<i>A2O 라이트</i></span></div>
+        <div class="nz-rk"><b>3</b><span>With<i>리센느</i></span></div>
+        <div class="nz-rk"><b>4</b><span>체포하겠어<i>아일릿</i></span></div>
+      </div>
+      <div class="nz-nt"><p class="nz-nd">2026. 11. 13. · 문화</p><h3 data-ek>AI가 부른 노래,<br>멜론 톱100 첫 1위</h3><p class="d" data-ek>아이돌 신곡을 모두 제치고 1위. 11월 29일에는 지상파 음악 방송 1위까지 했습니다.</p><a class="pill" href="https://weekly.khan.co.kr/article/202611132235001" target="_blank" rel="noopener">기사 보기 · 주간경향</a></div>
+    </div>
+    <div class="nz-nw">
+      <div class="nz-nv nz-exam">
+        <p class="nz-ch">2027학년도 수능 · AI 풀이 시간</p>
+        <div class="nz-tm"><span>국어</span><b>44초</b></div><div class="nz-tm"><span>수학</span><b>1분 25초</b></div><div class="nz-tm"><span>영어</span><b>35초</b></div>
+        <div class="nz-tot"><span>합계</span><b class="nz-cnt" data-to="164">0:00</b></div><div class="nz-stamp">만점</div>
+      </div>
+      <div class="nz-nt"><p class="nz-nd">2026. 11. 19. · 시험</p><h3 data-ek>AI, 수능 국어·수학·영어<br>2분 44초 만에 만점</h3><p class="d" data-ek>사람은 하루 종일 보는 시험을, AI는 커피 한 잔 시간도 안 돼 풀었습니다.</p><a class="pill" href="https://www.topstarnews.net/news/articleView.html?idxno=16281096" target="_blank" rel="noopener">기사 보기 · 톱스타뉴스</a></div>
+    </div>
+    <div class="nz-nw">
+      <div class="nz-nv nz-phone">
+        <div class="nz-ph"><p class="nz-pt">9:41</p>
+          <div class="nz-al"><b>⚠ 위급재난문자</b>시험장 부정행위 방지 안내</div>
+          <div class="nz-al"><b>⚠ 위급재난문자</b>시험장 부정행위 방지 안내</div>
+          <div class="nz-al"><b>⚠ 위급재난문자</b>시험장 부정행위 방지 안내</div></div>
+        <p class="nz-rep">화면은 이해를 돕는 재현입니다</p>
+      </div>
+      <div class="nz-nt"><p class="nz-nd">2026. 11. 19. · 치팅</p><h3 data-ek>수능 시험 중<br>위급재난문자 세 번</h3><p class="d" data-ek>AI·첨단기기 부정행위를 막으려는 조치였습니다. 스마트 안경은 쓰기만 해도 시험이 무효입니다.</p><a class="pill" href="https://www.fnnews.com/news/202611191829022423" target="_blank" rel="noopener">기사 보기 · 파이낸셜뉴스</a></div>
+    </div>
+    <div class="nz-nw">
+      <div class="nz-nv nz-hide">
+        <div class="nz-gl"><svg viewBox="0 0 200 80" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"><circle cx="48" cy="44" r="28"/><circle cx="152" cy="44" r="28"/><path d="M76 40q24-14 48 0M20 30L6 18M180 30l14-12"/></svg></div>
+        <div class="nz-who3"><span>만점자 ①</span><span>만점자 ②</span><span>만점자 ③</span></div>
+        <p class="nz-ch" style="margin-top:22px">이름 · 학교 · 공부법 <b>비공개</b></p>
+      </div>
+      <div class="nz-nt"><p class="nz-nd">2026. 11. 26. · 그림자</p><h3 data-ek>만점을 받고도<br>이름을 숨긴 수험생들</h3><p class="d" data-ek>AI 부정행위 의혹을 받을까 봐, 가채점 만점자 3명 모두 신원 공개를 거부했습니다.</p><a class="pill" href="https://weekly.khan.co.kr/article/202611261109011" target="_blank" rel="noopener">기사 보기 · 주간경향</a></div>
+    </div>
+    <div class="nz-ndots" id="nzDots"></div>
+  </div>
+  <p class="d" style="margin-top:26px;font-size:28px;color:var(--ink)" data-ek><b>막을 수 없다면, 제대로 쓰는 법을 배워야 합니다.</b> 오늘은 우리 업무부터.</p>
 </div></section>
 
 <!-- 2 계단 -->
@@ -346,163 +436,160 @@ button:focus-visible,.pill:focus-visible{outline:3px solid var(--ok);outline-off
 
 <!-- 4 자료 -->
 <section class="slide wide" data-sec="p1" data-t="실습 자료: K-에듀파인 공문">
-  <div class="cap4"><div><p class="k" style="margin:0">1단계 · 실습 자료</p><h3 style="margin:0">K-에듀파인에서 공문을 열고, 오른쪽 위 <span class="gk">본문복사</span>를 누릅니다</h3></div><span class="smp">실습용 재현 화면 · 담당자 이름은 ○○○으로 가렸습니다</span></div>
+  <div class="cap4"><div><p class="k" style="margin:0">1단계 · 실습 자료</p><h3 style="margin:0">K-에듀파인에서 공문을 열고, 오른쪽 위 <span class="gk">본문복사</span>를 누릅니다</h3></div><span></span></div>
   <div class="ef widget">
-    <div class="ef-t"><i class="ef-ico"></i>[제출] 2027.3.1.자 공립 유·초등교원(특수, 보건, 사서, 전문상담, 영양교사 포함) 시·도간 교류 추진 계획 및 인사자료 제출 안내<span class="w"><span>─</span><span>☐</span><span>✕</span></span></div>
+    <div class="ef-t"><i class="ef-ico"></i>[협조] 2027학년도 경기도구리남양주교육지원청부설영재교육원 영재교육대상자 선발 일정 안내<span class="w"><span>─</span><span>☐</span><span>✕</span></span></div>
     <div class="ef-h">문서관리카드조회<span class="r"><i class="ib"></i><i class="ib"></i><span>닫기 ✕</span></span></div>
     <div class="ef-b">
       <div class="ef-l">
-        <div class="ef-tab"><span class="on">결재정보 4</span></div>
+        <div class="ef-tab"><span class="on">결재정보 3</span></div>
         <div class="ef-sec">문서정보</div>
         <table class="ef-info"><tbody>
-          <tr><th>제목</th><td>[제출] 2027.3.1.자 공립 유·초등교원(특수, 보건, 사서, 전문상담, 영양교사 포함) 시·도간 교류 추진 계획 및 인사자료 제출 안내 <span class="mut"><i class="ck"></i>긴급</span></td></tr>
-          <tr><th>문서번호</th><td>오남초등학교-12940</td></tr>
-          <tr><th>과제카드</th><td><span class="tagg">단위</span> [교직원인사발령관리] 교육공무원인사발령관리 (5년)</td></tr>
+          <tr><th>제목</th><td>[협조] 2027학년도 경기도구리남양주교육지원청부설영재교육원 영재교육대상자 선발 일정 안내 <span class="mut"><i class="ck"></i>긴급</span></td></tr>
+          <tr><th>문서번호</th><td>오남초등학교-12384</td></tr>
+          <tr><th>과제카드</th><td><span class="tagg">단위</span> [학습학력신장교육활동] 학습학력신장교육활동 (5년)</td></tr>
           <tr><th>관련정보</th><td><span class="fld"></span></td></tr>
           <tr><th>키워드</th><td><span class="fld ph">예시) #학교 #문서 #결재 #보고</span></td></tr>
-          <tr><th>대국민공개여부</th><td><i class="rd"></i>공개 <i class="rd"></i>부분공개 <i class="rd on"></i>비공개 &nbsp;<i class="ck on"></i><b>정보공개포털 목록(공개)</b></td></tr>
+          <tr><th>대국민공개여부</th><td><i class="rd"></i>공개 <i class="rd"></i>부분공개 <i class="rd on"></i>비공개 &nbsp;( 정보공개포털 목록 : <i class="rd on"></i>공개 <i class="rd"></i>비공개 )</td></tr>
           <tr><th>공개제한근거</th><td><span class="gb">관계법령</span> <i class="ck"></i>1호 <i class="ck"></i>2호 <i class="ck"></i>3호 <i class="ck"></i>4호 <i class="ck"></i>5호 <i class="ck on"></i>6호 <i class="ck"></i>7호 <i class="ck"></i>8호 </td></tr>
           <tr><th>직원열람제한</th><td><i class="rd"></i>설정안함 <i class="rd"></i>결재완료일까지 <i class="rd"></i>지정날짜까지 <i class="rd on"></i>영구</td></tr>
-          <tr><th>발신기관명</th><td>경기도구리남양주교육지원청 초등교육지원과</td></tr>
+          <tr><th>발신기관명</th><td>경기도구리남양주교육지원청 지역교육과</td></tr>
         </tbody></table>
-        <div class="ef-tab" style="margin-top:12px"><span class="on">결재경로</span><span>공람 (24)</span><span>지식공유</span></div>
+        <div class="ef-tab" style="margin-top:12px"><span class="on">결재경로</span><span>공람 (23)</span><span>지식공유</span></div>
         <div class="ef-sec">결재경로</div>
         <table class="ef-path"><thead><tr><th>순번</th><th>처리방법</th><th>직위(직급)</th><th>처리자</th><th>처리상태</th><th>처리일시</th></tr></thead><tbody>
-          <tr><td>2</td><td>업무담당자</td><td>교감</td><td>김○○</td><td>완료</td><td>2026-10-07 10:54</td></tr>
-          <tr><td>1</td><td>접수</td><td>행정실무사</td><td>홍○○</td><td>완료</td><td>2026-10-07 10:20</td></tr>
+          <tr><td>2</td><td>업무담당자</td><td>교사</td><td>박○○</td><td>완료</td><td>{{-1:Y}} 11:40</td></tr>
+          <tr><td>1</td><td>접수</td><td>행정실무사</td><td>홍○○</td><td>완료</td><td>{{-8:Y}} 14:01</td></tr>
         </tbody></table>
         <div class="ef-sec" style="display:flex;justify-content:space-between;align-items:center;border:0;padding:0"><span style="border-left:3px solid #2b86c5;padding-left:6px">첨부</span><span><span class="gb">첨부파일 오류 조치방안</span> <span class="gb">파일읽기</span> <span class="gb">PC저장</span></span></div>
         <table class="ef-files"><thead><tr><th></th><th>파일명</th><th>용량</th><th>공개여부</th></tr></thead><tbody>
-          <tr><td><i class="ck"></i></td><td><i class="fi h"></i><a>[붙임1] 2027.3.1.자 공립 유·초등교원 시·도간 교류 추진 계획.hwpx</a></td><td>300.99 KB</td><td><i class="rd"></i>공개 <i class="rd on"></i>비공개</td></tr>
-          <tr><td><i class="ck"></i></td><td><i class="fi x"></i><a>[붙임2] 2027.3.1.자 시·도간 교환(파견) 복귀자 명부(서식).xlsx</a></td><td>13.95 KB</td><td><i class="rd"></i>공개 <i class="rd on"></i>비공개</td></tr>
-          <tr><td><i class="ck"></i></td><td><i class="fi h"></i><a>[붙임3] 교환(파견) 근무 복귀 신청서(서식).hwpx</a></td><td>29.32 KB</td><td><i class="rd"></i>공개 <i class="rd on"></i>비공개</td></tr>
-          <tr><td><i class="ck"></i></td><td><i class="fi h"></i><a>[붙임4] G-인사이트 접속방법 및 문의사항 안내(학교안내용).hwpx</a></td><td>652.47 KB</td><td><i class="rd"></i>공개 <i class="rd on"></i>비공개</td></tr>
+          <tr><td><i class="ck"></i></td><td><i class="fi p"></i><a>[붙임1] 2027학년도 경기도구리남양주교육지원청부설영재교육원 영재교육대상자 선발 요강.pdf</a></td><td>350.36 KB</td><td><i class="rd"></i>공개 <i class="rd on"></i>비공개</td></tr>
+          <tr><td><i class="ck"></i></td><td><i class="fi h"></i><a>[붙임2] 사회통합전형 학교장확인서.hwp</a></td><td>229 KB</td><td><i class="rd"></i>공개 <i class="rd on"></i>비공개</td></tr>
+          <tr><td><i class="ck"></i></td><td><i class="fi p"></i><a>[붙임3] [가정통신문]2027학년도 경기도구리남양주교육지원청부설영재교육원 선발 요강 안내.jpg</a></td><td>809.61 KB</td><td><i class="rd"></i>공개 <i class="rd on"></i>비공개</td></tr>
         </tbody></table>
       </div>
       <div class="ef-r">
-        <div class="ef-rt"><div class="ef-tab" style="margin:0;flex:1"><span class="on">본문</span></div><button class="ef-copy cp2" data-t="doc">본문복사</button></div>
+        <div class="ef-rt"><div class="ef-tab" style="margin:0;flex:1"><span class="on">본문</span></div><button class="ef-copy cp2" data-t="doc">본문복사</button><button class="ef-copy cp2" data-t="docno">재작성</button><button class="ef-copy cp2" data-t="docno">문서번호복사</button></div>
         <div class="hwp">
           <div class="hm"><span>파일(F)</span><span>편집(E)</span><span>보기(U)</span><span>입력(D)</span><span>모양(J)</span><span>도구(K)</span><span>표(Q)</span><span>도움말(H)</span></div>
           <div class="hb"><i class="ic" style="width:16px"></i><i class="ic" style="width:16px"></i><i class="sp"></i><i class="ic" style="width:16px"></i><i class="ic" style="width:16px"></i><i class="sp"></i><i class="ic" style="width:16px"></i><i class="ic" style="width:16px"></i><i class="ic" style="width:16px"></i><i class="sp"></i><i class="ic" style="width:16px"></i><i class="ic" style="width:16px"></i><i class="ic" style="width:16px"></i><i class="ic" style="width:16px"></i><i class="ic" style="width:16px"></i><i class="ic" style="width:16px"></i><i class="sp"></i><i class="ic" style="width:16px"></i><i class="ic" style="width:16px"></i></div>
           <div class="hb"><i class="ic" style="width:16px"></i><i class="ic" style="width:16px"></i><i class="ic" style="width:16px"></i><i class="ic" style="width:16px"></i><i class="ic" style="width:16px"></i></div>
           <div class="hc"><div class="hpg">
-            <p class="c" style="font-size:15px;margin-bottom:22px">청렴은 교육의 기본가치입니다</p>
             <p class="org">경기도구리남양주교육지원청</p>
-            <table class="hd"><tr><td class="l">수신</td><td>수신자 참조</td></tr><tr><td class="l">(경유)</td><td></td></tr><tr><td class="l">제목</td><td>[제출] 2027.3.1.자 공립 유·초등교원(특수, 보건, 사서, 전문상담, 영양교사 포함) 시·도간 교류 추진 계획 및 인사자료 제출 안내</td></tr></table>
-            <p>1. 관련: 교원인사정책과-29083(2026. 9. 30.)</p>
-            <p>2. 2027.3.1.자 공립 유·초등교원(특수, 보건, 사서, 전문상담, 영양교사 포함) 시·도간 교류 계획을 안내드리오니 일정에 따라 업무를 추진해주시기 바랍니다.</p>
-            <p class="i1"><b>가. 제출 대상: 공립 유·초등교원[특수(국립포함), 보건, 사서, 전문상담, 영양교사 포함]</b></p>
-            <p class="i1"><b>나. 시·도간 교류 추진 일정</b></p>
-            <table class="ht"><thead><tr><th>기간</th><th>주요업무내용</th><th>비고</th></tr></thead><tbody>
-              <tr><td>2026.10.12.(월)<br>~10.13.(화)</td><td class="t">○ G-인사이트 시·도간 교류 개요설정<br>※ 개요 미설정 시, 내신서 작성 불가<br>- 교육지원청 소속 교사(특수교육지원센터, WEE센터 등)의 경우, 해당교사 인사업무담당자의 학교 개요 설정 필요</td><td>교육지원청,학교<br>인사업무담당자</td></tr>
-              <tr><td>2026.10.14.(수)<br>~10.20.(화)</td><td class="t">○ 시·도간 교류 희망자 신청 접수</td><td>학교(유치원)<br>⇒교육지원청</td></tr></tbody></table>
-            <p class="i1"><b>다. 유의사항</b></p>
-            <p class="i2">1) 시도교류 매뉴얼은 NEIS사용자지원시스템(help.neis.go.kr)-자료광장-사용자설명서에 탑재<br>&nbsp;&nbsp;&nbsp;- 신청교원과 업무담당자는 추진 계획 및 매뉴얼 숙지 후 G-인사이트 입력</p>
-            <p class="i2">2) 서류 제출 마감 후 희망지 수정 절대 불가, 추가 접수 불가</p>
-            <p class="i2">3) 시·도간 교류 희망자 인원 현황 공개(2026.11.9.) 이후 포기 불가</p>
-            <p class="i2">4) 학교에서는 모든 소속교원(휴직, 파견, 휴가 중인 교사 등)에게 반드시 안내</p>
-            <p class="i2">5) 시도별 시·도간 교류 추진 계획은 서울특별시교육청 홈페이지에 탑재(2026.10.1.예정)</p>
-            <p class="i2">6) 경기도교육청과 국립특수학교 간 전출 희망자는 별도 문의</p>
-            <p class="i1"><b>라. 제출자료 및 방법</b></p>
-            <p class="i2">1) 전출 및 교환(파견) 근무 희망자</p>
-            <table class="ht"><thead><tr><th>구분</th><th>제출 서류</th><th>제출 기한</th><th>제출처</th><th>제출방법</th></tr></thead><tbody><tr><td>학교</td><td>타시‧도 교류 신청서 및 증빙 서류</td><td>10. 20.(화)</td><td>학교<br>→교육지원청</td><td></td></tr></tbody></table>
-            <p class="i2">2) 교환(파견) 근무 기간 만료자</p>
-            <table class="ht"><thead><tr><th>구분</th><th>제출 서류</th><th>제출 기한</th><th>제출처</th><th>제출방법</th></tr></thead><tbody><tr><td>학교</td><td class="t">[붙임2] 교환(파견) 복귀자 명부<br>&nbsp;- 시트1. 경기도로 복귀하는 자<br>&nbsp;- 시트2. 타·시도로 복귀하는 자<br>[붙임3] 교환(파견) 근무 복귀 신청서</td><td>10. 20.(화)</td><td>학교<br>→교육지원청</td><td>K-에듀파인</td></tr></tbody></table>
-            <p class="i1"><b>마. 문의처</b></p>
-            <p class="i2">1) 유치원: 초등교육지원과 장학사 ○○○(☏ 550-6121)<br>2) 초등(보건, 사서, 전문상담, 영양 포함): 초등교육지원과 주무관 ○○○(☏ 550-6120)<br>3) 특수: 초등교육지원과 장학사 ○○○(☏ 550-6124)<br>4) 사용에 따른 문의: NEIS사용자지원시스템(help.neis.go.kr), [붙임4] 참고</p>
-            <p style="margin-top:18px">붙임&nbsp; 1. 2027.3.1.자 공립 유·초등교원 시·도간 교류 추진 계획 1부.<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2. 2027.3.1.자 시·도간 교환(파견) 복귀자 명부(서식) 1부.<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3. 교환(파견) 근무 복귀 신청서(서식) 1부.<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;4. G-인사이트 접속방법 및 문의사항 안내(학교안내용) 1부.&nbsp; 끝.</p>
-            <p style="margin-top:18px">본 문서는 생활교육과장, 공립유, 공립초, 특수학교에 발송합니다.</p>
-            <table class="ht sm"><tr><th>제출</th><th>출장</th><th>데이터집계</th><th>자체계획수립</th><th>위원회심의</th><th>교육과정반영</th><th>자체연수/안내</th><th>의견조사</th></tr><tr><td>○</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table>
+            <table class="hd"><tr><td class="l">수신</td><td>수신자 참조</td></tr><tr><td class="l">(경유)</td><td></td></tr><tr><td class="l">제목</td><td>[협조] 2027학년도 경기도구리남양주교육지원청부설영재교육원 영재교육대상자 선발 일정 안내</td></tr></table>
+            <p>1. 관련</p>
+            <p class="i1">가. 경기도교육청 융합교육과-14891({{-120:R}})</p>
+            <p class="i1">나. 경기도구리남양주교육지원청 지역교육과-13287({{-10:R}})</p>
+            <p>2. 2027학년도 경기도구리남양주교육지원청부설영재교육원 영재교육대상자 선발 일정을 아래와 같이 안내하오니, 영재교육을 희망하는 학생이 기한 내에 지원할 수 있도록 안내하여 주시기 바랍니다.</p>
+            <p class="i1">가. 지원 자격:</p>
+            <p class="i2">1) 2027학년도 3월 기준 구리남양주 관내 초3~6학년, 중1~2학년에 재학 예정인 학생<br>2) 구리남양주 관내에 거주하고 있는 2013년~2018년에 출생한 학교 밖 청소년</p>
+            <p class="i1">나. 선발 절차 및 일정</p>
+            <table class="ht ys"><thead><tr><th>구분</th><th>내용</th><th>일시</th><th>비고</th></tr></thead><tbody><tr><td>교육<br>지원청</td><td>선발 요강 등록</td><td class="nw2">~ {{-1:F}}</td><td class="t">• 선발 요강 등록(GED 시스템 및 홈페이지)</td></tr><tr><td>학생</td><td>온라인 지원</td><td class="nw2">{{+1:F}}<br>~ {{+5:S}} 23:59</td><td class="t">• GED 시스템에서 지원 (※ 이중 지원 불가)<br>• 학생 아이디로 로그인 후 지원<br>• 지원 마감 시간 이후 지원 불가</td></tr><tr><td>학교</td><td>교사 추천</td><td class="nw2">{{+6:F}}<br>~ {{+8:S}}</td><td class="t">• GED 시스템에서 지원 학생 명단 확인 및 추천 대상자 학교장 내부 결재<br>• GED 시스템에서 학교 담임 또는 영재업무담당 교사가 추천 ※ 학교추천위원회 생략</td></tr><tr><td rowspan="2">학생</td><td>온라인 선교육<br>오리엔테이션</td><td class="nw2">{{+9:F}}<br>17:00~17:30</td><td class="t">• 선교육 참여 방법 및 이수 조건 안내<br>• 선교육 대상자 참석 권장(학생, 학부모)</td></tr><tr><td>온라인 선교육</td><td class="nw2">{{+10:F}}<br>~ {{+30:S}}</td><td class="t">• GED 시스템 온라인 학습에서 동영상 시청<br>• 선교육(15차시) 개별 참여</td></tr><tr><td>교육<br>지원청</td><td>선발평가<br>응시대상자 안내</td><td class="nw2">{{+36:F}} 17:00 예정</td><td class="t">• 대상: 선교육 이수 학생<br>• GED 시스템(*나의 지원보기)에서 개별 확인</td></tr><tr><td>학생</td><td>선발평가<br>수험표 출력</td><td class="nw2">{{+37:F}}<br>09:00 ~</td><td class="t">• GED 시스템에서 출력(선발평가 응시대상자)<br>• 수험표에서 선발평가 안내 사항 확인</td></tr><tr><td rowspan="2">교육<br>지원청</td><td>영재교육대상자<br>선발평가</td><td class="nw2">{{+39~6:F}} 10:00 예정</td><td class="t">• 장소 및 일정은 수험표에서 확인<br>• KEDI 영재성 검사 도구 및 자체 개발 문항</td></tr><tr><td>영재교육대상자 발표<br>(최종합격자 발표)</td><td class="nw2">{{+52:F}} 17:00~ 예정</td><td class="t">• GED 시스템(*나의 지원보기)에서 개별 확인</td></tr></tbody></table>
+            <p class="i1">다. 교사 추천 유의사항</p>
+            <p class="i2">1) GED 시스템에서 지원학생 목록을 확인하여 누락 학생이 발생하지 않도록 주의<br>2) 추천 학생 명단 내부 결재 필수. 교사 추천을 학교장 추천으로 갈음함(학교추천위원회 생략)<br>3) 사회통합전형 지원 학생이 제출한 증빙 서류는 담임 또는 영재업무담당교사가 확인 후 [붙임2] 학교장확인서를 작성・스캔하여 GED시스템에서 교사 추천 시 PDF 파일로 첨부. 증빙 서류는 학교 자체 보관</p>
+            <p class="i1">라. 문의: 070-4742-1955(경기도구리남양주교육지원청부설영재교육원)</p>
+            <p class="i1">마. 행정 사항: 가정통신문은 교육지원청에서 게시판을 통해 학부모에게 일괄 안내함</p>
+            <p style="margin-top:18px">붙임&nbsp; 1. 2027학년도 경기도구리남양주교육지원청부설영재교육원 영재교육대상자 선발 요강 1부.<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2. 사회통합전형 학교장확인서 1부.<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3. [가정통신문]2026학년도 경기도구리남양주교육지원청부설영재교육원 선발 요강 안내 1부.&nbsp; 끝.</p>
+            <p style="margin-top:18px">본 문서는 구리남양주 관내 초,중학교에 발송합니다.</p>
+            <table class="ht sm"><tr><th>제출</th><th>출장</th><th>자료집계</th><th>자체계획수립</th><th>위원회심의</th><th>교육과정반영</th><th>자체연수</th><th>의견조사</th></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table>
           </div></div>
-          <div class="hs"><span>1쪽</span><span>1단</span><span>4줄 24칸</span><span>[본문]</span><span>1/1 구역</span><span>삽입</span></div>
+          <div class="hs"><span>1쪽</span><span>1단</span><span>10줄 67칸</span><span>[본문]</span><span>1/1 구역</span><span>삽입</span></div>
         </div>
       </div>
     </div>
   </div>
-  <pre id="doc" hidden>1. 관련: 교원인사정책과-29083(2026. 9. 30.)
-2. 2027.3.1.자 공립 유·초등교원(특수, 보건, 사서, 전문상담, 영양교사 포함) 시·도간 교류 계획을 안내드리오니 일정에 따라 업무를 추진해주시기 바랍니다. 
-  가. 제출 대상: 공립 유·초등교원[특수(국립포함), 보건, 사서, 전문상담, 영양교사 포함]
-  나. 시·도간 교류 추진 일정
-    
-기간
-주요업무내용 
+  <pre id="doc" hidden>1. 관련
+  가. 경기도교육청 융합교육과-14891({{-120:R}})
+  나. 경기도구리남양주교육지원청 지역교육과-13287({{-10:R}})
+2. 2027학년도 경기도구리남양주교육지원청부설영재교육원 영재교육대상자 선발 일정을 아래와 같이 안내하오니, 영재교육을 희망하는 학생이 기한 내에 지원할 수 있도록 안내하여 주시기 바랍니다.
+  가. 지원 자격: 
+    1) 2027학년도 3월 기준 구리남양주 관내 초3~6학년, 중1~2학년에 재학 예정인 학생
+    2) 구리남양주 관내에 거주하고 있는 2013년~2018년에 출생한 학교 밖 청소년  
+  나. 선발 절차 및 일정
+
+구분
+내용
+일시
 비고
-2026.10.12.(월)
-    ~10.13.(화)
-○  시·도간 교류 개요설정
-※ 개요 미설정 시, 내신서 작성 불가
-- 교육지원청 소속 교사(특수교육지원센터, WEE센터 등)의 경우, 해당교사 인사업무담당자의 학교 개요 설정 필요
-교육지원청,학교
-인사업무담당자 
-2026.10.14.(수)
-    ~10.20.(화)
-○  시·도간 교류 희망자 신청 접수 
-학교(유치원)
-⇒교육지원청
-  
-  다. 유의사항
-    1)  시도교류 매뉴얼은 NEIS사용자지원시스템(help.neis.go.kr)-자료광장-사용자설명서에 탑재
-       - 신청교원과 업무담당자는 추진 계획 및 매뉴얼 숙지 후 G-인사이트 입력
-    2) 서류 제출 마감 후 희망지 수정 절대 불가, 추가 접수 불가
-    3) 시·도간 교류 희망자 인원 현황 공개(2026.11.9.) 이후 포기 불가
-    4) 학교에서는 모든 소속교원(휴직, 파견, 휴가 중인 교사 등)에게 반드시 안내
-    5) 시도별 시·도간 교류 추진 계획은 서울특별시교육청 홈페이지에 탑재(2026.10.1.예정)
-    6) 경기도교육청과 국립특수학교 간 전출 희망자는 별도 문의
-
-  라. 제출자료 및 방법
-    1) 전출 및 교환(파견) 근무 희망자
-    
-구분
-제출 서류
-제출 기한
-제출처
-제출방법
+교육
+지원청
+선발 요강 등록
+~ {{-1:F}}
+• 선발 요강 등록(GED 시스템 및 홈페이지)
+학생
+온라인 지원
+{{+1:F}} 
+~ {{+5:S}} 23:59
+• GED 시스템(에서 지원 
+  (※ 이중 지원 불가)
+• 학생 아이디로 로그인 후 지원
+• 지원 마감 시간 이후 지원 불가
 학교
-타시‧도 교류 신청서 및 증빙 서류
-10. 20.(화)
-학교
-→교육지원청
+교사 추천
+{{+6:F}}
+~ {{+8:S}}
+• GED 시스템에서 지원 학생 명단 확인 및 추천 대상자 학교장 내부 결재
+• GED 시스템에서 학교 담임 또는 영재업무담당 교사가 추천  ※ 학교추천위원회 생략
+학생
+온라인 선교육
+오리엔테이션
+{{+9:F}} 
+17:00~17:30
+• 선교육 참여 방법 및 이수 조건 안내
+• 선교육 대상자 참석 권장(학생, 학부모)
+온라인 선교육
+{{+10:F}} 
+~ {{+30:S}}
+• GED 시스템 온라인 학습에서 동영상 시청
+• 선교육(15차시) 개별 참여
+교육
+지원청
+선발평가 
+응시대상자 안내
+{{+36:F}} 17:00 예정
+• 대상: 선교육 이수 학생
+• GED 시스템(*나의 지원보기)에서 개별 확인
+학생
+선발평가
+수험표 출력
+{{+37:F}}
+09:00 ~ 
+• GED 시스템에서 출력(선발평가 응시대상자)
+• 수험표에서 선발평가 안내 사항 확인
+교육
+지원청
+영재교육대상자 
+선발평가
+{{+39~6:F}} 10:00 예정
+• 장소 및 일정은 수험표에서 확인
+• KEDI 영재성 검사 도구 및 자체 개발 문항
+영재교육대상자 발표
+(최종합격자 발표)
+{{+52:F}} 17:00~ 예정
+• GED 시스템(*나의 지원보기)에서 개별 확인
+
+  다. 교사 추천 유의사항
+    1) GED 시스템에서 지원학생 목록을 확인하여 누락 학생이 발생하지 않도록 주의
+    2) 추천 학생 명단 내부 결재 필수. 교사 추천을 학교장 추천으로 갈음함(학교추천위원회 생략)
+    3) 사회통합전형 지원 학생이 제출한 증빙 서류는 담임 또는 영재업무담당교사가 확인 후 [붙임2] 학교장확인서를 작성・스캔하여 GED시스템에서 교사 추천 시 PDF 파일로 첨부. 증빙 서류는 학교 자체 보관
+  라. 문의: 070-4742-1955(경기도구리남양주교육지원청부설영재교육원)
+  마. 행정 사항: 가정통신문은 교육지원청에서 게시판을 통해 학부모에게 일괄 안내함
+
+붙임  1. 2027학년도 경기도구리남양주교육지원청부설영재교육원 영재교육대상자 선발 요강 1부.  
+      2. 사회통합전형 학교장확인서 1부.
+      3. [가정통신문]2026학년도 경기도구리남양주교육지원청부설영재교육원 선발 요강 안내 1부.
+  끝. 
 
 
-    2) 교환(파견) 근무 기간 만료자
-    
-구분
-제출 서류
-제출 기한
-제출처
-제출방법
-학교
-[붙임2] 교환(파견) 복귀자 명부
- - 시트1. 경기도로 복귀하는 자
- - 시트2. 타·시도로 복귀하는 자
-[붙임3] 교환(파견) 근무 복귀 신청서
-10. 20.(화)
-학교
-→교육지원청
-K-에듀파인
-           
-  마. 문의처
-    1) 유치원: 초등교육지원과 장학사 ○○○(☏ 550-6121)
-    2) 초등(보건, 사서, 전문상담, 영양 포함): 초등교육지원과 주무관 ○○○(☏ 550-6120)
-    3) 특수: 초등교육지원과 장학사 ○○○(☏ 550-6124)
-    4)  사용에 따른 문의: NEIS사용자지원시스템(help.neis.go.kr), [붙임4] 참고
-
-붙임  1. 2027.3.1.자 공립 유·초등교원 시·도간 교류 추진 계획 1부.
-      2. 2027.3.1.자 시·도간 교환(파견) 복귀자 명부(서식) 1부.
-      3. 교환(파견) 근무 복귀 신청서(서식) 1부.
-      4. G-인사이트 접속방법 및 문의사항 안내(학교안내용) 1부.  끝.
-
-
-본 문서는 생활교육과장, 공립유, 공립초, 특수학교에 발송합니다.
+본 문서는 구리남양주 관내 초,중학교에 발송합니다.
 제출
 출장
-데이터집계
+자료집계
 자체계획수립
 위원회심의
 교육과정반영
-자체연수/안내
-의견조사
-○</pre>
+자체연수
+의견조사</pre><pre id="docno" hidden>오남초등학교-12384</pre>
 </section>
 
 <!-- 5 1-1 -->
@@ -512,7 +599,7 @@ K-에듀파인
     <div class="links"><a class="pill" href="https://claude.ai" target="_blank" rel="noopener">Claude</a><a class="pill" href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a><a class="pill" href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a></div>
     <div class="links" style="margin-top:22px"><button class="pill done-b" data-k="p1-1">완료</button></div></div>
   <div class="chat">
-    <div class="att"><i>T</i><div><b>시·도간 교류 공문 (본문복사)</b><small>붙여넣은 텍스트</small></div></div>
+    <div class="att"><i>T</i><div><b>영재교육원 선발 공문 (본문복사)</b><small>붙여넣은 텍스트</small></div></div>
     <div class="u" id="u11" data-ek>위 내용을 요약해줘.</div>
     <div class="acts"><button class="cp" data-t="u11" data-doc="1">⧉ 자료 + 요청 복사</button></div>
     <p class="note">세 AI의 길이, 순서, 빠뜨린 내용이 어떻게 다른가요?</p>
@@ -521,28 +608,28 @@ K-에듀파인
 
 <!-- 6 1-2 -->
 <section class="slide" data-sec="p1" data-t="1-2 +대상"><div class="two">
-  <div><p class="k">1-2</p><h2><span class="plus">+대상</span><br>교장선생님 보고용으로</h2>
+  <div><p class="k">1-2</p><h2><span class="plus">+대상</span><br>담임 입장에서 정리하기</h2>
     <p class="d">같은 대화창에 이어서 넣습니다. 누가 읽을지, 얼마나 짧게, 어떤 모양으로를 더했습니다.</p>
     <div class="links"><button class="pill done-b" data-k="p1-2">완료</button></div></div>
   <div class="chat">
-    <div class="u" id="u12" data-ek>교장선생님께 보고할 거야. 핵심만 3줄로 요약하고, 일정은 표로 정리해줘.</div>
+    <div class="u" id="u12" data-ek>나는 담임교사야. 내가 챙길 일 중심으로 3줄로 요약하고, 일정은 표로 정리해줘.</div>
     <div class="acts"><button class="cp" data-t="u12">⧉ 복사</button></div>
     <div class="a">
-      <p data-ek>1. 2027.3.1.자 공립 유·초등교원 시·도간 교류 안내이며, 특수·보건·사서·전문상담·영양교사도 대상입니다.<br>2. 학교는 G-인사이트 개요를 설정하고, 희망자 신청서와 교환(파견) 복귀 서류를 10. 20.까지 교육지원청에 제출합니다.<br>3. 마감 후 희망지 수정·추가 접수가 불가하며, 휴직·파견 중인 교원까지 모두에게 안내해야 합니다.</p>
-      <table><thead><tr><th>일정</th><th>내용</th></tr></thead><tbody><tr><td class="nw" data-ek>10. 12.~10. 13.</td><td data-ek>G-인사이트 개요 설정 (인사업무담당자)</td></tr><tr><td class="nw" data-ek>10. 14.~10. 20.</td><td data-ek>희망자 신청 접수, 서류 제출</td></tr><tr><td class="nw" data-ek>11. 9.</td><td data-ek>희망자 인원 현황 공개, 이후 포기 불가</td></tr></tbody></table>
+      <p data-ek>1. 2027학년도 구리남양주 영재교육원 선발 안내로, 초3~6·중1~2 재학 예정 학생이 지원할 수 있습니다.<br>2. 학생은 {{+1:S}}~{{+5:S}} GED 시스템에서 지원하고, 담임은 {{+6:S}}~{{+8:S}} 지원 학생을 확인해 추천합니다(내부 결재 필수).<br>3. 사회통합전형 학생은 증빙 서류를 확인하고 학교장확인서를 PDF로 첨부해야 합니다.</p>
+      <table><thead><tr><th>일정</th><th>내용</th></tr></thead><tbody><tr><td class="nw" data-ek>{{+1:s}}~{{+5:s}}</td><td data-ek>학생 온라인 지원 (GED)</td></tr><tr><td class="nw" data-ek>{{+6:s}}~{{+8:s}}</td><td data-ek>담임·영재업무 교사 추천</td></tr><tr><td class="nw" data-ek>{{+10:s}}~{{+30:s}}</td><td data-ek>온라인 선교육 15차시</td></tr><tr><td class="nw" data-ek>{{+39~6:s}}</td><td data-ek>영재교육대상자 선발평가</td></tr></tbody></table>
     </div>
   </div>
 </div></section>
 
 <!-- 7 1-3 -->
 <section class="slide" data-sec="p1" data-t="1-3 +형식"><div class="two">
-  <div><p class="k">1-3</p><h2><span class="plus">+형식</span><br>행정 문서 초안으로</h2>
+  <div><p class="k">1-3</p><h2><span class="plus">+형식</span><br>학부모 안내문으로</h2>
     <p class="d">요약을 넘어 바로 보낼 수 있는 글로 바꿉니다. 말투, 강조, 분량을 정해 줍니다.</p>
     <div class="links"><button class="pill done-b" data-k="p1-3">완료</button></div></div>
   <div class="chat">
-    <div class="u" id="u13" data-ek>이 내용을 교직원 메신저로 보낼 안내문 초안으로 써줘. 정중한 말투로, 제출 기한은 굵게, 300자 이내로.</div>
+    <div class="u" id="u13" data-ek>이 내용을 우리 반 학부모님께 보낼 알림장 안내문으로 써줘. 친절한 말투로, 지원 기간은 굵게, 300자 이내로.</div>
     <div class="acts"><button class="cp" data-t="u13">⧉ 복사</button></div>
-    <div class="a"><p data-ek>선생님들께 안내드립니다.<br>2027.3.1.자 시·도간 교류를 희망하시는 선생님은 신청서와 증빙 서류를 <b>10월 20일(화)까지</b> 교무실로 제출해 주시기 바랍니다. 마감 후에는 희망지 수정과 추가 접수가 불가하며, 11월 9일 인원 현황 공개 이후에는 포기할 수 없습니다. 휴직·파견 중인 선생님께도 꼭 전해 주세요. 감사합니다.</p></div>
+    <div class="a"><p data-ek>학부모님, 안녕하세요.<br>2027학년도 구리남양주 영재교육원 학생 선발을 안내드립니다. 희망하는 학생은 <b>{{+1:K}}부터 {{+5:K}} 밤 11시 59분까지</b> GED 시스템에 학생 아이디로 로그인해 지원해 주세요. 마감 뒤에는 지원할 수 없습니다. 지원 후 온라인 선교육 15차시를 이수해야 선발평가를 볼 수 있습니다. 궁금한 점은 담임에게 편하게 문의해 주세요.</p></div>
   </div>
 </div></section>
 
@@ -552,7 +639,7 @@ K-에듀파인
     <p class="d">ChatGPT에서 새 채팅을 열고 자료 없이 질문해 보세요.</p>
     <div class="links"><a class="pill" href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT 새 채팅</a></div></div>
   <div class="chat">
-    <div class="u" id="u14" data-ek>경기도 초등교원 시·도간 교류 신청은 언제까지 하고, 마감 후에 희망지를 바꿀 수 있어?</div>
+    <div class="u" id="u14" data-ek>구리남양주 영재교육원 2027학년도 선발에서 담임교사가 할 일은 뭐고, 언제까지 해야 해?</div>
     <div class="acts"><button class="cp" data-t="u14">⧉ 복사</button></div>
     <div class="a"><p class="note r" data-ek>그럴듯한 답이 나옵니다. 그런데 그 근거는 어디에 있을까요? 올해 공문과 맞을까요?</p></div>
   </div>
@@ -565,11 +652,11 @@ K-에듀파인
       <li data-ek>새 노트북 만들기</li><li data-ek>소스 추가 → <b>복사된 텍스트</b></li><li data-ek>에듀파인에서 복사한 본문 붙여넣기</li><li data-ek>질문하고, 답의 번호를 눌러 근거 확인</li></ol>
     <div class="links"><button class="pill cp2" data-t="doc">본문 복사</button><a class="pill" href="https://notebooklm.google.com" target="_blank" rel="noopener">NotebookLM</a><button class="pill done-b" data-k="p1-4">완료</button></div></div>
   <div class="chat">
-    <div class="u" id="u15" data-ek>교환(파견) 근무 기간이 끝나는 선생님은 어떤 서류를 언제까지 어디로 내야 해?</div>
+    <div class="u" id="u15" data-ek>담임교사가 이 공문으로 챙겨야 할 일을 날짜순으로 정리해줘.</div>
     <div class="acts"><button class="cp" data-t="u15">⧉ 복사</button></div>
-    <div class="u" id="u16" data-ek>교감이 이 공문으로 챙겨야 할 일을 날짜순으로 정리해줘.</div>
+    <div class="u" id="u16" data-ek>사회통합전형으로 지원한 학생은 학교에서 무엇을 확인하고, 어떻게 올려야 해?</div>
     <div class="acts"><button class="cp" data-t="u16">⧉ 복사</button></div>
-    <div class="u" id="u17" data-ek>희망자 인원 현황이 공개된 뒤에도 신청을 포기할 수 있어? 근거 문장도 알려줘.</div>
+    <div class="u" id="u17" data-ek>온라인 선교육을 이수하지 않아도 선발평가를 볼 수 있어? 근거 문장도 알려줘.</div>
     <div class="acts"><button class="cp" data-t="u17">⧉ 복사</button></div>
   </div>
 </div></section>
@@ -579,24 +666,28 @@ K-에듀파인
   <div><p class="k">2단계</p><h2>안내·홍보 자료</h2>
     <p class="d">1단계 대화창에 이어서 넣습니다. 장 수와 줄 수를 정해 주면 바로 쓸 수 있는 문구가 나옵니다.</p>
     <div class="chat" style="margin-top:10px">
-      <div class="u" id="u21" data-ek>이 공문을 교직원용 카드뉴스 4장으로 만들 거야. 장마다 제목 1줄, 본문 2줄 이내로 문구를 써줘.</div>
+      <div class="u" id="u21" data-ek>이 공문을 학부모용 카드뉴스 4장으로 만들 거야. 장마다 제목 1줄, 본문 2줄 이내로 문구를 써줘.</div>
       <div class="acts"><button class="cp" data-t="u21">⧉ 복사</button><button class="pill done-b" data-k="p2-1">완료</button></div></div></div>
   <div><div class="cards">
-    <div class="card"><small>1/4</small><h4 data-ek>2027.3.1.자 시·도간 교류 신청 안내</h4><p data-ek>특수·보건·사서·전문상담·영양교사도 대상입니다.</p></div>
-    <div class="card"><small>2/4</small><h4 data-ek>신청은 10. 14.~10. 20.</h4><p data-ek>신청서와 증빙 서류를 학교로 내 주세요.</p></div>
-    <div class="card"><small>3/4</small><h4 data-ek>마감 후 수정·추가 불가</h4><p data-ek>11. 9. 인원 공개 뒤에는 포기도 안 됩니다.</p></div>
-    <div class="card"><small>4/4</small><h4 data-ek>휴직·파견 중이어도 안내</h4><p data-ek>모든 소속교원에게 꼭 전달해 주세요.</p></div>
-  </div><p class="smp" style="margin-top:12px">완성본 예시 · 실습 공문 기준</p></div>
+    <div class="card"><small>1/4</small><h4 data-ek>2027 영재교육원 학생을 모집해요</h4><p data-ek>초3~6, 중1~2 재학 예정 학생과 학교 밖 청소년</p></div>
+    <div class="card"><small>2/4</small><h4 data-ek>온라인 지원 {{+1:s}}~{{+5:s}}</h4><p data-ek>GED 시스템에서 학생 아이디로, 마감 뒤엔 불가</p></div>
+    <div class="card"><small>3/4</small><h4 data-ek>선교육 15차시 꼭 이수</h4><p data-ek>이수한 학생만 선발평가를 볼 수 있어요.</p></div>
+    <div class="card"><small>4/4</small><h4 data-ek>선발평가 {{+39~6:s}}</h4><p data-ek>장소와 시간은 수험표에서 확인해요.</p></div>
+  </div></div>
 </div></section>
 
 <!-- 11 2-2 -->
 <section class="slide" data-sec="p2" data-t="2-2 +이미지"><div class="two">
-  <div><p class="k">2-2 · 2-3</p><h2><span class="plus">+이미지</span><br>포스터 배경 만들기</h2>
+  <div><p class="k">2-2</p><h2><span class="plus">+이미지</span><br>포스터 배경 만들기</h2>
     <p class="d">Gemini 새 채팅에 넣습니다. AI 이미지는 한글이 자주 깨지니, 글자 없는 배경만 만들고 글자는 캔바에서 얹습니다.</p>
     <div class="links"><a class="pill" href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a><a class="pill" href="https://www.canva.com" target="_blank" rel="noopener">캔바</a><button class="pill done-b" data-k="p2-2">완료</button></div>
-    <p class="note" data-ek>만든 포스터 이미지는 다음 장 Flow 실습에서 영상의 첫 장면으로 다시 씁니다.</p></div>
+    <div class="refbox"><p class="k" style="margin:0 0 8px">디자인 요소를 바꾸고 싶을 때</p>
+      <a class="pill dark" href="https://aikitlabs.com/" target="_blank" rel="noopener">AIKIT LAB</a>
+      <p class="d" style="font-size:21px;margin:10px 0 12px" data-ek>포스터 프롬프트를 고르고 장면·색감·조명을 바꾼 뒤 [최종 프롬프트 복사하기]</p>
+      <div class="links" style="margin:0"><a class="pill" href="https://coolors.co/" target="_blank" rel="noopener">색 조합 · Coolors</a><a class="pill" href="https://noonnu.cc/" target="_blank" rel="noopener">한글 글꼴 · 눈누</a></div></div>
+    <p class="note" data-ek>만든 포스터 이미지는 2-4 Flow 실사 영상 실습에서 첫 장면으로 다시 씁니다.</p></div>
   <div class="chat">
-    <div class="u" id="u22" data-ek>교무실 게시판에 붙일 안내 포스터 배경 이미지를 만들어줘. 햇빛이 드는 초등학교 복도, 따뜻하고 차분한 분위기, 세로 비율, 위쪽 3분의 1은 글자를 얹을 수 있게 비워두고, 글자는 넣지 마.</div>
+    <div class="u" id="u22" data-ek>학급 게시판에 붙일 영재교육원 모집 포스터 배경 이미지를 만들어줘. 밤하늘과 별, 현미경과 작은 로봇이 있는 탐구 분위기, 세로 비율, 위쪽 3분의 1은 글자를 얹을 수 있게 비워두고, 글자는 넣지 마.</div>
     <div class="acts"><button class="cp" data-t="u22">⧉ 복사</button></div>
     <p class="k" style="align-self:flex-end;margin:10px 0 0">보너스: 우리 학교 행사로 바꾸기</p>
     <div class="u" id="u23" data-ek>방금 만든 카드뉴스 형식 그대로, 12월 19일(토) 학예발표회 학부모 안내로 바꿔줘. 시간, 장소, 주차 안내를 넣어줘.</div>
@@ -604,9 +695,33 @@ K-에듀파인
   </div>
 </div></section>
 
+<!-- 모션그래픽 -->
+<section class="slide" data-sec="p2" data-t="2-3 +움직임 모션그래픽"><div class="two">
+  <div><p class="k">2-3 · Claude 모션그래픽</p><h2><span class="plus">+움직임</span><br>숫자가 움직이는<br>안내 화면</h2>
+    <p class="d">Claude는 영상 대신 코드로 움직이는 화면을 만듭니다. 날짜와 숫자가 정확하고, 말로 바로 고칠 수 있습니다.</p>
+    <div class="chat">
+      <div class="u" id="u26" style="font-size:24px" data-ek>위 공문 핵심 일정 4가지를 15초 모션그래픽으로 만들어줘. HTML 한 파일, 16:9, 검정 바탕에 흰 글씨와 초록 포인트, 날짜와 숫자가 크게 튀어나오는 애니메이션, 장면마다 3~4초, 끝나면 처음부터 반복.</div>
+      <div class="acts"><button class="cp" data-t="u26" data-doc="1">⧉ 자료 + 요청 복사</button></div>
+      <div class="u" id="u27" style="font-size:24px" data-ek>두 번째 장면은 조금 더 천천히, 마지막에 '지원 마감 뒤에는 지원 불가'를 넣어줘.</div>
+      <div class="acts"><button class="cp" data-t="u27">⧉ 복사</button><button class="pill done-b" data-k="p2-5">완료</button></div></div></div>
+  <div class="widget">
+    <div class="mg" id="mg">
+      <span class="no" id="mgNo">1 / 4</span>
+      <div class="sc"><i></i><b>{{+1:s}}~{{+5:s}}</b><span>GED 시스템 온라인 지원</span></div>
+      <div class="sc"><i></i><b>{{+6:s}}~{{+8:s}}</b><span>담임·영재업무 교사 추천</span></div>
+      <div class="sc"><i></i><b>{{+10:s}}~{{+30:s}}</b><span>온라인 선교육 15차시</span></div>
+      <div class="sc"><i></i><b>{{+39~6:s}}</b><span>영재교육대상자 선발평가</span></div>
+      <div class="bar2" id="mgBar"></div>
+    </div>
+    <table class="cmp"><thead><tr><th></th><th>Flow 영상</th><th>Claude 모션그래픽</th></tr></thead><tbody>
+      <tr><td class="nw">잘하는 것</td><td>실사 같은 장면, 소리</td><td>정확한 글자·숫자, 바로 수정</td></tr>
+      <tr><td class="nw">어울리는 곳</td><td>행사 홍보, 수업 도입</td><td>회의 안내, 일정·수치 강조</td></tr></tbody></table>
+    </div>
+</div></section>
+
 <!-- Flow -->
-<section class="slide" data-sec="p2" data-t="2-4 +영상 Flow"><div class="two">
-  <div><p class="k">2-4 · Google Flow</p><h2><span class="plus">+영상</span><br>8초 안내 영상 만들기</h2>
+<section class="slide" data-sec="p2" data-t="2-4 +실사 영상 Flow"><div class="two">
+  <div><p class="k">2-4 · Google Flow</p><h2><span class="plus">+실사 영상</span><br>실사 바탕 8초 안내 영상</h2>
     <p class="d">무료 구글 계정도 매일 크레딧이 들어옵니다. 모델은 크레딧이 적게 드는 Lite나 Fast를 고르세요.</p>
     <ol class="d" style="padding-left:1.2em;margin:0 0 14px;font-size:24px">
       <li data-ek>Flow 접속 → 새 프로젝트</li>
@@ -616,48 +731,24 @@ K-에듀파인
     <p class="note" data-ek>영상 속 한글 글자는 잘 깨집니다. 글자는 넣지 말고 장면만 만드세요.</p></div>
   <div class="chat">
     <p class="k" style="align-self:flex-end;margin:0">① Claude·Gemini에게 영상 프롬프트 부탁하기</p>
-    <div class="u" id="u24" data-ek>교직원 대상 시·도간 교류 안내 영상의 도입 장면을 Google Flow 영상 프롬프트로 써줘. 8초, 장면·카메라 움직임·조명·소리를 넣고, 화면에 글자는 넣지 마. 영어 프롬프트와 한국어 설명을 함께.</div>
+    <div class="u" id="u24" data-ek>학생 대상 영재교육원 모집 안내 영상의 도입 장면을 Google Flow 영상 프롬프트로 써줘. 실제 촬영한 것 같은 실사 스타일, 8초, 장면·카메라 움직임·조명·소리를 넣고, 화면에 글자는 넣지 마. 영어 프롬프트와 한국어 설명을 함께.</div>
     <div class="acts"><button class="cp" data-t="u24">⧉ 복사</button></div>
     <p class="k" style="align-self:flex-end;margin:6px 0 0">② 바로 쓰는 예시 프롬프트 (Flow에 붙여넣기)</p>
-    <div class="u" id="u25" style="font-size:23px" data-ek>A warm, sunlit elementary school hallway on an early spring morning. The camera slowly dollies forward past classroom doors toward a tidy bulletin board. Soft golden light pours through tall windows. Quiet ambient sound: distant children's laughter and birds chirping. No text on screen.</div>
+    <div class="u" id="u25" style="font-size:23px" data-ek>Photorealistic live-action footage, shot on a 35mm cinema camera. Curious elementary school children lean over a classroom table covered with magnifying glasses, small robots and a glowing globe. The camera slowly pushes in as one child lifts a magnifier toward the lens. Warm afternoon light from the window, soft dust in the air. Gentle excited whispers and a soft whimsical piano. No text on screen.</div>
     <div class="acts"><button class="cp" data-t="u25">⧉ 복사</button></div>
   </div>
-</div></section>
-
-<!-- 모션그래픽 -->
-<section class="slide" data-sec="p2" data-t="2-5 +움직임 모션그래픽"><div class="two">
-  <div><p class="k">2-5 · Claude 모션그래픽</p><h2><span class="plus">+움직임</span><br>숫자가 움직이는<br>안내 화면</h2>
-    <p class="d">Claude는 영상 대신 코드로 움직이는 화면을 만듭니다. 날짜와 숫자가 정확하고, 말로 바로 고칠 수 있습니다.</p>
-    <div class="chat">
-      <div class="u" id="u26" style="font-size:24px" data-ek>위 공문 핵심 4가지를 15초 모션그래픽으로 만들어줘. HTML 한 파일, 16:9, 검정 바탕에 흰 글씨와 초록 포인트, 날짜와 숫자가 크게 튀어나오는 애니메이션, 장면마다 3~4초, 끝나면 처음부터 반복.</div>
-      <div class="acts"><button class="cp" data-t="u26" data-doc="1">⧉ 자료 + 요청 복사</button></div>
-      <div class="u" id="u27" style="font-size:24px" data-ek>두 번째 장면은 조금 더 천천히, 마지막에 '모든 소속교원에게 안내'를 넣어줘.</div>
-      <div class="acts"><button class="cp" data-t="u27">⧉ 복사</button><button class="pill done-b" data-k="p2-5">완료</button></div></div></div>
-  <div class="widget">
-    <div class="mg" id="mg">
-      <span class="no" id="mgNo">1 / 4</span>
-      <div class="sc"><i></i><b>10. 12.~13.</b><span>G-인사이트 개요 설정</span></div>
-      <div class="sc"><i></i><b>10. 14.~20.</b><span>시·도간 교류 희망자 신청 접수</span></div>
-      <div class="sc"><i></i><b>10. 20.(화)</b><span>신청서·복귀 서류 제출 마감</span></div>
-      <div class="sc"><i></i><b>11. 9.</b><span>인원 현황 공개, 이후 포기 불가</span></div>
-      <div class="bar2" id="mgBar"></div>
-    </div>
-    <table class="cmp"><thead><tr><th></th><th>Flow 영상</th><th>Claude 모션그래픽</th></tr></thead><tbody>
-      <tr><td class="nw">잘하는 것</td><td>실사 같은 장면, 소리</td><td>정확한 글자·숫자, 바로 수정</td></tr>
-      <tr><td class="nw">어울리는 곳</td><td>행사 홍보, 수업 도입</td><td>회의 안내, 일정·수치 강조</td></tr></tbody></table>
-    <p class="smp" style="margin-top:10px">완성본 예시 · 실습 공문 기준</p></div>
 </div></section>
 
 <!-- 12 3-1 -->
 <section class="slide" data-sec="p3" data-t="3-1 +HTML"><div class="two">
   <div><p class="k">3단계</p><h2><span class="plus">+HTML</span><br>회의 발표 자료</h2>
     <div class="chat">
-      <div class="att"><i>T</i><div><b>시·도간 교류 공문 (본문복사)</b><small>붙여넣은 텍스트</small></div></div>
-      <div class="u" id="u31" data-ek>위 공문 내용을 교직원 회의 화면에 띄울 HTML 발표 자료로 만들어줘. 6장, 키보드 방향키로 넘기기, 큰 글씨, 장마다 핵심 한 문장만.</div>
+      <div class="att"><i>T</i><div><b>영재교육원 선발 공문 (본문복사)</b><small>붙여넣은 텍스트</small></div></div>
+      <div class="u" id="u31" data-ek>위 공문 내용을 우리 반 학생·학부모 안내 화면에 띄울 HTML 발표 자료로 만들어줘. 6장, 키보드 방향키로 넘기기, 큰 글씨, 장마다 핵심 한 문장만.</div>
       <div class="acts"><button class="cp" data-t="u31" data-doc="1">⧉ 자료 + 요청 복사</button><button class="pill done-b" data-k="p3-1">완료</button></div></div>
     <p class="note" data-ek>Gemini는 입력창 아래 도구에서 Canvas를 켜면 미리보기가 열립니다.</p></div>
   <div class="widget"><div class="mdeck" id="mdeck"></div>
-    <div class="links" style="justify-content:space-between;align-items:center"><span class="smp">완성본 예시 · 실습 공문 기준</span><span><button class="pill" id="mPrev">← 이전</button> <button class="pill" id="mNext">다음 →</button></span></div></div>
+    <div class="links" style="justify-content:space-between;align-items:center"><span></span><span><button class="pill" id="mPrev">← 이전</button> <button class="pill" id="mNext">다음 →</button></span></div></div>
 </div></section>
 
 <!-- 13 3-2 -->
@@ -669,7 +760,7 @@ K-에듀파인
   <div class="chat">
     <div class="u" id="u32" data-ek>글자를 더 크게 하고, 색은 짙은 청록과 흰색으로 바꿔줘.</div>
     <div class="acts"><button class="cp" data-t="u32">⧉ 복사</button></div>
-    <div class="u" id="u33" data-ek>마지막 장에 '문의: 교무실 내선 201'을 넣어줘.</div>
+    <div class="u" id="u33" data-ek>마지막 장에 '문의: 담임 선생님'을 넣어줘.</div>
     <div class="acts"><button class="cp" data-t="u33">⧉ 복사</button></div>
   </div>
 </div></section>
@@ -677,19 +768,19 @@ K-에듀파인
 <!-- 14 퀴즈 체험 -->
 <section class="slide" data-sec="p4" data-t="퀴즈 체험"><div class="full">
   <div class="qz widget">
-    <div class="who"><label for="pname">이름 또는 학교</label><input id="pname" class="pname" placeholder="예: 안성초 교감"><span class="live" id="qLive"></span></div>
+    <div class="who"><label for="pname">이름 또는 학교</label><input id="pname" class="pname" placeholder="예: 오남초 4학년 김○○"><span class="live" id="qLive"></span></div>
     <div class="qrow"><span id="qn">문제 1 / 5</span><span>점수 <b id="qs" style="color:var(--ink)">0</b> / 5</span></div>
     <div class="q" id="qq"></div>
     <div class="ox"><button id="bo">O</button><button id="bx">X</button></div>
     <div class="fb" id="fb"></div>
-    <div class="qrow" style="margin-top:24px"><span class="smp">실습 공문 기준 문항입니다</span><span><button class="pill showres" data-tab="quiz">참여 결과</button> <button class="pill" id="qr">처음부터</button> <button class="pill dark" id="qnx">다음 문제</button></span></div>
+    <div class="qrow" style="margin-top:24px"><span></span><span><button class="pill showres" data-tab="quiz">참여 결과</button> <button class="pill" id="qr">처음부터</button> <button class="pill dark" id="qnx">다음 문제</button></span></div>
   </div>
 </div></section>
 
 <!-- 14b 실시간 결과 -->
 <section class="slide" data-sec="p4" data-t="실시간 결과"><div class="full" style="gap:18px">
   <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap"><div><p class="k">4단계 · 실시간 결과</p><h2 style="margin:0">지금, 우리의 점수</h2></div>
-    <div class="links"><a class="pill dark sheetlink" href="https://docs.google.com/spreadsheets/d/1gl0ywtK0Cpare6lKb1jD4s0V5wCTBbziixicV8SJuek/edit?usp=sharing" target="_blank" rel="noopener">결과 시트 바로 가기</a><button class="pill showres" data-tab="quiz">크게 보기</button></div></div>
+    <div class="links"><a class="pill dark sheetlink" href="https://docs.google.com/spreadsheets/d/1nfazKUIj9_vVrPrj1hnHxSA4cOr-6EoAFKRcPC5-KPM/edit?usp=sharing" target="_blank" rel="noopener">결과 시트 바로 가기</a><button class="pill showres" data-tab="quiz">크게 보기</button></div></div>
   <div class="lv widget">
     <div><div class="kpi lvk" id="lvKpi"></div><div id="lvBars"></div></div>
     <div><p class="k" style="margin:0 0 10px">점수 순위</p><div class="lvr" id="lvRank"></div></div>
@@ -734,41 +825,43 @@ K-에듀파인
       <li data-ek>본문을 전체 선택(Ctrl+A)해서 복사 · 여기서는 [복사] 버튼</li>
       <li data-ek>차곡 열기 → 📥 자료 넣기 칸을 한 번 누르기</li></ol>
     <div class="links"><button class="pill dark cp2" data-t="msg">쪽지 내용 복사</button><a class="pill" href="https://shimhuncheol.github.io/chagok/" target="_blank" rel="noopener">차곡 열기</a></div>
-    <p class="smp" style="margin-top:16px">실습용 재현 화면 · 보낸 사람과 받는 사람 이름은 ○○로 가렸습니다</p></div>
+    </div>
   <div style="display:flex;justify-content:center"><div class="gm widget">
       <div class="gm-t"><span>쪽지 읽기</span><span class="w">─ ☐ ✕</span></div>
-      <div class="gm-s"><span>&lt;2026학년도 학교평가 및 2027학교교육과정 수립을 위한 설문 참여 안내&gt;</span><span class="pr">인쇄 ⎙</span></div>
-      <div class="gm-time">보낸 시간 : 2026년 11월 24일 오전 08:55</div>
-      <div class="gm-b"><button class="gm-copy cp2" data-t="msg">복사</button>
-        <p><b>안녕하세요?</b><br><b>2026학년도 오남교육 한해살이를 알차게 해 주신 모든 선생님들께 진심으로 감사드립니다. 내년에도 더 행복한 오남교육을 위해 <span class="pk">[2026학년도 학교평가 및 2027학년도 학교교육과정 수립을 위한 설문]</span>을 진행하고자 합니다.</b></p>
-        <p><b>1)교원용 설문<br>&nbsp; - 설문기간: 11.24(화)~11.27(금)<br>&nbsp; - 참여방법: e알리미 앱-회신 메세지로 설문 참여<br>2)학부모 설문<br>&nbsp; - 설문기간: 11.24(화)~11.30(월)<br>&nbsp; - 참여방볍: e알리미 앱-회신 메세지로 설문 참여<br>&nbsp;&nbsp;&nbsp; <span class="bl">(※협조: 알림장이나 학급알리미에 학부모 설문 참여 안내)</span><br>3)학생 설문<br>&nbsp; - 설문대상: 4,5,6학년<br>&nbsp; - 설문기간: 11.24(화)~11.27(금)<br>&nbsp; - 참여방법: 네어버폼 설문(붙임파일:링크와 큐알 활용)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 학급에서 태블릿 등으로 일괄 실시</b></p>
-        <p><b>협조와 관심 항상 감사합니다!!^^</b></p>
-      </div>
+      <div class="gm-s"><span>제목 없음</span><span class="pr">인쇄 ⎙</span></div>
+      <div class="gm-time">보낸 시간 : {{+0:T}} 오전 08:56</div>
+      <div class="gm-b"><button class="gm-copy cp2" data-t="msg">복사</button><p><b>안녕하세요~ 회장님 간사님<br>오늘 회장님 소속교(기관)로 조원청사 공간 활용 수요 조사 공문이 발송되었습니다.<br><br>공간 활용에 수요가 있으신 연구회에서는 붙임 파일을 작성하셔서<br>{{+2:K}} 12시까지 공문을 제출해 주시기 바랍니다.<br><br>더불어 연구회 결과 보고 및 정산 관련 서류는 <u class="rd2">{{+1:K}}까지</u><br>연구회 멘토링을 담당했던 멘토에게 꼭 제출을 부탁드립니다.<br><br>아래는 연구회 평가 관련 일정입니다. <br>1. 연구회 -&gt; 멘토 서류 제출({{+1:K}}까지)<br>2. 멘토 -&gt; 역량과 서류 제출({{+3:K}}까지)<br>3. 멘토 제출 파일 취합 및 정리({{+4:k}})<br>4. 최종보고서 평가({{+5:k}})<br>   - 상위 50% 연구회 : 2027년 재지정<br>   - 상위 20% 연구회 : 교육감 표창(연구회별 1명)<br>5. 우수 연구회 결과 알림({{+6:k}})<br>6. 교육감 표창 대상자 공적조서 작성 후 제출({{+6:k}}~{{+8:k}})<br>   (상위 20% 우수 연구회 대상)<br><br>위 계획에 의해 {{+5:K}} 연구회 최종 보고서 평가가 진행될 예정이며, 평가에 사용될 최종보고서는 연구회가 {{+1:k}}까지 멘토에게 제출한 파일을 기초로 할 예정입니다. <br><br>즉 연구회에서 역량과로 제출하는 공문의 자료는 도교육청 보고 및 결과 보관용입니다. 일정을 참고하시어 자료 제출이 늦지 않도록 잘 챙겨주시기 바랍니다.</b></p></div>
       <div class="gm-h">⌃ 발신자</div>
-      <div class="gm-c"><span class="chip"><i class="gav"></i>김○○ 교사</span></div>
+      <div class="gm-c"><span class="chip"><i class="gav"></i>김○○ 장학사</span></div>
       <div class="gm-h">⌃ 첨부파일 (1개)<span class="dl">다운로드 ⤓</span></div>
-      <div class="gm-c"><span class="chip"><i class="hw">한</i>학생 설문 링크 및 큐알.hwpx <small>63 KB</small></span></div>
-      <div class="gm-h">⌃ 수신자 (부서 : 0, 수신인 : 25)</div>
-      <div class="gm-c"><span class="chip"><i class="gav"></i>강○○ ****(****)</span><span class="chip"><i class="gav"></i>강○○ 보건교사(오남초등학교 보건실)</span><span class="chip"><i class="gav"></i>김○○ 교사(오남초등학교 담임교사)</span></div>
+      <div class="gm-c"><span class="chip"><i class="hw" style="background:#f0642d">Z</i>조원청사 공간 활용 수요 조사.7z <small>57 KB</small></span></div>
+      <div class="gm-h">⌃ 수신자 (부서 : 0, 수신인 : 1)</div>
+      <div class="gm-c"><span class="chip me"><i class="gav"></i>심훈철 교사(오남초등학교 4학년)</span></div>
       <div class="gm-f"><span class="bb">답장</span><span class="bb">전달</span><span class="wb">삭제</span><span class="wb">닫기</span></div>
     </div></div>
-  <pre id="msg" hidden>안녕하세요? 
-2026학년도 오남교육 한해살이를 알차게 해 주신 모든 선생님들께 진심으로 감사드립니다. 내년에도 더 행복한 오남교육을 위해 [2026학년도 학교평가 및 2027학년도 학교교육과정 수립을 위한 설문]을 진행하고자 합니다.
+  <pre id="msg" hidden>안녕하세요~ 회장님 간사님
+오늘 회장님 소속교(기관)로 조원청사 공간 활용 수요 조사 공문이 발송되었습니다.
 
-1)교원용 설문
-  - 설문기간: 11.24(화)~11.27(금)
-  - 참여방법: e알리미 앱-회신 메세지로 설문 참여
-2)학부모 설문
-   - 설문기간: 11.24(화)~11.30(월)
-   - 참여방볍: e알리미 앱-회신 메세지로 설문 참여
-     (※협조: 알림장이나 학급알리미에 학부모 설문 참여 안내)
-3)학생 설문
-   - 설문대상: 4,5,6학년
-   - 설문기간: 11.24(화)~11.27(금)
-   - 참여방법: 네어버폼 설문(붙임파일:링크와 큐알 활용)
-                   학급에서 태블릿 등으로 일괄 실시
+공간 활용에 수요가 있으신 연구회에서는 붙임 파일을 작성하셔서
+{{+2:K}} 12시까지 공문을 제출해 주시기 바랍니다.
 
-협조와 관심 항상 감사합니다!!^^</pre>
+더불어 연구회 결과 보고 및 정산 관련 서류는 {{+1:K}}까지
+연구회 멘토링을 담당했던 멘토에게 꼭 제출을 부탁드립니다.
+
+아래는 연구회 평가 관련 일정입니다. 
+1. 연구회 -&gt; 멘토 서류 제출({{+1:K}}까지)
+2. 멘토 -&gt; 역량과 서류 제출({{+3:K}}까지)
+3. 멘토 제출 파일 취합 및 정리({{+4:k}})
+4. 최종보고서 평가({{+5:k}})
+   - 상위 50% 연구회 : 2027년 재지정
+   - 상위 20% 연구회 : 교육감 표창(연구회별 1명)
+5. 우수 연구회 결과 알림({{+6:k}})
+6. 교육감 표창 대상자 공적조서 작성 후 제출({{+6:k}}~{{+8:k}})
+   (상위 20% 우수 연구회 대상)
+
+위 계획에 의해 {{+5:K}} 연구회 최종 보고서 평가가 진행될 예정이며, 평가에 사용될 최종보고서는 연구회가 {{+1:k}}까지 멘토에게 제출한 파일을 기초로 할 예정입니다. 
+
+즉 연구회에서 역량과로 제출하는 공문의 자료는 도교육청 보고 및 결과 보관용입니다. 일정을 참고하시어 자료 제출이 늦지 않도록 잘 챙겨주시기 바랍니다.</pre>
 </div></section>
 
 <!-- 17b 차곡 체험 -->
@@ -779,7 +872,7 @@ K-에듀파인
       <li data-ek>필요한 것만 체크하고 ✅ 입력</li>
       <li data-ek>📅 할 일 보기에서 달력 확인</li></ol>
     <div class="links"><a class="pill dark" href="https://shimhuncheol.github.io/chagok/" target="_blank" rel="noopener">차곡 열기</a><button class="pill done-b" data-k="p5-1">완료</button></div></div>
-  <div class="widget"><img class="shot" src="img/chagok-msg.jpg" alt="차곡에 설문 안내 쪽지를 붙여넣은 정리 결과 화면"><p class="smp" style="margin-top:10px">설문 안내 쪽지를 차곡에 붙여넣은 실제 결과 화면</p></div>
+  <div class="widget"><img class="shot" src="img/chagok-msg2.jpg" alt="차곡에 연구회 일정 쪽지를 붙여넣은 정리 결과 화면"></div>
 </div></section>
 
 <!-- 18 5-2 -->
@@ -788,7 +881,7 @@ K-에듀파인
     <p class="d">차곡도 이렇게 말로 시작했습니다. 새 채팅에 쪽지와 함께 넣고, 무엇을 넣으면 무엇이 나와야 하는지만 말합니다.</p>
     <div class="links"><a class="pill" href="https://claude.ai" target="_blank" rel="noopener">Claude</a><a class="pill" href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a><button class="pill done-b" data-k="p5-2">완료</button></div></div>
   <div class="chat">
-    <div class="att"><i>T</i><div><b>설문 안내 쪽지 (메신저)</b><small>붙여넣은 텍스트</small></div></div>
+    <div class="att"><i>T</i><div><b>연구회 일정 쪽지 (메신저)</b><small>붙여넣은 텍스트</small></div></div>
     <div class="u" id="u51" data-ek>위 쪽지처럼 붙여넣은 글에서 날짜가 나오는 일을 모두 찾아, 날짜순 할 일 목록으로 보여주는 웹앱을 만들어줘. 글을 붙여넣는 칸과 [정리하기] 버튼, 할 일마다 날짜·내용·D-day·완료 체크를 넣고, HTML 한 파일로.</div>
     <div class="acts"><button class="cp" data-t="u51" data-doc="msg">⧉ 자료 + 요청 복사</button></div>
   </div>
@@ -800,7 +893,7 @@ K-에듀파인
     <p class="d">필요한 기능을 하나씩 말로 더합니다. 코드를 몰라도 프로그램이 자랍니다.</p>
     <div class="links"><button class="pill done-b" data-k="p5-3">완료</button></div></div>
   <div class="chat">
-    <div class="u" id="u52" data-ek>기간(11.24~11.27)은 시작일과 마감일을 한 줄로 묶어서 보여줘.</div>
+    <div class="u" id="u52" data-ek>기간이 있는 일(공적조서 작성처럼)은 시작일과 마감일을 한 줄로 묶어서 보여줘.</div>
     <div class="acts"><button class="cp" data-t="u52">⧉ 복사</button></div>
     <div class="u" id="u53" data-ek>마감이 3일 이내로 남은 일은 빨간색으로 표시해줘.</div>
     <div class="acts"><button class="cp" data-t="u53">⧉ 복사</button></div>
@@ -809,29 +902,17 @@ K-에듀파인
   </div>
 </div></section>
 
-<!-- 20 5-4 -->
-<section class="slide" data-sec="p5" data-t="5-5 검증과 공유"><div class="two">
-  <div><p class="k">5-5</p><h2>날짜를 제대로<br>찾았나요?</h2>
-    <p class="d">차곡과 내가 만든 앱이 찾은 날짜를 쪽지와 맞춰 봅니다. 앱은 날짜를 찾고, 할 일 이름과 판단은 사람이 합니다.</p>
-    <p class="note" data-ek>다 만든 앱을 누구나 쓰게 하려면: Claude는 공유 링크, Gemini Canvas는 공유 버튼, 오래 쓸 앱은 차곡처럼 GitHub Pages에 올립니다.</p>
-    <div class="links"><button class="pill done-b" data-k="p5-4">완료</button></div></div>
-  <div><table class="tb"><thead><tr><th>설문</th><th>기간</th><th>방법</th></tr></thead><tbody>
-    <tr><td data-ek>교원용</td><td class="nw" data-ek>11. 24.(화)~11. 27.(금)</td><td data-ek>e알리미 앱 회신 메시지</td></tr>
-    <tr><td data-ek>학부모</td><td class="nw" data-ek>11. 24.(화)~11. 30.(월)</td><td data-ek>e알리미 앱 회신 메시지 · 알림장·학급알리미로 참여 안내(협조)</td></tr>
-    <tr><td data-ek>학생 (4·5·6학년)</td><td class="nw" data-ek>11. 24.(화)~11. 27.(금)</td><td data-ek>네이버폼, 학급에서 태블릿으로 일괄 실시</td></tr></tbody></table></div>
-</div></section>
-
 <!-- 21 치트시트 -->
 <section class="slide" data-sec="p6" data-t="프롬프트 사다리"><div class="full">
   <h2 style="margin-bottom:0">오늘 올라온 계단: 자료 위에 한 줄씩</h2>
   <table class="tb" id="cheat"><thead><tr><th>단계</th><th>더하는 한 줄</th><th>예시</th></tr></thead><tbody>
     <tr><td class="nw" data-ek>딸각</td><td data-ek>자료 + 요청</td><td data-ek>위 내용을 요약해줘.</td></tr>
-    <tr><td class="nw" data-ek>+대상</td><td data-ek>누가, 얼마나, 어떤 모양</td><td data-ek>교장선생님 보고용으로 3줄, 일정은 표로.</td></tr>
-    <tr><td class="nw" data-ek>+형식</td><td data-ek>문서 종류, 말투, 분량</td><td data-ek>메신저 안내문으로, 정중하게, 300자 이내.</td></tr>
+    <tr><td class="nw" data-ek>+대상</td><td data-ek>누가, 얼마나, 어떤 모양</td><td data-ek>담임이 챙길 일 중심으로 3줄, 일정은 표로.</td></tr>
+    <tr><td class="nw" data-ek>+형식</td><td data-ek>문서 종류, 말투, 분량</td><td data-ek>학부모 알림장 안내문으로, 친절하게, 300자 이내.</td></tr>
     <tr><td class="nw" data-ek>+근거</td><td data-ek>자료를 주고 묻기</td><td data-ek>NotebookLM에 자료를 넣고 질문, 근거 번호 확인.</td></tr>
     <tr><td class="nw" data-ek>+이미지</td><td data-ek>장면, 분위기, 비율, 여백</td><td data-ek>세로 포스터 배경, 위쪽은 비우고 글자는 넣지 마.</td></tr>
-    <tr><td class="nw" data-ek>+영상</td><td data-ek>장면, 카메라, 조명, 소리</td><td data-ek>8초, 천천히 다가가는 카메라, 글자는 넣지 마.</td></tr>
     <tr><td class="nw" data-ek>+움직임</td><td data-ek>길이, 장면 수, 무엇이 튀어나올지</td><td data-ek>15초 모션그래픽, 숫자가 크게 튀어나오게.</td></tr>
+    <tr><td class="nw" data-ek>+실사 영상</td><td data-ek>실사 스타일, 장면, 카메라, 조명, 소리</td><td data-ek>실사처럼, 8초, 천천히 다가가는 카메라, 글자는 넣지 마.</td></tr>
     <tr><td class="nw" data-ek>+HTML</td><td data-ek>HTML로, 장 수, 넘기기</td><td data-ek>HTML 발표 자료 6장, 방향키로 넘기기.</td></tr>
     <tr><td class="nw" data-ek>+상호작용</td><td data-ek>누르면 무엇이 나오는지</td><td data-ek>OX를 누르면 정답과 근거가 나오게.</td></tr>
     <tr><td class="nw" data-ek>+기능</td><td data-ek>넣으면 무엇이 나오는지</td><td data-ek>공문을 붙여넣으면 날짜별 할 일과 D-day가 나오게.</td></tr>
@@ -844,11 +925,30 @@ K-에듀파인
   <div><p class="k">마무리</p><h2>내일, 우리 학교에서<br>해볼 업무 하나</h2>
     <ul class="d" style="padding-left:1.1em"><li data-ek>실명·개인정보는 넣지 않습니다.</li><li data-ek>내부 문서는 발췌·가공해서 넣습니다.</li><li data-ek>AI 답은 원문으로 확인합니다.</li></ul></div>
   <div class="chat widget">
-    <div class="who" style="align-self:flex-end"><label for="pname2">이름 또는 학교</label><input id="pname2" class="pname" placeholder="예: 안성초 교감"></div>
-    <textarea id="mine" rows="5" placeholder="예: 학교운영위원회 회의록 요약, 방과후 신청 안내문, 교직원 연수 퀴즈" style="border-radius:28px;padding:24px 30px;font-size:26px;background:var(--bub);border:0"></textarea>
-    <div class="acts" style="align-items:center"><span class="live" id="tLive"></span><button class="cp cp2" data-t="mine">⧉ 복사</button><button class="pill showres" data-tab="tasks">모두의 업무 보기</button><a class="pill sheetlink" href="https://docs.google.com/spreadsheets/d/1gl0ywtK0Cpare6lKb1jD4s0V5wCTBbziixicV8SJuek/edit?usp=sharing" target="_blank" rel="noopener">결과 시트</a><button class="pill dark" id="tSend">제출</button></div>
+    <div class="who" style="align-self:flex-end"><label for="pname2">이름 또는 학교</label><input id="pname2" class="pname" placeholder="예: 오남초 4학년 김○○"></div>
+    <textarea id="mine" rows="5" placeholder="예: 학부모 상담 안내문, 학급 행사 카드뉴스, 우리 반 단원 퀴즈" style="border-radius:28px;padding:24px 30px;font-size:26px;background:var(--bub);border:0"></textarea>
+    <div class="acts" style="align-items:center"><span class="live" id="tLive"></span><button class="cp cp2" data-t="mine">⧉ 복사</button><button class="pill showres" data-tab="tasks">모두의 업무 보기</button><a class="pill sheetlink" href="https://docs.google.com/spreadsheets/d/1nfazKUIj9_vVrPrj1hnHxSA4cOr-6EoAFKRcPC5-KPM/edit?usp=sharing" target="_blank" rel="noopener">결과 시트</a><button class="pill dark" id="tSend">제출</button></div>
     <p class="a" style="text-align:right;color:var(--mut)">수고 많으셨습니다.</p>
   </div>
+</div></section>
+
+<section class="slide" data-sec="p6" data-t="함께 배워요 · 연구회"><div class="full">
+  <p class="k">함께 배워요</p><h2 style="margin-bottom:40px">연수가 끝나도, 같이 배우는 곳</h2>
+  <div class="clubs">
+  <div class="club">
+    <div class="qr" style="width:250px;height:250px;padding:12px;border-radius:22px;flex:none"><svg width="100%" height="100%" version="1.1" viewBox="0 0 27 27" xmlns="http://www.w3.org/2000/svg"><path d="M1,1H2V2H1zM2,1H3V2H2zM3,1H4V2H3zM4,1H5V2H4zM5,1H6V2H5zM6,1H7V2H6zM7,1H8V2H7zM11,1H12V2H11zM13,1H14V2H13zM15,1H16V2H15zM19,1H20V2H19zM20,1H21V2H20zM21,1H22V2H21zM22,1H23V2H22zM23,1H24V2H23zM24,1H25V2H24zM25,1H26V2H25zM1,2H2V3H1zM7,2H8V3H7zM9,2H10V3H9zM13,2H14V3H13zM15,2H16V3H15zM17,2H18V3H17zM19,2H20V3H19zM25,2H26V3H25zM1,3H2V4H1zM3,3H4V4H3zM4,3H5V4H4zM5,3H6V4H5zM7,3H8V4H7zM9,3H10V4H9zM12,3H13V4H12zM16,3H17V4H16zM19,3H20V4H19zM21,3H22V4H21zM22,3H23V4H22zM23,3H24V4H23zM25,3H26V4H25zM1,4H2V5H1zM3,4H4V5H3zM4,4H5V5H4zM5,4H6V5H5zM7,4H8V5H7zM9,4H10V5H9zM10,4H11V5H10zM11,4H12V5H11zM13,4H14V5H13zM14,4H15V5H14zM17,4H18V5H17zM19,4H20V5H19zM21,4H22V5H21zM22,4H23V5H22zM23,4H24V5H23zM25,4H26V5H25zM1,5H2V6H1zM3,5H4V6H3zM4,5H5V6H4zM5,5H6V6H5zM7,5H8V6H7zM11,5H12V6H11zM12,5H13V6H12zM13,5H14V6H13zM14,5H15V6H14zM17,5H18V6H17zM19,5H20V6H19zM21,5H22V6H21zM22,5H23V6H22zM23,5H24V6H23zM25,5H26V6H25zM1,6H2V7H1zM7,6H8V7H7zM13,6H14V7H13zM14,6H15V7H14zM19,6H20V7H19zM25,6H26V7H25zM1,7H2V8H1zM2,7H3V8H2zM3,7H4V8H3zM4,7H5V8H4zM5,7H6V8H5zM6,7H7V8H6zM7,7H8V8H7zM9,7H10V8H9zM11,7H12V8H11zM13,7H14V8H13zM15,7H16V8H15zM17,7H18V8H17zM19,7H20V8H19zM20,7H21V8H20zM21,7H22V8H21zM22,7H23V8H22zM23,7H24V8H23zM24,7H25V8H24zM25,7H26V8H25zM9,8H10V9H9zM10,8H11V9H10zM12,8H13V9H12zM15,8H16V9H15zM17,8H18V9H17zM1,9H2V10H1zM7,9H8V10H7zM9,9H10V10H9zM10,9H11V10H10zM11,9H12V10H11zM13,9H14V10H13zM14,9H15V10H14zM15,9H16V10H15zM16,9H17V10H16zM17,9H18V10H17zM18,9H19V10H18zM19,9H20V10H19zM22,9H23V10H22zM23,9H24V10H23zM24,9H25V10H24zM2,10H3V11H2zM4,10H5V11H4zM9,10H10V11H9zM10,10H11V11H10zM12,10H13V11H12zM13,10H14V11H13zM16,10H17V11H16zM20,10H21V11H20zM21,10H22V11H21zM22,10H23V11H22zM23,10H24V11H23zM24,10H25V11H24zM1,11H2V12H1zM3,11H4V12H3zM5,11H6V12H5zM7,11H8V12H7zM8,11H9V12H8zM12,11H13V12H12zM13,11H14V12H13zM14,11H15V12H14zM15,11H16V12H15zM16,11H17V12H16zM17,11H18V12H17zM18,11H19V12H18zM21,11H22V12H21zM22,11H23V12H22zM24,11H25V12H24zM25,11H26V12H25zM1,12H2V13H1zM2,12H3V13H2zM4,12H5V13H4zM6,12H7V13H6zM9,12H10V13H9zM10,12H11V13H10zM12,12H13V13H12zM15,12H16V13H15zM16,12H17V13H16zM17,12H18V13H17zM18,12H19V13H18zM21,12H22V13H21zM22,12H23V13H22zM25,12H26V13H25zM1,13H2V14H1zM2,13H3V14H2zM3,13H4V14H3zM4,13H5V14H4zM7,13H8V14H7zM9,13H10V14H9zM10,13H11V14H10zM11,13H12V14H11zM12,13H13V14H12zM13,13H14V14H13zM17,13H18V14H17zM19,13H20V14H19zM20,13H21V14H20zM25,13H26V14H25zM1,14H2V15H1zM6,14H7V15H6zM8,14H9V15H8zM9,14H10V15H9zM10,14H11V15H10zM11,14H12V15H11zM13,14H14V15H13zM14,14H15V15H14zM16,14H17V15H16zM20,14H21V15H20zM24,14H25V15H24zM1,15H2V16H1zM4,15H5V16H4zM5,15H6V16H5zM7,15H8V16H7zM8,15H9V16H8zM10,15H11V16H10zM16,15H17V16H16zM17,15H18V16H17zM18,15H19V16H18zM20,15H21V16H20zM21,15H22V16H21zM22,15H23V16H22zM24,15H25V16H24zM25,15H26V16H25zM1,16H2V17H1zM4,16H5V17H4zM8,16H9V17H8zM9,16H10V17H9zM12,16H13V17H12zM13,16H14V17H13zM16,16H17V17H16zM17,16H18V17H17zM18,16H19V17H18zM20,16H21V17H20zM22,16H23V17H22zM23,16H24V17H23zM25,16H26V17H25zM1,17H2V18H1zM3,17H4V18H3zM4,17H5V18H4zM7,17H8V18H7zM8,17H9V18H8zM9,17H10V18H9zM11,17H12V18H11zM13,17H14V18H13zM14,17H15V18H14zM15,17H16V18H15zM16,17H17V18H16zM17,17H18V18H17zM18,17H19V18H18zM19,17H20V18H19zM20,17H21V18H20zM21,17H22V18H21zM23,17H24V18H23zM9,18H10V19H9zM11,18H12V19H11zM12,18H13V19H12zM15,18H16V19H15zM16,18H17V19H16zM17,18H18V19H17zM21,18H22V19H21zM1,19H2V20H1zM2,19H3V20H2zM3,19H4V20H3zM4,19H5V20H4zM5,19H6V20H5zM6,19H7V20H6zM7,19H8V20H7zM10,19H11V20H10zM11,19H12V20H11zM12,19H13V20H12zM13,19H14V20H13zM14,19H15V20H14zM17,19H18V20H17zM19,19H20V20H19zM21,19H22V20H21zM25,19H26V20H25zM1,20H2V21H1zM7,20H8V21H7zM10,20H11V21H10zM16,20H17V21H16zM17,20H18V21H17zM21,20H22V21H21zM1,21H2V22H1zM3,21H4V22H3zM4,21H5V22H4zM5,21H6V22H5zM7,21H8V22H7zM10,21H11V22H10zM11,21H12V22H11zM14,21H15V22H14zM15,21H16V22H15zM16,21H17V22H16zM17,21H18V22H17zM18,21H19V22H18zM19,21H20V22H19zM20,21H21V22H20zM21,21H22V22H21zM23,21H24V22H23zM1,22H2V23H1zM3,22H4V23H3zM4,22H5V23H4zM5,22H6V23H5zM7,22H8V23H7zM11,22H12V23H11zM12,22H13V23H12zM14,22H15V23H14zM15,22H16V23H15zM16,22H17V23H16zM17,22H18V23H17zM19,22H20V23H19zM24,22H25V23H24zM25,22H26V23H25zM1,23H2V24H1zM3,23H4V24H3zM4,23H5V24H4zM5,23H6V24H5zM7,23H8V24H7zM10,23H11V24H10zM16,23H17V24H16zM17,23H18V24H17zM22,23H23V24H22zM23,23H24V24H23zM25,23H26V24H25zM1,24H2V25H1zM7,24H8V25H7zM10,24H11V25H10zM13,24H14V25H13zM17,24H18V25H17zM18,24H19V25H18zM20,24H21V25H20zM21,24H22V25H21zM25,24H26V25H25zM1,25H2V26H1zM2,25H3V26H2zM3,25H4V26H3zM4,25H5V26H4zM5,25H6V26H5zM6,25H7V26H6zM7,25H8V26H7zM9,25H10V26H9zM10,25H11V26H10zM12,25H13V26H12zM13,25H14V26H13zM17,25H18V26H17zM18,25H19V26H18zM22,25H23V26H22zM25,25H26V26H25z" fill="#0d0d0d" fill-opacity="1" fill-rule="nonzero" stroke="none"/></svg></div>
+    <div style="min-width:0"><p class="k" style="margin:0 0 6px" data-ek>온라인 배움터</p><h3 style="margin:0 0 12px;font-size:38px;white-space:nowrap" data-ek>ATC Circle 0 소통방</h3>
+      <p class="d" style="font-size:24px;margin:0 0 20px" data-ek>오픈채팅방에서 실습 자료와 새 소식을 나누며 온라인으로 함께 배웁니다.</p>
+      <a class="pill dark" href="https://joo.is/talkwithatc" target="_blank" rel="noopener">소통방 바로가기</a><p class="addr">joo.is/talkwithatc</p></div>
+  </div>
+  <div class="club">
+    <div class="qr" style="width:250px;height:250px;padding:12px;border-radius:22px;flex:none"><svg width="100%" height="100%" version="1.1" viewBox="0 0 31 31" xmlns="http://www.w3.org/2000/svg"><path d="M1,1H2V2H1zM2,1H3V2H2zM3,1H4V2H3zM4,1H5V2H4zM5,1H6V2H5zM6,1H7V2H6zM7,1H8V2H7zM11,1H12V2H11zM12,1H13V2H12zM15,1H16V2H15zM18,1H19V2H18zM19,1H20V2H19zM20,1H21V2H20zM21,1H22V2H21zM23,1H24V2H23zM24,1H25V2H24zM25,1H26V2H25zM26,1H27V2H26zM27,1H28V2H27zM28,1H29V2H28zM29,1H30V2H29zM1,2H2V3H1zM7,2H8V3H7zM10,2H11V3H10zM13,2H14V3H13zM17,2H18V3H17zM19,2H20V3H19zM21,2H22V3H21zM23,2H24V3H23zM29,2H30V3H29zM1,3H2V4H1zM3,3H4V4H3zM4,3H5V4H4zM5,3H6V4H5zM7,3H8V4H7zM11,3H12V4H11zM13,3H14V4H13zM15,3H16V4H15zM16,3H17V4H16zM18,3H19V4H18zM21,3H22V4H21zM23,3H24V4H23zM25,3H26V4H25zM26,3H27V4H26zM27,3H28V4H27zM29,3H30V4H29zM1,4H2V5H1zM3,4H4V5H3zM4,4H5V5H4zM5,4H6V5H5zM7,4H8V5H7zM10,4H11V5H10zM11,4H12V5H11zM14,4H15V5H14zM17,4H18V5H17zM19,4H20V5H19zM23,4H24V5H23zM25,4H26V5H25zM26,4H27V5H26zM27,4H28V5H27zM29,4H30V5H29zM1,5H2V6H1zM3,5H4V6H3zM4,5H5V6H4zM5,5H6V6H5zM7,5H8V6H7zM12,5H13V6H12zM18,5H19V6H18zM19,5H20V6H19zM23,5H24V6H23zM25,5H26V6H25zM26,5H27V6H26zM27,5H28V6H27zM29,5H30V6H29zM1,6H2V7H1zM7,6H8V7H7zM9,6H10V7H9zM10,6H11V7H10zM16,6H17V7H16zM17,6H18V7H17zM18,6H19V7H18zM19,6H20V7H19zM20,6H21V7H20zM23,6H24V7H23zM29,6H30V7H29zM1,7H2V8H1zM2,7H3V8H2zM3,7H4V8H3zM4,7H5V8H4zM5,7H6V8H5zM6,7H7V8H6zM7,7H8V8H7zM9,7H10V8H9zM11,7H12V8H11zM13,7H14V8H13zM15,7H16V8H15zM17,7H18V8H17zM19,7H20V8H19zM21,7H22V8H21zM23,7H24V8H23zM24,7H25V8H24zM25,7H26V8H25zM26,7H27V8H26zM27,7H28V8H27zM28,7H29V8H28zM29,7H30V8H29zM10,8H11V9H10zM12,8H13V9H12zM14,8H15V9H14zM16,8H17V9H16zM17,8H18V9H17zM18,8H19V9H18zM19,8H20V9H19zM20,8H21V9H20zM21,8H22V9H21zM1,9H2V10H1zM4,9H5V10H4zM6,9H7V10H6zM7,9H8V10H7zM9,9H10V10H9zM10,9H11V10H10zM12,9H13V10H12zM13,9H14V10H13zM15,9H16V10H15zM17,9H18V10H17zM19,9H20V10H19zM20,9H21V10H20zM22,9H23V10H22zM24,9H25V10H24zM3,10H4V11H3zM4,10H5V11H4zM6,10H7V11H6zM9,10H10V11H9zM10,10H11V11H10zM12,10H13V11H12zM14,10H15V11H14zM16,10H17V11H16zM17,10H18V11H17zM21,10H22V11H21zM22,10H23V11H22zM23,10H24V11H23zM24,10H25V11H24zM26,10H27V11H26zM29,10H30V11H29zM2,11H3V12H2zM3,11H4V12H3zM4,11H5V12H4zM7,11H8V12H7zM9,11H10V12H9zM11,11H12V12H11zM13,11H14V12H13zM14,11H15V12H14zM15,11H16V12H15zM16,11H17V12H16zM18,11H19V12H18zM20,11H21V12H20zM22,11H23V12H22zM23,11H24V12H23zM26,11H27V12H26zM27,11H28V12H27zM28,11H29V12H28zM2,12H3V13H2zM3,12H4V13H3zM4,12H5V13H4zM6,12H7V13H6zM8,12H9V13H8zM10,12H11V13H10zM12,12H13V13H12zM13,12H14V13H13zM14,12H15V13H14zM17,12H18V13H17zM19,12H20V13H19zM21,12H22V13H21zM22,12H23V13H22zM23,12H24V13H23zM24,12H25V13H24zM25,12H26V13H25zM27,12H28V13H27zM28,12H29V13H28zM2,13H3V14H2zM5,13H6V14H5zM6,13H7V14H6zM7,13H8V14H7zM8,13H9V14H8zM9,13H10V14H9zM10,13H11V14H10zM11,13H12V14H11zM12,13H13V14H12zM15,13H16V14H15zM16,13H17V14H16zM17,13H18V14H17zM18,13H19V14H18zM21,13H22V14H21zM22,13H23V14H22zM23,13H24V14H23zM26,13H27V14H26zM28,13H29V14H28zM29,13H30V14H29zM3,14H4V15H3zM5,14H6V15H5zM6,14H7V15H6zM10,14H11V15H10zM14,14H15V15H14zM15,14H16V15H15zM16,14H17V15H16zM17,14H18V15H17zM18,14H19V15H18zM20,14H21V15H20zM21,14H22V15H21zM22,14H23V15H22zM4,15H5V16H4zM6,15H7V16H6zM7,15H8V16H7zM10,15H11V16H10zM11,15H12V16H11zM12,15H13V16H12zM14,15H15V16H14zM15,15H16V16H15zM25,15H26V16H25zM26,15H27V16H26zM27,15H28V16H27zM28,15H29V16H28zM29,15H30V16H29zM2,16H3V17H2zM3,16H4V17H3zM5,16H6V17H5zM6,16H7V17H6zM8,16H9V17H8zM10,16H11V17H10zM11,16H12V17H11zM16,16H17V17H16zM18,16H19V17H18zM19,16H20V17H19zM21,16H22V17H21zM23,16H24V17H23zM26,16H27V17H26zM28,16H29V17H28zM2,17H3V18H2zM4,17H5V18H4zM5,17H6V18H5zM7,17H8V18H7zM8,17H9V18H8zM11,17H12V18H11zM13,17H14V18H13zM14,17H15V18H14zM16,17H17V18H16zM18,17H19V18H18zM21,17H22V18H21zM22,17H23V18H22zM28,17H29V18H28zM2,18H3V19H2zM4,18H5V19H4zM6,18H7V19H6zM8,18H9V19H8zM10,18H11V19H10zM11,18H12V19H11zM14,18H15V19H14zM15,18H16V19H15zM17,18H18V19H17zM19,18H20V19H19zM21,18H22V19H21zM22,18H23V19H22zM23,18H24V19H23zM24,18H25V19H24zM26,18H27V19H26zM29,18H30V19H29zM1,19H2V20H1zM3,19H4V20H3zM4,19H5V20H4zM6,19H7V20H6zM7,19H8V20H7zM8,19H9V20H8zM10,19H11V20H10zM11,19H12V20H11zM12,19H13V20H12zM15,19H16V20H15zM19,19H20V20H19zM23,19H24V20H23zM25,19H26V20H25zM28,19H29V20H28zM29,19H30V20H29zM3,20H4V21H3zM5,20H6V21H5zM6,20H7V21H6zM10,20H11V21H10zM11,20H12V21H11zM15,20H16V21H15zM17,20H18V21H17zM18,20H19V21H18zM20,20H21V21H20zM21,20H22V21H21zM23,20H24V21H23zM24,20H25V21H24zM28,20H29V21H28zM29,20H30V21H29zM1,21H2V22H1zM4,21H5V22H4zM5,21H6V22H5zM6,21H7V22H6zM7,21H8V22H7zM8,21H9V22H8zM10,21H11V22H10zM12,21H13V22H12zM13,21H14V22H13zM16,21H17V22H16zM17,21H18V22H17zM18,21H19V22H18zM20,21H21V22H20zM21,21H22V22H21zM22,21H23V22H22zM23,21H24V22H23zM24,21H25V22H24zM25,21H26V22H25zM27,21H28V22H27zM9,22H10V23H9zM10,22H11V23H10zM11,22H12V23H11zM13,22H14V23H13zM15,22H16V23H15zM17,22H18V23H17zM20,22H21V23H20zM21,22H22V23H21zM25,22H26V23H25zM27,22H28V23H27zM28,22H29V23H28zM29,22H30V23H29zM1,23H2V24H1zM2,23H3V24H2zM3,23H4V24H3zM4,23H5V24H4zM5,23H6V24H5zM6,23H7V24H6zM7,23H8V24H7zM13,23H14V24H13zM17,23H18V24H17zM18,23H19V24H18zM19,23H20V24H19zM21,23H22V24H21zM23,23H24V24H23zM25,23H26V24H25zM28,23H29V24H28zM1,24H2V25H1zM7,24H8V25H7zM9,24H10V25H9zM11,24H12V25H11zM12,24H13V25H12zM13,24H14V25H13zM15,24H16V25H15zM16,24H17V25H16zM19,24H20V25H19zM21,24H22V25H21zM25,24H26V25H25zM26,24H27V25H26zM27,24H28V25H27zM1,25H2V26H1zM3,25H4V26H3zM4,25H5V26H4zM5,25H6V26H5zM7,25H8V26H7zM16,25H17V26H16zM17,25H18V26H17zM18,25H19V26H18zM21,25H22V26H21zM22,25H23V26H22zM23,25H24V26H23zM24,25H25V26H24zM25,25H26V26H25zM29,25H30V26H29zM1,26H2V27H1zM3,26H4V27H3zM4,26H5V27H4zM5,26H6V27H5zM7,26H8V27H7zM9,26H10V27H9zM10,26H11V27H10zM11,26H12V27H11zM12,26H13V27H12zM14,26H15V27H14zM16,26H17V27H16zM18,26H19V27H18zM20,26H21V27H20zM23,26H24V27H23zM25,26H26V27H25zM26,26H27V27H26zM27,26H28V27H27zM28,26H29V27H28zM1,27H2V28H1zM3,27H4V28H3zM4,27H5V28H4zM5,27H6V28H5zM7,27H8V28H7zM12,27H13V28H12zM13,27H14V28H13zM19,27H20V28H19zM25,27H26V28H25zM26,27H27V28H26zM27,27H28V28H27zM29,27H30V28H29zM1,28H2V29H1zM7,28H8V29H7zM10,28H11V29H10zM17,28H18V29H17zM18,28H19V29H18zM20,28H21V29H20zM21,28H22V29H21zM22,28H23V29H22zM23,28H24V29H23zM25,28H26V29H25zM28,28H29V29H28zM1,29H2V30H1zM2,29H3V30H2zM3,29H4V30H3zM4,29H5V30H4zM5,29H6V30H5zM6,29H7V30H6zM7,29H8V30H7zM9,29H10V30H9zM11,29H12V30H11zM13,29H14V30H13zM17,29H18V30H17zM21,29H22V30H21zM22,29H23V30H22zM23,29H24V30H23zM24,29H25V30H24zM26,29H27V30H26zM28,29H29V30H28z" fill="#0d0d0d" fill-opacity="1" fill-rule="nonzero" stroke="none"/></svg></div>
+    <div style="min-width:0"><p class="k" style="margin:0 0 6px" data-ek>경기도 교육연구회</p><h3 style="margin:0 0 12px;font-size:38px;white-space:nowrap" data-ek>LiNK 연구회</h3>
+      <p class="d" style="font-size:24px;margin:0 0 20px" data-ek>3주마다 모여 AI 수업과 업무 사례를 나눕니다. 회원 가입은 오픈채팅방에서 안내합니다.</p>
+      <a class="pill dark" href="https://open.kakao.com/o/gpKbWIki" target="_blank" rel="noopener">회원 가입 바로가기</a><p class="addr">open.kakao.com/o/gpKbWIki</p></div>
+  </div>
+  </div>
+  <p class="d" style="margin-top:34px;color:var(--mut);font-size:24px" data-ek>휴대폰 카메라로 QR을 비추면 바로 들어올 수 있어요.</p>
 </div></section>
 
     </div>
@@ -889,7 +989,7 @@ K-에듀파인
 <div class="res" id="res" role="dialog" aria-label="참여 결과">
   <header><h3>참여 결과</h3>
     <div class="tabs"><button data-rt="quiz" class="on">퀴즈 결과</button><button data-rt="tasks">해볼 업무</button></div>
-    <div class="act"><span class="st" id="rSt"></span><a class="sheetlink" href="https://docs.google.com/spreadsheets/d/1gl0ywtK0Cpare6lKb1jD4s0V5wCTBbziixicV8SJuek/edit?usp=sharing" target="_blank" rel="noopener" style="font:inherit;font-size:16px;border:1px solid var(--line);border-radius:999px;padding:8px 16px;color:var(--ink);text-decoration:none">결과 시트 바로 가기</a><button id="rHide">이름 가리기</button><button id="rSince">지금부터 새로 집계</button><button id="rAll">전체 보기</button><button id="rClose">닫기 (Esc)</button></div></header>
+    <div class="act"><span class="st" id="rSt"></span><a class="sheetlink" href="https://docs.google.com/spreadsheets/d/1nfazKUIj9_vVrPrj1hnHxSA4cOr-6EoAFKRcPC5-KPM/edit?usp=sharing" target="_blank" rel="noopener" style="font:inherit;font-size:16px;border:1px solid var(--line);border-radius:999px;padding:8px 16px;color:var(--ink);text-decoration:none">결과 시트 바로 가기</a><button id="rHide">이름 가리기</button><button id="rSince">지금부터 새로 집계</button><button id="rAll">전체 보기</button><button id="rClose">닫기 (Esc)</button></div></header>
   <div class="body"><div id="rBody"></div>
     <div class="cfg"><label for="apiUrl">결과 저장소 주소 (Apps Script 웹 앱 URL). 비워두면 config.js의 주소를 씁니다. 여기 넣은 주소는 이 브라우저에만 적용돼요.</label><input id="apiUrl" placeholder="https://script.google.com/macros/s/.../exec"></div></div>
 </div>
@@ -898,8 +998,16 @@ K-에듀파인
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const VER='v6';
-const store={get(k,d){try{const v=localStorage.getItem('adminkit2:'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('adminkit2:'+k,JSON.stringify(v))}catch(e){}}};
+/* 날짜: 페이지를 여는 날 기준 */
+const TODAY=new Date();TODAY.setHours(0,0,0,0);const WD='일월화수목금토';
+function dAt(sp){const m=/^([+-]\d+)(?:~(\d))?$/.exec(sp);const d=new Date(TODAY);d.setDate(d.getDate()+Number(m[1]));if(m[2]!==undefined){while(d.getDay()!==Number(m[2]))d.setDate(d.getDate()+1)}return d}
+function fmtD(d,c){const y=d.getFullYear(),mo=d.getMonth()+1,da=d.getDate(),w=WD[d.getDay()],yr=y!==TODAY.getFullYear(),p=n=>String(n).padStart(2,'0');
+  return c==='F'?y+'. '+mo+'. '+da+'.('+w+')':c==='S'?(yr?y+'. ':'')+mo+'. '+da+'.('+w+')':c==='s'?(yr?y+'. ':'')+mo+'. '+da+'.':c==='R'?y+'. '+mo+'. '+da+'.':c==='K'?(yr?y+'년 ':'')+mo+'월 '+da+'일('+w+')':c==='k'?(yr?y+'년 ':'')+mo+'월 '+da+'일':c==='T'?y+'년 '+mo+'월 '+da+'일':y+'-'+p(mo)+'-'+p(da)}
+const DRE=/\{\{([+-]\d+(?:~\d)?):([A-Za-z])\}\}/g;const DT=t=>t.replace(DRE,(_,a,c)=>fmtD(dAt(a),c));
+{const tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while((n=tw.nextNode()))if(n.nodeValue.indexOf('{{')>-1)n.nodeValue=DT(n.nodeValue);}
+
+const VER='t7';
+const store={get(k,d){try{const v=localStorage.getItem('teacherkit:'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('teacherkit:'+k,JSON.stringify(v))}catch(e){}}};
 const stage=$('#stage');
 const secs=[['start','시작',10],['p1','1 업무·보고서',20],['p2','2 안내·홍보·영상',30],['p3','3 HTML 발표',15],['p4','4 참여형 퀴즈',10],['p5','5 업무 웹앱',20],['p6','마무리',10]];
 const slides=$$('.slide');const N=slides.length;
@@ -932,7 +1040,7 @@ function flash(b,ok){if(!b.dataset.o)b.dataset.o=b.textContent;b.textContent=ok?
 document.addEventListener('click',async e=>{const b=e.target.closest('.cp,.cp2');if(!b||!b.dataset.t)return;const el=document.getElementById(b.dataset.t);let t=el.tagName==='TABLE'?tText(el):el.tagName==='TEXTAREA'?el.value:(el.id==='doc'||el.id==='msg')?el.textContent:el.innerText;if(b.dataset.doc)t=document.getElementById(b.dataset.doc==='1'?'doc':b.dataset.doc).textContent+'\n\n'+t;const ok=await copyText((el.id==='doc'||el.id==='msg')&&!b.dataset.doc?t:t.trim());flash(b,ok);if(ok&&b.classList.contains('ef-copy'))toast('본문이 클립보드에 복사되었습니다');if(ok&&b.dataset.t==='msg')toast('쪽지 내용을 복사했어요. 차곡에 붙여넣으세요')});
 
 /* 미니 슬라이드 */
-const md=[['2027.3.1.자 시·도간 교류 안내','교직원 회의 · 10월 둘째 주'],['대상: 공립 유·초등교원 모두','특수(국립 포함)·보건·사서·전문상담·영양교사 포함'],['신청은 10월 14일~20일','신청서와 증빙 서류를 학교를 거쳐 교육지원청으로'],['마감 후에는 수정·추가 불가','11월 9일 인원 공개 뒤에는 포기할 수 없습니다.'],['교환·파견 만료자도 서류 제출','복귀자 명부와 복귀 신청서를 10월 20일까지'],['궁금한 점은 교무실로','문의: 교무실 내선 201']];
+const md=[['2027 영재교육원 학생 모집','우리 반 안내 · {{+0:K}}'],['누가 지원할 수 있나요?','2027년 3월 기준 초3~6, 중1~2 재학 예정 학생'],['온라인 지원 {{+1:s}}~{{+5:s}}','GED 시스템에 학생 아이디로 로그인 · 이중 지원 불가'],['선교육 15차시 꼭 이수','{{+10:s}}~{{+30:s}} 동영상 시청, 이수해야 평가 응시'],['선발평가 {{+39~6:K}}','수험표는 {{+37:K}} 오전 9시부터 출력'],['궁금한 점은 담임에게','영재교육원 문의 070-4742-1955']].map(r=>r.map(DT));
 let mi=0;function drawM(){$('#mdeck').innerHTML='<h4>'+md[mi][0]+'</h4><p>'+md[mi][1]+'</p><span class="pg">'+(mi+1)+' / '+md.length+'</span>'}
 $('#mPrev').onclick=()=>{mi=Math.max(0,mi-1);drawM()};$('#mNext').onclick=()=>{mi=Math.min(md.length-1,mi+1);drawM()};drawM();
 
@@ -942,7 +1050,7 @@ function mgGo(){mgS.forEach((x,j)=>x.classList.toggle('on',j===mgI));$('#mgNo').
 mgGo();setInterval(()=>{if(slides[cur]&&slides[cur].contains($('#mg')))mgGo()},3500);
 
 /* 퀴즈 */
-const qs=[['시·도간 교류 희망자 신청 접수 기간은 10월 14일부터 10월 20일까지다.','O','추진 일정: 2026.10.14.(수)~10.20.(화) 시·도간 교류 희망자 신청 접수'],['서류 제출 마감 후에도 희망지를 한 번은 수정할 수 있다.','X','유의사항 2) 서류 제출 마감 후 희망지 수정 절대 불가, 추가 접수 불가'],['휴직 중인 교사에게는 시·도간 교류를 안내하지 않아도 된다.','X','유의사항 4) 모든 소속교원(휴직, 파견, 휴가 중인 교사 등)에게 반드시 안내'],['희망자 인원 현황이 공개(11. 9.)된 뒤에는 신청을 포기할 수 없다.','O','유의사항 3) 인원 현황 공개(2026.11.9.) 이후 포기 불가'],['G-인사이트 개요를 설정하지 않으면 내신서를 작성할 수 없다.','O','추진 일정: ※ 개요 미설정 시, 내신서 작성 불가']];
+const qs=[['학생 이름이나 연락처 같은 개인정보는 생성형 AI에 그대로 넣지 않는다.','O','개인정보는 지우거나 가린 뒤 넣는 것이 기본입니다.'],['AI가 써 준 학부모 안내문은 확인하지 않고 바로 보내도 된다.','X','AI는 날짜나 내용을 틀릴 수 있어서, 보내기 전에 원문과 꼭 맞춰 봅니다.'],['NotebookLM은 내가 넣은 자료를 바탕으로 답하고, 근거가 된 부분을 보여 준다.','O','답의 번호를 누르면 자료 속 근거 문장으로 이동합니다.'],['프롬프트는 짧게 쓸수록 언제나 결과가 더 좋다.','X','누가 읽을지, 어떤 모양으로, 얼마나 길게를 한 줄씩 더하면 결과가 좋아집니다.'],['AI로 만든 이미지나 영상을 학교 홍보물에 쓸 때도 저작권과 초상권을 확인한다.','O','특히 실제 학생 얼굴이나 다른 사람의 작품이 들어가지 않았는지 살핍니다.']];
 let qi=0,sc=0,ans=false;
 function drawQ(){$('#qn').textContent='문제 '+(qi+1)+' / '+qs.length;$('#qq').textContent=qs[qi][0];$('#fb').className='fb';ans=false;$('#qs').textContent=sc}
 function pick(a){if(ans)return;if(!pname()){toast('이름 또는 학교를 먼저 적어 주세요');$('#pname').focus();return}ans=true;const ok=a===qs[qi][1];send({type:'quiz',q:qi+1,a,ok});if(ok)sc++;$('#fb').className='fb '+(ok?'y':'n');$('#fb').textContent=(ok?'정답입니다. ':'아쉬워요. 정답은 '+qs[qi][1]+'. ')+'근거: '+qs[qi][2];$('#qs').textContent=sc}
@@ -1067,6 +1175,13 @@ addEventListener('keydown',e=>{const t=e.target;const typing=t.isContentEditable
   wake()});
 const h0=parseInt((location.hash.match(/^#s(\d+)$/)||[])[1]);go(h0?h0-1:0);
 }
+
+{const box=document.getElementById('nzNews');if(box){const sc=[...box.querySelectorAll('.nz-nw')],dt=document.getElementById('nzDots');let k=0,tm=null;
+ sc.forEach((_,i)=>{const b=document.createElement('button');b.title=(i+1)+'번째 장면';b.onclick=()=>{show(i);loop()};dt.appendChild(b)});
+ function cnt(s){const c=s.querySelector('.nz-cnt');if(!c)return;const to=+c.dataset.to,t0=performance.now(),D=2000;(function f(t){const v=Math.min(1,(t-t0)/D),n=Math.round(to*v);c.textContent=Math.floor(n/60)+':'+String(n%60).padStart(2,'0');if(v<1)requestAnimationFrame(f)})(t0)}
+ function show(i){k=(i+sc.length)%sc.length;sc.forEach((s,j)=>{s.classList.toggle('nz-on',j===k)});[...dt.children].forEach((b,j)=>b.classList.toggle('nz-on',j===k));cnt(sc[k])}
+ function loop(){clearInterval(tm);tm=setInterval(()=>show(k+1),5500)}
+ show(0);loop();}}
 </script>
 </body>
 </html>
