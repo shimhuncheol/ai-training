@@ -292,6 +292,12 @@ button:focus-visible,.pill:focus-visible{outline:3px solid var(--ok);outline-off
 .lvr b{font-variant-numeric:tabular-nums;white-space:nowrap}
 .lvr em{font-style:normal;color:var(--mut);margin-right:12px;font-variant-numeric:tabular-nums}
 @media(prefers-reduced-motion:reduce){.lvb .tr i{transition:none}}
+.lad{display:flex;flex-direction:column-reverse;gap:7px;height:790px;justify-content:flex-start}
+.lad-base{height:40px;width:1380px;box-sizing:border-box;border-radius:12px;background:repeating-linear-gradient(45deg,#ececec 0 12px,#f6f6f6 12px 24px);display:flex;align-items:center;padding:0 22px;font-size:19px;color:var(--mut);font-weight:600;flex:none}
+.lad-r{flex:none;text-align:left;width:1080px;height:62px;display:grid;grid-template-columns:170px 380px 1fr;align-items:center;gap:16px;padding:0 22px;border-radius:14px}
+.lad-r b{font-size:25px}.lad-a{font-size:21px;font-weight:600}.lad-e{font-size:18px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slide.on .lad-r{animation:ladin .5s calc(var(--i)*.16s + .2s) both cubic-bezier(.3,1.4,.5,1)}
+@keyframes ladin{from{opacity:0;transform:translateY(-90px)}to{opacity:1;transform:none}}
 .mc-map{display:grid;grid-template-columns:260px 1fr 300px 1fr 520px;align-items:center}
 .mc-node,.mc-plug,.mc-apps>div{border:1px solid var(--line);border-radius:24px;padding:24px 26px;background:var(--bub);display:flex;flex-direction:column;gap:6px}
 .mc-node b,.mc-plug b{font-size:40px}.mc-node span,.mc-plug span,.mc-apps span{font-size:21px;color:var(--mut)}
@@ -1000,33 +1006,23 @@ button:focus-visible,.pill:focus-visible{outline:3px solid var(--ok);outline-off
   </div></div>
 </div></section>
 
-<section class="slide" data-sec="mcp" data-t="6-4 안전하게 연결"><div class="full">
-  <p class="k">6-4</p><h2 style="margin-bottom:36px">손이 생긴 AI, 안전하게 쓰기</h2>
-  <div class="mc-safe">
-    <div><b>① 하기 전에 확인</b><span data-ek>"먼저 보여주고, 좋다고 하면 해" 를 꼭 붙입니다.</span></div>
-    <div><b>② 보내기는 나에게만</b><span data-ek>다른 사람·단톡방에 보내는 일은 내가 직접 합니다.</span></div>
-    <div><b>③ 개인정보는 넣지 않기</b><span data-ek>학생 이름·연락처·성적은 일정 제목에도 쓰지 않습니다.</span></div>
-    <div><b>④ 끝나면 연결 끊기</b><span data-ek>공용 PC라면 Claude에서 커넥터를 끄고, PlayMCP 설정 → 연결된 서비스에서 권한을 지웁니다.</span></div>
-  </div>
-</div></section>
-
 <!-- 21 치트시트 -->
 <section class="slide" data-sec="p6" data-t="프롬프트 사다리"><div class="full">
-  <h2 style="margin-bottom:0">오늘 올라온 계단: 자료 위에 한 줄씩</h2>
-  <table class="tb" id="cheat"><thead><tr><th>단계</th><th>더하는 한 줄</th><th>예시</th></tr></thead><tbody>
-    <tr><td class="nw" data-ek>딸각</td><td data-ek>자료 + 요청</td><td data-ek>위 내용을 요약해줘.</td></tr>
-    <tr><td class="nw" data-ek>+대상</td><td data-ek>누가, 얼마나, 어떤 모양</td><td data-ek>담임이 챙길 일 중심으로 3줄, 일정은 표로.</td></tr>
-    <tr><td class="nw" data-ek>+형식</td><td data-ek>문서 종류, 말투, 분량</td><td data-ek>학부모 알림장 안내문으로, 친절하게, 300자 이내.</td></tr>
-    <tr><td class="nw" data-ek>+근거</td><td data-ek>자료를 주고 묻기</td><td data-ek>NotebookLM에 자료를 넣고 질문, 근거 번호 확인.</td></tr>
-    <tr><td class="nw" data-ek>+이미지</td><td data-ek>장면, 분위기, 비율, 여백</td><td data-ek>세로 포스터 배경, 위쪽은 비우고 글자는 넣지 마.</td></tr>
-    <tr><td class="nw" data-ek>+움직임</td><td data-ek>길이, 장면 수, 무엇이 튀어나올지</td><td data-ek>15초 모션그래픽, 숫자가 크게 튀어나오게.</td></tr>
-    <tr><td class="nw" data-ek>+실사 영상</td><td data-ek>실사 스타일, 장면, 카메라, 조명, 소리</td><td data-ek>실사처럼, 8초, 천천히 다가가는 카메라, 글자는 넣지 마.</td></tr>
-    <tr><td class="nw" data-ek>+HTML</td><td data-ek>HTML로, 장 수, 넘기기</td><td data-ek>HTML 발표 자료 6장, 방향키로 넘기기.</td></tr>
-    <tr><td class="nw" data-ek>+상호작용</td><td data-ek>누르면 무엇이 나오는지</td><td data-ek>OX를 누르면 정답과 근거가 나오게.</td></tr>
-    <tr><td class="nw" data-ek>+기능</td><td data-ek>넣으면 무엇이 나오는지</td><td data-ek>공문을 붙여넣으면 날짜별 할 일과 D-day가 나오게.</td></tr>
-    <tr><td class="nw" data-ek>+연결</td><td data-ek>어느 앱에, 무엇을, 하기 전에 확인</td><td data-ek>톡캘린더에 넣어줘. 넣기 전에 표로 먼저 보여줘.</td></tr>
-  </tbody></table>
-  <div class="links"><button class="pill dark cp2" data-t="cheat">표 복사</button></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><h2 style="margin:0">오늘 쌓은 계단: 자료 위에 한 줄씩</h2><button class="pill dark cp2" data-t="cheat">사다리 복사</button></div>
+  <div class="lad" id="cheat">
+    <div class="lad-base">자료 (공문 · 쪽지) 붙여넣기</div>
+    <div class="lad-r" style="--i:0;margin-left:0px;background:hsl(160 42% 95%);color:#0d0d0d"><b data-ek>딸각</b><span class="lad-a" data-ek>자료 + 요청</span><span class="lad-e" data-ek>위 내용을 요약해줘.</span></div>
+    <div class="lad-r" style="--i:1;margin-left:30px;background:hsl(160 42% 88%);color:#0d0d0d"><b data-ek>+대상</b><span class="lad-a" data-ek>누가, 얼마나, 어떤 모양</span><span class="lad-e" data-ek>담임이 챙길 일 중심으로 3줄, 일정은 표로.</span></div>
+    <div class="lad-r" style="--i:2;margin-left:60px;background:hsl(160 42% 82%);color:#0d0d0d"><b data-ek>+형식</b><span class="lad-a" data-ek>문서 종류, 말투, 분량</span><span class="lad-e" data-ek>학부모 알림장 안내문으로, 친절하게, 300자 이내.</span></div>
+    <div class="lad-r" style="--i:3;margin-left:90px;background:hsl(160 42% 76%);color:#0d0d0d"><b data-ek>+근거</b><span class="lad-a" data-ek>자료를 주고 묻기</span><span class="lad-e" data-ek>NotebookLM에 자료를 넣고 질문, 근거 번호 확인.</span></div>
+    <div class="lad-r" style="--i:4;margin-left:120px;background:hsl(160 42% 69%);color:#0d0d0d"><b data-ek>+이미지</b><span class="lad-a" data-ek>장면, 분위기, 비율, 여백</span><span class="lad-e" data-ek>세로 포스터 배경, 위쪽은 비우고 글자는 넣지 마.</span></div>
+    <div class="lad-r" style="--i:5;margin-left:150px;background:hsl(160 42% 62%);color:#0d0d0d"><b data-ek>+움직임</b><span class="lad-a" data-ek>길이, 장면 수, 무엇이 튀어나올지</span><span class="lad-e" data-ek>15초 모션그래픽, 숫자가 크게 튀어나오게.</span></div>
+    <div class="lad-r" style="--i:6;margin-left:180px;background:hsl(160 42% 56%);color:#fff"><b data-ek>+실사 영상</b><span class="lad-a" data-ek>실사 스타일, 장면, 카메라, 조명, 소리</span><span class="lad-e" data-ek>실사처럼, 8초, 천천히 다가가는 카메라, 글자는 넣지 마.</span></div>
+    <div class="lad-r" style="--i:7;margin-left:210px;background:hsl(160 42% 50%);color:#fff"><b data-ek>+HTML</b><span class="lad-a" data-ek>HTML로, 장 수, 넘기기</span><span class="lad-e" data-ek>HTML 발표 자료 6장, 방향키로 넘기기.</span></div>
+    <div class="lad-r" style="--i:8;margin-left:240px;background:hsl(160 42% 43%);color:#fff"><b data-ek>+상호작용</b><span class="lad-a" data-ek>누르면 무엇이 나오는지</span><span class="lad-e" data-ek>OX를 누르면 정답과 근거가 나오게.</span></div>
+    <div class="lad-r" style="--i:9;margin-left:270px;background:hsl(160 42% 36%);color:#fff"><b data-ek>+기능</b><span class="lad-a" data-ek>넣으면 무엇이 나오는지</span><span class="lad-e" data-ek>공문을 붙여넣으면 날짜별 할 일과 D-day가 나오게.</span></div>
+    <div class="lad-r" style="--i:10;margin-left:300px;background:hsl(160 42% 30%);color:#fff"><b data-ek>+연결</b><span class="lad-a" data-ek>어느 앱에, 무엇을, 하기 전에 확인</span><span class="lad-e" data-ek>톡캘린더에 넣어줘. 넣기 전에 표로 먼저 보여줘.</span></div>
+  </div>
 </div></section>
 
 <!-- 21 마무리 -->
@@ -1115,10 +1111,10 @@ function fmtD(d,c){const y=d.getFullYear(),mo=d.getMonth()+1,da=d.getDate(),w=WD
 const DRE=/\{\{([+-]\d+(?:~\d)?):([A-Za-z])\}\}/g;const DT=t=>t.replace(DRE,(_,a,c)=>fmtD(dAt(a),c));
 {const tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while((n=tw.nextNode()))if(n.nodeValue.indexOf('{{')>-1)n.nodeValue=DT(n.nodeValue);}
 
-const VER='t8';
+const VER='t9';
 const store={get(k,d){try{const v=localStorage.getItem('teacherkit:'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('teacherkit:'+k,JSON.stringify(v))}catch(e){}}};
 const stage=$('#stage');
-const secs=[['start','시작',10],['p1','1 업무·보고서',20],['p2','2 안내·홍보·영상',30],['p3','3 HTML 발표',15],['p4','4 참여형 퀴즈',10],['p5','5 업무 웹앱',20],['mcp','6 +연결 MCP',15],['p6','마무리',10]];
+const secs=[['start','시작',10],['p1','1 업무·보고서',20],['p2','2 안내·홍보·영상',30],['p3','3 HTML 발표',15],['p4','4 참여형 퀴즈',10],['p5','5 업무 웹앱',20],['mcp','6 연결 MCP',15],['p6','마무리',10]];
 const slides=$$('.slide');const N=slides.length;
 let cur=0;
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)}
@@ -1146,7 +1142,7 @@ $$('input[data-k]').forEach(i=>{i.checked=!!store.get(i.dataset.k,false);i.addEv
 async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();return ok}}
 function tText(t){return [...t.rows].map(r=>[...r.cells].map(c=>c.textContent.trim()).join('\t')).join('\n')}
 function flash(b,ok){if(!b.dataset.o)b.dataset.o=b.textContent;b.textContent=ok?'✓ 복사됨':'복사가 막혔어요';b.classList.add('ok');setTimeout(()=>{b.textContent=b.dataset.o;b.classList.remove('ok')},1500)}
-document.addEventListener('click',async e=>{const b=e.target.closest('.cp,.cp2');if(!b||!b.dataset.t)return;const el=document.getElementById(b.dataset.t);let t=el.tagName==='TABLE'?tText(el):el.tagName==='TEXTAREA'?el.value:(el.id==='doc'||el.id==='msg')?el.textContent:el.innerText;if(b.dataset.doc)t=document.getElementById(b.dataset.doc==='1'?'doc':b.dataset.doc).textContent+'\n\n'+t;const ok=await copyText((el.id==='doc'||el.id==='msg')&&!b.dataset.doc?t:t.trim());flash(b,ok);if(ok&&b.classList.contains('ef-copy'))toast('본문이 클립보드에 복사되었습니다');if(ok&&b.dataset.t==='msg')toast('쪽지 내용을 복사했어요. 차곡에 붙여넣으세요')});
+document.addEventListener('click',async e=>{const b=e.target.closest('.cp,.cp2');if(!b||!b.dataset.t)return;const el=document.getElementById(b.dataset.t);let t=el.classList.contains('lad')?[...el.querySelectorAll('.lad-r')].map(r=>[...r.children].map(c=>c.textContent.trim()).join('\t')).join('\n'):el.tagName==='TABLE'?tText(el):el.tagName==='TEXTAREA'?el.value:(el.id==='doc'||el.id==='msg')?el.textContent:el.innerText;if(b.dataset.doc)t=document.getElementById(b.dataset.doc==='1'?'doc':b.dataset.doc).textContent+'\n\n'+t;const ok=await copyText((el.id==='doc'||el.id==='msg')&&!b.dataset.doc?t:t.trim());flash(b,ok);if(ok&&b.classList.contains('ef-copy'))toast('본문이 클립보드에 복사되었습니다');if(ok&&b.dataset.t==='msg')toast('쪽지 내용을 복사했어요. 차곡에 붙여넣으세요')});
 
 /* 미니 슬라이드 */
 const md=[['2027 영재교육원 학생 모집','우리 반 안내 · {{+0:K}}'],['누가 지원할 수 있나요?','2027년 3월 기준 초3~6, 중1~2 재학 예정 학생'],['온라인 지원 {{+1:s}}~{{+5:s}}','GED 시스템에 학생 아이디로 로그인 · 이중 지원 불가'],['선교육 15차시 꼭 이수','{{+10:s}}~{{+30:s}} 동영상 시청, 이수해야 평가 응시'],['선발평가 {{+39~6:K}}','수험표는 {{+37:K}} 오전 9시부터 출력'],['궁금한 점은 담임에게','영재교육원 문의 070-4742-1955']].map(r=>r.map(DT));
