@@ -19,10 +19,12 @@ const QUIZ_SHEET = '퀴즈기록';
 const TASK_SHEET = '해볼업무';
 
 function doPost(e) {
+  const req = JSON.parse(e.postData.contents);
+  if (req.type === 'ai') return out_(ai_(req));   // AI 바로 실행은 잠금 없이 (여러 명 동시 사용)
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
-    const d = JSON.parse(e.postData.contents);
+    const d = req;
     const isTask = d.type === 'task';
     const sh = sheet_(isTask ? TASK_SHEET : QUIZ_SHEET, d.session);
     const who = String(d.name || '이름 없음').slice(0, 40);
@@ -99,4 +101,67 @@ function book_(session) {
 
 function out_(o) {
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+}
+
+// ───────── AI 바로 실행 (교사용 1-1 장) ─────────
+// API 키는 이 코드에 쓰지 않습니다. 프로젝트 설정(톱니바퀴) > 스크립트 속성에
+//   속성: ANTHROPIC_API_KEY   값: sk-ant-로 시작하는 키
+// 를 추가하세요. 키는 웹페이지로 나가지 않습니다.
+const AI_MODEL = 'claude-haiku-5-5';
+const AI_DAILY_LIMIT = 600;    // 하루 최대 호출 수 (넘으면 멈춤)
+const AI_MAX_CHARS = 12000;    // 한 번에 보낼 수 있는 글자 수
+const AI_SYSTEM = '당신은 한국 초등학교 교사의 학교 업무를 돕는 조수입니다. 한국어로, 읽기 쉽게 간결하게 답합니다. 표가 필요하면 마크다운 표 대신 줄과 기호로 정리합니다.';
+
+function ai_(d) {
+  const props = PropertiesService.getScriptProperties();
+  const key = props.getProperty('ANTHROPIC_API_KEY');
+  if (!key) return { ok: false, error: 'AI 연결이 아직 설정되지 않았어요. Claude·ChatGPT·Gemini에 붙여넣어 해 보세요.' };
+  const text = String(d.prompt || '').slice(0, AI_MAX_CHARS);
+  if (!text.trim()) return { ok: false, error: '보낼 내용이 없어요.' };
+
+  const day = Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyyMMdd');
+  const lock = LockService.getScriptLock();
+  lock.waitLock(5000);
+  let n;
+  try {
+    n = Number(props.getProperty('AI_COUNT_' + day) || 0) + 1;
+    if (n > AI_DAILY_LIMIT) return { ok: false, error: '오늘 쓸 수 있는 AI 횟수를 모두 썼어요. Claude·ChatGPT·Gemini에서 직접 해 보세요.' };
+    props.setProperty('AI_COUNT_' + day, String(n));
+  } finally {
+    lock.releaseLock();
+  }
+
+  const res = UrlFetchApp.fetch('https://api.anthropic.com/v1/messages', {
+    method: 'post',
+    contentType: 'application/json',
+    muteHttpExceptions: true,
+    headers: { 'x-api-key': key, 'anthropic-version': '2023-06-01' },
+    payload: JSON.stringify({
+      model: AI_MODEL,
+      max_tokens: 1200,
+      system: AI_SYSTEM,
+      messages: [{ role: 'user', content: text }]
+    })
+  });
+  const code = res.getResponseCode();
+  let j = {};
+  try { j = JSON.parse(res.getContentText() || '{}'); } catch (err) {}
+  if (code !== 200) {
+    console.warn('AI 오류', code, res.getContentText().slice(0, 500));
+    return { ok: false, error: '지금은 AI가 답하지 못했어요 (' + code + '). 잠시 뒤 다시 누르거나 직접 붙여넣어 해 보세요.' };
+  }
+  const out = (j.content || []).filter(c => c.type === 'text').map(c => c.text).join('\n');
+  return { ok: true, text: out, model: AI_MODEL, count: n };
+}
+
+// ▶ 연결 확인: 이 함수를 실행하면 실행 로그에 AI 답이 나옵니다. (처음 한 번 권한 허용)
+function AI연결테스트() {
+  const r = ai_({ prompt: '안녕하세요. 연결 확인입니다. 한 문장으로 답해 주세요.' });
+  console.log(JSON.stringify(r));
+}
+
+// ▶ 오늘 AI 사용 횟수 보기
+function AI사용횟수() {
+  const day = Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyyMMdd');
+  console.log(day + ' : ' + (PropertiesService.getScriptProperties().getProperty('AI_COUNT_' + day) || 0) + '회');
 }

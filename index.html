@@ -294,9 +294,19 @@ button:focus-visible,.pill:focus-visible{outline:3px solid var(--ok);outline-off
 @media(prefers-reduced-motion:reduce){.lvb .tr i{transition:none}}
 .go{display:inline-flex;gap:26px;align-items:center;margin-top:34px;border:1px solid var(--line);border-radius:26px;padding:16px 30px 16px 16px;background:var(--bg)}.go-u{margin:0 0 6px;font-size:40px;font-weight:800;letter-spacing:-.01em}
 .go-bar{display:flex;align-items:center;gap:22px;border:1px solid var(--line);border-radius:20px;padding:16px 24px;margin:-6px 0 26px;background:var(--bub)}.go-bar b{font-size:32px}.go-bar .cp{margin-left:auto}
+.ai-out{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px 26px;font-size:21px;line-height:1.65;max-height:420px;overflow:auto;box-shadow:0 8px 24px rgba(0,0,0,.05)}
+.ai-out p{margin:0 0 6px}.ai-by{font-size:16px;color:var(--mut);display:flex;align-items:center;gap:8px}.ai-by:before{content:"";width:10px;height:10px;border-radius:50%;background:#10a37f}
+.ai-err{color:#b42318}.ai-wait{color:var(--mut);display:flex;align-items:center;gap:6px}.ai-wait i{width:9px;height:9px;border-radius:50%;background:#0d0d0d;animation:aidot 1s infinite}.ai-wait i:nth-child(2){animation-delay:.15s}.ai-wait i:nth-child(3){animation-delay:.3s}@keyframes aidot{0%,100%{opacity:.2;transform:none}50%{opacity:1;transform:translateY(-4px)}}
+.ai-run[disabled]{opacity:.5;cursor:wait}
+.lad4{height:730px}.lad4 .lad-base{width:1380px}
+.lad .lad4-r{width:900px;height:84px;grid-template-columns:52px 260px 1fr;border-radius:16px}
+.lad4-r em{font-style:normal;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:20px;font-weight:700;background:rgba(0,0,0,.08)}
+.lad4-r b{font-size:32px}.lad4-r .lad-a{font-size:24px;font-weight:500;opacity:.85}
+.lad-r:last-child em,.lad-r:last-child b{color:#fff}.lad4-r:last-child em{background:#10a37f}
+.lad-r:last-child{box-shadow:0 12px 30px rgba(16,163,127,.25)}
 .lad{display:flex;flex-direction:column-reverse;gap:7px;height:790px;justify-content:flex-start}
 .lad-base{height:40px;width:1380px;box-sizing:border-box;border-radius:12px;background:repeating-linear-gradient(45deg,#ececec 0 12px,#f6f6f6 12px 24px);display:flex;align-items:center;padding:0 22px;font-size:19px;color:var(--mut);font-weight:600;flex:none}
-.lad-r{flex:none;text-align:left;width:1080px;height:62px;display:grid;grid-template-columns:170px 380px 1fr;align-items:center;gap:16px;padding:0 22px;border-radius:14px}
+.lad-r{flex:none;text-align:left;justify-items:start;width:1080px;height:62px;display:grid;grid-template-columns:170px 380px 1fr;align-items:center;gap:16px;padding:0 22px;border-radius:14px}
 .lad-r b{font-size:25px}.lad-a{font-size:21px;font-weight:600}.lad-e{font-size:18px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .slide.on .lad-r{animation:ladin .5s calc(var(--i)*.16s + .2s) both cubic-bezier(.3,1.4,.5,1)}
 @keyframes ladin{from{opacity:0;transform:translateY(-90px)}to{opacity:1;transform:none}}
@@ -457,17 +467,18 @@ button:focus-visible,.pill:focus-visible{outline:3px solid var(--ok);outline-off
 
 <!-- 2 계단 -->
 <section class="slide" data-sec="start" data-t="오늘의 계단"><div class="full">
-  <h2>공문 하나로, 한 칸씩 올라갑니다</h2>
-  <div class="ladder">
-    <div style="height:22%"><b>딸각</b><span>붙여넣고 "요약해줘"</span></div>
-    <div style="height:34%"><b>+대상</b><span>교장 보고용 3줄</span></div>
-    <div style="height:46%"><b>+이미지·영상</b><span>카드뉴스·포스터·영상</span></div>
-    <div style="height:58%"><b>+HTML</b><span>회의 발표 자료</span></div>
-    <div style="height:72%"><b>+상호작용</b><span>OX 퀴즈</span></div>
-    <div style="height:86%"><b>+기능</b><span>할 일 정리 앱</span></div>
-    <div style="height:100%"><b>+연결</b><span>톡캘린더·카톡으로</span></div>
+  <h2 style="margin-bottom:18px">공문 하나로, 한 칸씩 올라갑니다</h2>
+  <div class="lad lad4">
+    <div class="lad-base">공문 한 장 (K-에듀파인 본문복사)</div>
+    <div class="lad-r lad4-r" style="--i:0;margin-left:0px;background:hsl(0 0% 96%);color:#0d0d0d"><em>1</em><b data-ek>딸각</b><span class="lad-a" data-ek>붙여넣고 "요약해줘"</span></div>
+    <div class="lad-r lad4-r" style="--i:1;margin-left:60px;background:hsl(0 0% 82%);color:#0d0d0d"><em>2</em><b data-ek>+대상</b><span class="lad-a" data-ek>담임이 챙길 일 3줄</span></div>
+    <div class="lad-r lad4-r" style="--i:2;margin-left:120px;background:hsl(0 0% 67%);color:#0d0d0d"><em>3</em><b data-ek>+이미지·영상</b><span class="lad-a" data-ek>카드뉴스·포스터·영상</span></div>
+    <div class="lad-r lad4-r" style="--i:3;margin-left:180px;background:hsl(0 0% 53%);color:#fff"><em>4</em><b data-ek>+HTML</b><span class="lad-a" data-ek>회의 발표 자료</span></div>
+    <div class="lad-r lad4-r" style="--i:4;margin-left:240px;background:hsl(0 0% 39%);color:#fff"><em>5</em><b data-ek>+상호작용</b><span class="lad-a" data-ek>OX 퀴즈</span></div>
+    <div class="lad-r lad4-r" style="--i:5;margin-left:300px;background:hsl(0 0% 24%);color:#fff"><em>6</em><b data-ek>+기능</b><span class="lad-a" data-ek>할 일 정리 앱</span></div>
+    <div class="lad-r lad4-r" style="--i:6;margin-left:360px;background:hsl(0 0% 10%);color:#fff"><em>7</em><b data-ek>+연결</b><span class="lad-a" data-ek>톡캘린더·카톡으로</span></div>
   </div>
-  <p class="d">단계마다 완성본을 먼저 보고 → 복사해서 붙여넣고 → 끝나면 완료를 누릅니다.</p>
+  <p class="d" style="margin-top:18px">단계마다 완성본을 먼저 보고 → 복사해서 붙여넣고 → 끝나면 완료를 누릅니다.</p>
 </div></section>
 
 <!-- 3 준비 -->
@@ -656,8 +667,9 @@ button:focus-visible,.pill:focus-visible{outline:3px solid var(--ok);outline-off
   <div class="chat">
     <div class="att"><i>T</i><div><b>영재교육원 선발 공문 (본문복사)</b><small>붙여넣은 텍스트</small></div></div>
     <div class="u" id="u11" data-ek>위 내용을 요약해줘.</div>
-    <div class="acts"><button class="cp" data-t="u11" data-doc="1">⧉ 자료 + 요청 복사</button></div>
-    <p class="note">세 AI의 길이, 순서, 빠뜨린 내용이 어떻게 다른가요?</p>
+    <div class="acts"><button class="cp" data-t="u11" data-doc="1">⧉ 자료 + 요청 복사</button><button class="pill dark ai-run" data-t="u11" data-doc="1" data-out="ai11">▶ 여기서 바로 실행</button></div>
+    <div class="ai-out widget" id="ai11" hidden></div>
+    <p class="note">세 AI의 길이, 순서, 빠뜨린 내용이 어떻게 다른가요? 로그인이 안 되면 [여기서 바로 실행]으로 따라오세요.</p>
   </div>
 </div></section>
 
@@ -1040,17 +1052,17 @@ button:focus-visible,.pill:focus-visible{outline:3px solid var(--ok);outline-off
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><h2 style="margin:0">오늘 쌓은 계단: 자료 위에 한 줄씩</h2><button class="pill dark cp2" data-t="cheat">사다리 복사</button></div>
   <div class="lad" id="cheat">
     <div class="lad-base">자료 (공문 · 쪽지) 붙여넣기</div>
-    <div class="lad-r" style="--i:0;margin-left:0px;background:hsl(160 42% 95%);color:#0d0d0d"><b data-ek>딸각</b><span class="lad-a" data-ek>자료 + 요청</span><span class="lad-e" data-ek>위 내용을 요약해줘.</span></div>
-    <div class="lad-r" style="--i:1;margin-left:30px;background:hsl(160 42% 88%);color:#0d0d0d"><b data-ek>+대상</b><span class="lad-a" data-ek>누가, 얼마나, 어떤 모양</span><span class="lad-e" data-ek>담임이 챙길 일 중심으로 3줄, 일정은 표로.</span></div>
-    <div class="lad-r" style="--i:2;margin-left:60px;background:hsl(160 42% 82%);color:#0d0d0d"><b data-ek>+형식</b><span class="lad-a" data-ek>문서 종류, 말투, 분량</span><span class="lad-e" data-ek>학부모 알림장 안내문으로, 친절하게, 300자 이내.</span></div>
-    <div class="lad-r" style="--i:3;margin-left:90px;background:hsl(160 42% 76%);color:#0d0d0d"><b data-ek>+근거</b><span class="lad-a" data-ek>자료를 주고 묻기</span><span class="lad-e" data-ek>NotebookLM에 자료를 넣고 질문, 근거 번호 확인.</span></div>
-    <div class="lad-r" style="--i:4;margin-left:120px;background:hsl(160 42% 69%);color:#0d0d0d"><b data-ek>+이미지</b><span class="lad-a" data-ek>장면, 분위기, 비율, 여백</span><span class="lad-e" data-ek>세로 포스터 배경, 위쪽은 비우고 글자는 넣지 마.</span></div>
-    <div class="lad-r" style="--i:5;margin-left:150px;background:hsl(160 42% 62%);color:#0d0d0d"><b data-ek>+움직임</b><span class="lad-a" data-ek>길이, 장면 수, 무엇이 튀어나올지</span><span class="lad-e" data-ek>15초 모션그래픽, 숫자가 크게 튀어나오게.</span></div>
-    <div class="lad-r" style="--i:6;margin-left:180px;background:hsl(160 42% 56%);color:#fff"><b data-ek>+실사 영상</b><span class="lad-a" data-ek>실사 스타일, 장면, 카메라, 조명, 소리</span><span class="lad-e" data-ek>실사처럼, 8초, 천천히 다가가는 카메라, 글자는 넣지 마.</span></div>
-    <div class="lad-r" style="--i:7;margin-left:210px;background:hsl(160 42% 50%);color:#fff"><b data-ek>+HTML</b><span class="lad-a" data-ek>HTML로, 장 수, 넘기기</span><span class="lad-e" data-ek>HTML 발표 자료 6장, 방향키로 넘기기.</span></div>
-    <div class="lad-r" style="--i:8;margin-left:240px;background:hsl(160 42% 43%);color:#fff"><b data-ek>+상호작용</b><span class="lad-a" data-ek>누르면 무엇이 나오는지</span><span class="lad-e" data-ek>OX를 누르면 정답과 근거가 나오게.</span></div>
-    <div class="lad-r" style="--i:9;margin-left:270px;background:hsl(160 42% 36%);color:#fff"><b data-ek>+기능</b><span class="lad-a" data-ek>넣으면 무엇이 나오는지</span><span class="lad-e" data-ek>공문을 붙여넣으면 날짜별 할 일과 D-day가 나오게.</span></div>
-    <div class="lad-r" style="--i:10;margin-left:300px;background:hsl(160 42% 30%);color:#fff"><b data-ek>+연결</b><span class="lad-a" data-ek>어느 앱에, 무엇을, 하기 전에 확인</span><span class="lad-e" data-ek>톡캘린더에 넣어줘. 넣기 전에 표로 먼저 보여줘.</span></div>
+    <div class="lad-r" style="--i:0;margin-left:0px;background:hsl(0 0% 96%);color:#0d0d0d"><b data-ek>딸각</b><span class="lad-a" data-ek>자료 + 요청</span><span class="lad-e" data-ek>위 내용을 요약해줘.</span></div>
+    <div class="lad-r" style="--i:1;margin-left:30px;background:hsl(0 0% 87%);color:#0d0d0d"><b data-ek>+대상</b><span class="lad-a" data-ek>누가, 얼마나, 어떤 모양</span><span class="lad-e" data-ek>담임이 챙길 일 중심으로 3줄, 일정은 표로.</span></div>
+    <div class="lad-r" style="--i:2;margin-left:60px;background:hsl(0 0% 79%);color:#0d0d0d"><b data-ek>+형식</b><span class="lad-a" data-ek>문서 종류, 말투, 분량</span><span class="lad-e" data-ek>학부모 알림장 안내문으로, 친절하게, 300자 이내.</span></div>
+    <div class="lad-r" style="--i:3;margin-left:90px;background:hsl(0 0% 70%);color:#0d0d0d"><b data-ek>+근거</b><span class="lad-a" data-ek>자료를 주고 묻기</span><span class="lad-e" data-ek>NotebookLM에 자료를 넣고 질문, 근거 번호 확인.</span></div>
+    <div class="lad-r" style="--i:4;margin-left:120px;background:hsl(0 0% 62%);color:#0d0d0d"><b data-ek>+이미지</b><span class="lad-a" data-ek>장면, 분위기, 비율, 여백</span><span class="lad-e" data-ek>세로 포스터 배경, 위쪽은 비우고 글자는 넣지 마.</span></div>
+    <div class="lad-r" style="--i:5;margin-left:150px;background:hsl(0 0% 53%);color:#fff"><b data-ek>+움직임</b><span class="lad-a" data-ek>길이, 장면 수, 무엇이 튀어나올지</span><span class="lad-e" data-ek>15초 모션그래픽, 숫자가 크게 튀어나오게.</span></div>
+    <div class="lad-r" style="--i:6;margin-left:180px;background:hsl(0 0% 44%);color:#fff"><b data-ek>+실사 영상</b><span class="lad-a" data-ek>실사 스타일, 장면, 카메라, 조명, 소리</span><span class="lad-e" data-ek>실사처럼, 8초, 천천히 다가가는 카메라, 글자는 넣지 마.</span></div>
+    <div class="lad-r" style="--i:7;margin-left:210px;background:hsl(0 0% 36%);color:#fff"><b data-ek>+HTML</b><span class="lad-a" data-ek>HTML로, 장 수, 넘기기</span><span class="lad-e" data-ek>HTML 발표 자료 6장, 방향키로 넘기기.</span></div>
+    <div class="lad-r" style="--i:8;margin-left:240px;background:hsl(0 0% 27%);color:#fff"><b data-ek>+상호작용</b><span class="lad-a" data-ek>누르면 무엇이 나오는지</span><span class="lad-e" data-ek>OX를 누르면 정답과 근거가 나오게.</span></div>
+    <div class="lad-r" style="--i:9;margin-left:270px;background:hsl(0 0% 19%);color:#fff"><b data-ek>+기능</b><span class="lad-a" data-ek>넣으면 무엇이 나오는지</span><span class="lad-e" data-ek>공문을 붙여넣으면 날짜별 할 일과 D-day가 나오게.</span></div>
+    <div class="lad-r" style="--i:10;margin-left:300px;background:hsl(0 0% 10%);color:#fff"><b data-ek>+연결</b><span class="lad-a" data-ek>어느 앱에, 무엇을, 하기 전에 확인</span><span class="lad-e" data-ek>톡캘린더에 넣어줘. 넣기 전에 표로 먼저 보여줘.</span></div>
   </div>
 </div></section>
 
@@ -1140,7 +1152,7 @@ function fmtD(d,c){const y=d.getFullYear(),mo=d.getMonth()+1,da=d.getDate(),w=WD
 const DRE=/\{\{([+-]\d+(?:~\d)?):([A-Za-z])\}\}/g;const DT=t=>t.replace(DRE,(_,a,c)=>fmtD(dAt(a),c));
 {const tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while((n=tw.nextNode()))if(n.nodeValue.indexOf('{{')>-1)n.nodeValue=DT(n.nodeValue);}
 
-const VER='t10';
+const VER='t11';
 const store={get(k,d){try{const v=localStorage.getItem('teacherkit:'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('teacherkit:'+k,JSON.stringify(v))}catch(e){}}};
 const stage=$('#stage');
 const secs=[['start','시작',10],['p1','1 업무·보고서',20],['p2','2 안내·홍보·영상',30],['p3','3 HTML 발표',15],['p4','4 참여형 퀴즈',10],['p5','5 업무 웹앱',20],['mcp','6 연결 MCP',15],['p6','마무리',10]];
@@ -1307,6 +1319,13 @@ addEventListener('keydown',e=>{const t=e.target;const typing=t.isContentEditable
   else if(k==='f'||k==='F')$('#tFs').click();
   else if(k==='r'||k==='R'){$('#res').classList.contains('on')?closeRes():$('#tRes').click()}
   wake()});
+/* AI 바로 실행 (키는 Apps Script에만 있음) */
+function aiMd(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').split('\n').map(l=>{if(/^#{1,6} /.test(l))return '<p><b>'+l.replace(/^#+ /,'')+'</b></p>';if(/^\s*[-*] /.test(l))return '<p>• '+l.replace(/^\s*[-*] /,'')+'</p>';return l.trim()?'<p>'+l+'</p>':''}).join('')}
+document.addEventListener('click',async e=>{const b=e.target.closest('.ai-run');if(!b)return;const box=document.getElementById(b.dataset.out);const el=document.getElementById(b.dataset.t);let t=el.innerText.trim();if(b.dataset.doc)t=document.getElementById(b.dataset.doc==='1'?'doc':b.dataset.doc).textContent.trim()+'\n\n'+t;box.hidden=false;const u=API();if(!u){box.innerHTML='<p class="ai-err">AI 연결 주소가 없어요. 직접 붙여넣어 해 보세요.</p>';return}
+ b.disabled=true;box.innerHTML='<p class="ai-wait"><i></i><i></i><i></i>&nbsp;Claude가 읽고 있어요…</p>';
+ try{const r=await fetch(u,{method:'POST',body:JSON.stringify({type:'ai',session:SESSION,name:pname(),prompt:t})});const j=await r.json();box.innerHTML=j.ok?'<p class="ai-by">Claude Haiku 5.5 · 이 페이지에서 바로 실행</p>'+aiMd(j.text||''):'<p class="ai-err">'+esc(j.error||'AI가 답하지 못했어요.')+'</p>'}
+ catch(err){box.innerHTML='<p class="ai-err">연결이 안 됐어요. 잠시 뒤 다시 누르거나 직접 붙여넣어 해 보세요.</p>'}finally{b.disabled=false}});
+
 const h0=parseInt((location.hash.match(/^#s(\d+)$/)||[])[1]);go(h0?h0-1:0);
 }
 
@@ -1316,6 +1335,7 @@ const h0=parseInt((location.hash.match(/^#s(\d+)$/)||[])[1]);go(h0?h0-1:0);
  function show(i){k=(i+sc.length)%sc.length;sc.forEach((s,j)=>{s.classList.toggle('nz-on',j===k)});[...dt.children].forEach((b,j)=>b.classList.toggle('nz-on',j===k));cnt(sc[k])}
  function loop(){clearInterval(tm);tm=setInterval(()=>show(k+1),5500)}
  show(0);loop();}}
+
 </script>
 </body>
 </html>
