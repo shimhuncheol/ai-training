@@ -75,9 +75,9 @@ th{font-weight:500;color:var(--mut);font-size:20px}
 .composer{width:1100px;max-width:100%;border:1px solid var(--line);border-radius:999px;padding:16px 16px 16px 36px;display:flex;align-items:center;gap:18px;box-shadow:0 8px 28px rgba(0,0,0,.08);font-size:30px;margin:40px auto 0}
 .composer .t{flex:1;text-align:left}
 .send{width:64px;height:64px;border-radius:50%;background:var(--btn);color:var(--btnk);display:grid;place-items:center;flex:none}
-.ladder{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;align-items:end;height:560px}
+.ladder{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:14px;align-items:end;height:560px}
 .ladder div{border-radius:22px 22px 0 0;padding:20px;background:var(--bub);display:flex;flex-direction:column}
-.ladder b{font-size:28px}.ladder span{font-size:20px;color:var(--mut)}
+.ladder b{font-size:26px}.ladder span{font-size:20px;color:var(--mut)}
 .ladder div:last-child{background:var(--btn);color:var(--btnk)}.ladder div:last-child span{color:inherit;opacity:.75}
 .cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
 .boxc{border:1px solid var(--line);border-radius:24px;padding:32px}
@@ -292,6 +292,25 @@ button:focus-visible,.pill:focus-visible{outline:3px solid var(--ok);outline-off
 .lvr b{font-variant-numeric:tabular-nums;white-space:nowrap}
 .lvr em{font-style:normal;color:var(--mut);margin-right:12px;font-variant-numeric:tabular-nums}
 @media(prefers-reduced-motion:reduce){.lvb .tr i{transition:none}}
+.mc-map{display:grid;grid-template-columns:260px 1fr 300px 1fr 520px;align-items:center}
+.mc-node,.mc-plug,.mc-apps>div{border:1px solid var(--line);border-radius:24px;padding:24px 26px;background:var(--bub);display:flex;flex-direction:column;gap:6px}
+.mc-node b,.mc-plug b{font-size:40px}.mc-node span,.mc-plug span,.mc-apps span{font-size:21px;color:var(--mut)}
+.mc-plug{background:#0d0d0d;color:#fff;text-align:center}.mc-plug span{color:#bbb}
+.mc-apps{display:flex;flex-direction:column;gap:14px}.mc-apps b{font-size:28px}.mc-apps .mc-dim{opacity:.55;border-style:dashed}
+.mc-wire{height:4px;background:var(--line);position:relative;margin:0 10px;overflow:hidden;border-radius:4px}.mc-wire i{position:absolute;top:0;left:-30%;width:30%;height:100%;background:#10a37f;animation:mcw 1.6s linear infinite}@keyframes mcw{to{left:100%}}
+.mc-steps{padding-left:1.2em;margin:0 0 20px;font-size:25px;display:flex;flex-direction:column;gap:10px}
+.mc-dlg{background:#fff;border-radius:26px;box-shadow:0 0 0 1px var(--line),0 20px 50px rgba(0,0,0,.08);padding:34px 38px;display:flex;flex-direction:column;gap:10px}
+.mc-dt{margin:0 0 10px;font-size:30px;font-weight:700}.mc-dlg label{font-size:19px;color:var(--mut);margin-top:6px}
+.mc-in{border:1px solid var(--line);border-radius:14px;padding:14px 18px;font-size:24px;display:flex;justify-content:space-between;align-items:center;gap:12px}.mc-url span{font-family:ui-monospace,Menlo,monospace;font-size:22px}
+.mc-btns{display:flex;justify-content:flex-end;gap:12px;margin-top:16px}.mc-btns span{padding:10px 24px;border-radius:99px;border:1px solid var(--line);font-size:21px}.mc-btns .on{background:#0d0d0d;color:#fff;border-color:#0d0d0d}
+.mc-rep{margin:6px 0 0;font-size:15px;color:var(--mut);text-align:center}
+.mc-res{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px 22px;font-size:21px}.mc-res table{width:100%;border-collapse:collapse}.mc-res td{padding:5px 8px;border-bottom:1px solid var(--line)}.mc-res td:first-child{white-space:nowrap;font-weight:600;width:1%}.mc-res p{margin:10px 0 0}
+.mc-ok{margin:0;font-size:24px;color:#10a37f;font-weight:700}
+.mc-kt{background:#b2c7da;border-radius:28px;padding:26px 30px;min-height:560px;display:flex;flex-direction:column;align-items:flex-end}
+.mc-kh{align-self:stretch;margin:0 0 22px;font-size:22px;font-weight:700;color:#1f2937}
+.mc-kb{background:#fee500;border-radius:18px 4px 18px 18px;padding:18px 22px;font-size:23px;line-height:1.6;white-space:pre-line;max-width:92%;color:#111}
+.mc-kt-t{margin:6px 0 0;font-size:16px;color:#374151}.mc-kt .mc-rep{margin-top:auto;align-self:center;color:#374151}
+.mc-safe{display:grid;grid-template-columns:1fr 1fr;gap:24px}.mc-safe>div{border:1px solid var(--line);border-radius:24px;padding:28px 32px;display:flex;flex-direction:column;gap:10px}.mc-safe b{font-size:32px}.mc-safe span{font-size:24px;color:var(--mut)}
 .nz-news{position:relative;height:600px;border:1px solid var(--line);border-radius:32px;overflow:hidden;background:var(--bub)}
 .nz-nw{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center;padding:44px 56px 64px;opacity:0;transform:translateX(40px);transition:opacity .6s,transform .6s;pointer-events:none}
 .nz-nw.nz-on{opacity:1;transform:none;pointer-events:auto}
@@ -406,12 +425,13 @@ button:focus-visible,.pill:focus-visible{outline:3px solid var(--ok);outline-off
 <section class="slide" data-sec="start" data-t="오늘의 계단"><div class="full">
   <h2>공문 하나로, 한 칸씩 올라갑니다</h2>
   <div class="ladder">
-    <div style="height:24%"><b>딸각</b><span>붙여넣고 "요약해줘"</span></div>
-    <div style="height:38%"><b>+대상</b><span>교장 보고용 3줄</span></div>
-    <div style="height:52%"><b>+이미지·영상</b><span>카드뉴스·포스터·영상</span></div>
-    <div style="height:66%"><b>+HTML</b><span>회의 발표 자료</span></div>
-    <div style="height:82%"><b>+상호작용</b><span>OX 퀴즈</span></div>
-    <div style="height:100%"><b>+기능</b><span>할 일 정리 앱</span></div>
+    <div style="height:22%"><b>딸각</b><span>붙여넣고 "요약해줘"</span></div>
+    <div style="height:34%"><b>+대상</b><span>교장 보고용 3줄</span></div>
+    <div style="height:46%"><b>+이미지·영상</b><span>카드뉴스·포스터·영상</span></div>
+    <div style="height:58%"><b>+HTML</b><span>회의 발표 자료</span></div>
+    <div style="height:72%"><b>+상호작용</b><span>OX 퀴즈</span></div>
+    <div style="height:86%"><b>+기능</b><span>할 일 정리 앱</span></div>
+    <div style="height:100%"><b>+연결</b><span>톡캘린더·카톡으로</span></div>
   </div>
   <p class="d">단계마다 완성본을 먼저 보고 → 복사해서 붙여넣고 → 끝나면 완료를 누릅니다.</p>
 </div></section>
@@ -902,6 +922,94 @@ button:focus-visible,.pill:focus-visible{outline:3px solid var(--ok);outline-off
   </div>
 </div></section>
 
+<!-- 6 MCP -->
+<section class="slide" data-sec="mcp" data-t="6-0 MCP란"><div class="full">
+  <p class="k">6단계 · +연결</p><h2 style="margin-bottom:10px" data-ek>AI에게 '손'을 달아 주는 MCP</h2>
+  <p class="d" style="margin-bottom:34px" data-ek>지금까지 AI는 글을 써 주면 내가 복사해서 옮겼습니다. MCP로 연결하면 AI가 내 앱에 <b>직접</b> 넣고 보냅니다.</p>
+  <div class="mc-map">
+    <div class="mc-node"><b>Claude</b><span>말로 부탁</span></div>
+    <div class="mc-wire"><i></i></div>
+    <div class="mc-plug"><b>MCP</b><span>AI와 앱을 잇는<br>표준 플러그</span></div>
+    <div class="mc-wire"><i></i></div>
+    <div class="mc-apps">
+      <div><b>톡캘린더</b><span>일정 넣기</span></div>
+      <div><b>카톡 나와의 채팅방</b><span>나에게 보내기</span></div>
+      <div class="mc-dim"><b>카카오맵 · 구글 캘린더 …</b><span>필요한 도구를 골라 꽂기</span></div>
+    </div>
+  </div>
+  <p class="d" style="margin-top:34px" data-ek>오늘은 카카오 <b>PlayMCP</b>로 연결합니다. 카카오 계정 하나로 톡캘린더와 카톡을 쓰고, 무료 Claude 계정도 연결할 수 있어요.</p>
+</div></section>
+
+<section class="slide" data-sec="mcp" data-t="6-1 연결 켜기"><div class="two">
+  <div><p class="k">6-1 · 처음 한 번, 5분</p><h2>연결 켜기</h2>
+    <ol class="d mc-steps">
+      <li data-ek><b>PlayMCP</b>에 카카오 계정으로 로그인 → 도구함에 <b>톡캘린더</b>, <b>카카오톡 나와의 채팅방</b> 담기</li>
+      <li data-ek><b>Claude</b> 설정 → 커넥터 → <b>커스텀 커넥터 추가</b></li>
+      <li data-ek>이름 <b>PlayMCP</b>, 주소는 오른쪽에서 복사해 붙여넣기 → 추가</li>
+      <li data-ek>[연결] → 카카오 로그인·동의 → 새 채팅의 <b>+</b> 메뉴에서 PlayMCP 켜기</li></ol>
+    <div class="links"><a class="pill dark" href="https://playmcp.kakao.com/toolbox" target="_blank" rel="noopener">PlayMCP 도구함</a><a class="pill" href="https://claude.ai/settings/connectors" target="_blank" rel="noopener">Claude 커넥터 설정</a><button class="pill done-b" data-k="mcp-1">완료</button></div>
+    <p class="note" data-ek>무료 Claude는 커스텀 커넥터를 1개까지 연결합니다. 메뉴 이름은 화면에 따라 조금 다를 수 있어요.</p></div>
+  <div class="widget"><div class="mc-dlg">
+    <p class="mc-dt">커스텀 커넥터 추가</p>
+    <label>이름</label><div class="mc-in">PlayMCP</div>
+    <label>원격 MCP 서버 주소</label><div class="mc-in mc-url"><span id="mcUrl">https://playmcp.kakao.com/mcp</span><button class="cp cp2" data-t="mcUrl">⧉ 복사</button></div>
+    <div class="mc-btns"><span>취소</span><span class="on">추가</span></div>
+    <p class="mc-rep">화면은 이해를 돕는 재현입니다</p>
+  </div></div>
+</div></section>
+
+<section class="slide" data-sec="mcp" data-t="6-2 +연결 톡캘린더"><div class="two">
+  <div><p class="k">6-2</p><h2><span class="plus">+연결</span><br>쪽지 일정을<br>톡캘린더에 넣기</h2>
+    <p class="d">5단계의 연구회 쪽지를 그대로 씁니다. 차곡에서는 내가 옮겼지만, 이번에는 AI가 캘린더에 직접 넣습니다.</p>
+    <div class="links"><a class="pill" href="https://claude.ai" target="_blank" rel="noopener">Claude</a><button class="pill done-b" data-k="mcp-2">완료</button></div>
+    <p class="note" data-ek>"먼저 보여주고, 내가 좋다고 하면" 한 줄이 핵심입니다. AI가 실제로 일을 하니까, 하기 전에 확인합니다.</p></div>
+  <div class="chat">
+    <div class="att"><i>T</i><div><b>연구회 일정 쪽지 (메신저)</b><small>붙여넣은 텍스트</small></div></div>
+    <div class="u" id="u61" style="font-size:25px" data-ek>위 쪽지에서 날짜가 있는 할 일을 찾아 카카오 톡캘린더에 일정으로 넣어줘. 넣기 전에 날짜와 할 일을 표로 먼저 보여주고, 내가 '좋아'라고 하면 등록해.</div>
+    <div class="acts"><button class="cp" data-t="u61" data-doc="msg">⧉ 자료 + 요청 복사</button></div>
+    <div class="mc-res widget"><table><tbody>
+      <tr><td>{{+1:S}}</td><td>멘토 결과 보고·정산 서류 제출</td></tr>
+      <tr><td>{{+2:S}}</td><td>공간 활용 수요 조사 공문 제출 (12시)</td></tr>
+      <tr><td>{{+3:S}}</td><td>멘토 → 역량과 서류 제출</td></tr>
+      <tr><td>{{+5:S}}</td><td>최종보고서 평가</td></tr>
+      <tr><td>{{+6:S}}</td><td>공적조서 작성 시작 (~{{+8:s}})</td></tr></tbody></table>
+      <p>이대로 톡캘린더에 등록할까요?</p></div>
+    <div class="u" id="u62" style="font-size:25px" data-ek>좋아</div>
+    <p class="mc-ok">✓ 톡캘린더에 일정 5개를 넣었어요.</p>
+  </div>
+</div></section>
+
+<section class="slide" data-sec="mcp" data-t="6-3 +알림 카톡"><div class="two">
+  <div><p class="k">6-3 · 한 줄 더</p><h2><span class="plus">+알림</span><br>나에게 카톡 보내기</h2>
+    <p class="d">정리한 결과를 휴대폰으로 받아 봅니다. 출근길에 다시 볼 수 있어요.</p>
+    <div class="chat" style="margin-top:6px">
+      <div class="u" id="u63" style="font-size:24px" data-ek>방금 등록한 일정 중 앞으로 일주일 안에 할 일만 골라 카카오톡 나와의 채팅방으로 보내줘. 한 줄에 하나씩, 날짜를 앞에.</div>
+      <div class="acts"><button class="cp" data-t="u63">⧉ 복사</button></div>
+      <div class="u" id="u64" style="font-size:24px" data-ek>1단계 공문을 담임이 챙길 일 중심으로 3줄 요약해서 나에게 카톡으로 보내줘.</div>
+      <div class="acts"><button class="cp" data-t="u64" data-doc="1">⧉ 자료 + 요청 복사</button><button class="pill done-b" data-k="mcp-3">완료</button></div></div></div>
+  <div class="widget"><div class="mc-kt">
+    <p class="mc-kh">나와의 채팅</p>
+    <div class="mc-kb"><b>📌 앞으로 일주일 할 일</b>
+{{+1:S}} 멘토 결과 보고·정산 서류 제출
+{{+2:S}} 수요 조사 공문 제출 (12시)
+{{+3:S}} 역량과 서류 제출
+{{+5:S}} 최종보고서 평가
+{{+6:S}} 공적조서 작성 시작</div>
+    <p class="mc-kt-t">오전 8:56</p>
+    <p class="mc-rep">화면은 이해를 돕는 재현입니다</p>
+  </div></div>
+</div></section>
+
+<section class="slide" data-sec="mcp" data-t="6-4 안전하게 연결"><div class="full">
+  <p class="k">6-4</p><h2 style="margin-bottom:36px">손이 생긴 AI, 안전하게 쓰기</h2>
+  <div class="mc-safe">
+    <div><b>① 하기 전에 확인</b><span data-ek>"먼저 보여주고, 좋다고 하면 해" 를 꼭 붙입니다.</span></div>
+    <div><b>② 보내기는 나에게만</b><span data-ek>다른 사람·단톡방에 보내는 일은 내가 직접 합니다.</span></div>
+    <div><b>③ 개인정보는 넣지 않기</b><span data-ek>학생 이름·연락처·성적은 일정 제목에도 쓰지 않습니다.</span></div>
+    <div><b>④ 끝나면 연결 끊기</b><span data-ek>공용 PC라면 Claude에서 커넥터를 끄고, PlayMCP 설정 → 연결된 서비스에서 권한을 지웁니다.</span></div>
+  </div>
+</div></section>
+
 <!-- 21 치트시트 -->
 <section class="slide" data-sec="p6" data-t="프롬프트 사다리"><div class="full">
   <h2 style="margin-bottom:0">오늘 올라온 계단: 자료 위에 한 줄씩</h2>
@@ -916,6 +1024,7 @@ button:focus-visible,.pill:focus-visible{outline:3px solid var(--ok);outline-off
     <tr><td class="nw" data-ek>+HTML</td><td data-ek>HTML로, 장 수, 넘기기</td><td data-ek>HTML 발표 자료 6장, 방향키로 넘기기.</td></tr>
     <tr><td class="nw" data-ek>+상호작용</td><td data-ek>누르면 무엇이 나오는지</td><td data-ek>OX를 누르면 정답과 근거가 나오게.</td></tr>
     <tr><td class="nw" data-ek>+기능</td><td data-ek>넣으면 무엇이 나오는지</td><td data-ek>공문을 붙여넣으면 날짜별 할 일과 D-day가 나오게.</td></tr>
+    <tr><td class="nw" data-ek>+연결</td><td data-ek>어느 앱에, 무엇을, 하기 전에 확인</td><td data-ek>톡캘린더에 넣어줘. 넣기 전에 표로 먼저 보여줘.</td></tr>
   </tbody></table>
   <div class="links"><button class="pill dark cp2" data-t="cheat">표 복사</button></div>
 </div></section>
@@ -1006,10 +1115,10 @@ function fmtD(d,c){const y=d.getFullYear(),mo=d.getMonth()+1,da=d.getDate(),w=WD
 const DRE=/\{\{([+-]\d+(?:~\d)?):([A-Za-z])\}\}/g;const DT=t=>t.replace(DRE,(_,a,c)=>fmtD(dAt(a),c));
 {const tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while((n=tw.nextNode()))if(n.nodeValue.indexOf('{{')>-1)n.nodeValue=DT(n.nodeValue);}
 
-const VER='t7';
+const VER='t8';
 const store={get(k,d){try{const v=localStorage.getItem('teacherkit:'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('teacherkit:'+k,JSON.stringify(v))}catch(e){}}};
 const stage=$('#stage');
-const secs=[['start','시작',10],['p1','1 업무·보고서',20],['p2','2 안내·홍보·영상',30],['p3','3 HTML 발표',15],['p4','4 참여형 퀴즈',10],['p5','5 업무 웹앱',20],['p6','마무리',10]];
+const secs=[['start','시작',10],['p1','1 업무·보고서',20],['p2','2 안내·홍보·영상',30],['p3','3 HTML 발표',15],['p4','4 참여형 퀴즈',10],['p5','5 업무 웹앱',20],['mcp','6 +연결 MCP',15],['p6','마무리',10]];
 const slides=$$('.slide');const N=slides.length;
 let cur=0;
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)}
