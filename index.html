@@ -13,7 +13,7 @@
    COLOUR 흰 바탕, 거의 검정 글자, 회색 말풍선 #f4f4f4, 검정 알약 버튼, 완료만 초록
    TYPE Noto Sans KR 하나로 굵기 대비
    LAYOUT 1920×1080 무대를 화면에 맞춰 축소, 사이드바 340 + 본문 2열(설명 5 : 채팅 7) */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#212121);--side:light-dark(#f9f9f9,#171717);--ink:light-dark(#0d0d0d,#ececec);--mut:light-dark(#5d5d5d,#b4b4b4);--bub:light-dark(#f4f4f4,#303030);--line:light-dark(#e5e5e5,#3a3a3a);--hov:light-dark(#ececec,#2f2f2f);--btn:light-dark(#0d0d0d,#f4f4f4);--btnk:light-dark(#ffffff,#0d0d0d);--ok:#10a37f;--red:light-dark(#d93025,#ff6b5e);--out:light-dark(#e8e8e8,#0b0b0b)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#212121);--side:light-dark(#f9f9f9,#171717);--ink:light-dark(#0d0d0d,#ececec);--mut:light-dark(#5d5d5d,#b4b4b4);--bub:light-dark(#f4f4f4,#303030);--line:light-dark(#e5e5e5,#3a3a3a);--hov:light-dark(#ececec,#2f2f2f);--btn:light-dark(#0d0d0d,#f4f4f4);--btnk:light-dark(#ffffff,#0d0d0d);--ok:var(--acc);--red:light-dark(#d93025,#ff6b5e);--out:light-dark(#e8e8e8,#0b0b0b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0;overflow:hidden}
@@ -295,14 +295,14 @@ button:focus-visible,.pill:focus-visible{outline:3px solid var(--ok);outline-off
 .go{display:inline-flex;gap:26px;align-items:center;margin-top:34px;border:1px solid var(--line);border-radius:26px;padding:16px 30px 16px 16px;background:var(--bg)}.go-u{margin:0 0 6px;font-size:40px;font-weight:800;letter-spacing:-.01em}
 .go-bar{display:flex;align-items:center;gap:22px;border:1px solid var(--line);border-radius:20px;padding:16px 24px;margin:-6px 0 26px;background:var(--bub)}.go-bar b{font-size:32px}.go-bar .cp{margin-left:auto}
 .ai-out{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px 26px;font-size:21px;line-height:1.65;max-height:420px;overflow:auto;box-shadow:0 8px 24px rgba(0,0,0,.05)}
-.ai-out p{margin:0 0 6px}.ai-by{font-size:16px;color:var(--mut);display:flex;align-items:center;gap:8px}.ai-by:before{content:"";width:10px;height:10px;border-radius:50%;background:#10a37f}
+.ai-out p{margin:0 0 6px}.ai-by{font-size:16px;color:var(--mut);display:flex;align-items:center;gap:8px}.ai-by:before{content:"";width:10px;height:10px;border-radius:50%;background:var(--acc)}
 .ai-err{color:#b42318}.ai-wait{color:var(--mut);display:flex;align-items:center;gap:6px}.ai-wait i{width:9px;height:9px;border-radius:50%;background:#0d0d0d;animation:aidot 1s infinite}.ai-wait i:nth-child(2){animation-delay:.15s}.ai-wait i:nth-child(3){animation-delay:.3s}@keyframes aidot{0%,100%{opacity:.2;transform:none}50%{opacity:1;transform:translateY(-4px)}}
 .ai-run[disabled]{opacity:.5;cursor:wait}
 .lad4{height:730px}.lad4 .lad-base{width:1380px}
 .lad .lad4-r{width:900px;height:84px;grid-template-columns:52px 260px 1fr;border-radius:16px}
 .lad4-r em{font-style:normal;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:20px;font-weight:700;background:rgba(0,0,0,.08)}
 .lad4-r b{font-size:32px}.lad4-r .lad-a{font-size:24px;font-weight:500;opacity:.85}
-.lad-r:last-child em,.lad-r:last-child b{color:#fff}.lad4-r:last-child em{background:#10a37f}
+.lad-r:last-child em,.lad-r:last-child b{color:#fff}.lad4-r:last-child em{background:var(--acc)}
 .lad-r:last-child{box-shadow:0 12px 30px rgba(16,163,127,.25)}
 .lad{display:flex;flex-direction:column-reverse;gap:7px;height:790px;justify-content:flex-start}
 .lad-base{height:40px;width:1380px;box-sizing:border-box;border-radius:12px;background:repeating-linear-gradient(45deg,#ececec 0 12px,#f6f6f6 12px 24px);display:flex;align-items:center;padding:0 22px;font-size:19px;color:var(--mut);font-weight:600;flex:none}
@@ -315,7 +315,7 @@ button:focus-visible,.pill:focus-visible{outline:3px solid var(--ok);outline-off
 .mc-node b,.mc-plug b{font-size:40px}.mc-node span,.mc-plug span,.mc-apps span{font-size:21px;color:var(--mut)}
 .mc-plug{background:#0d0d0d;color:#fff;text-align:center}.mc-plug span{color:#bbb}
 .mc-apps{display:flex;flex-direction:column;gap:14px}.mc-apps b{font-size:28px}.mc-apps .mc-dim{opacity:.55;border-style:dashed}
-.mc-wire{height:4px;background:var(--line);position:relative;margin:0 10px;overflow:hidden;border-radius:4px}.mc-wire i{position:absolute;top:0;left:-30%;width:30%;height:100%;background:#10a37f;animation:mcw 1.6s linear infinite}@keyframes mcw{to{left:100%}}
+.mc-wire{height:4px;background:var(--line);position:relative;margin:0 10px;overflow:hidden;border-radius:4px}.mc-wire i{position:absolute;top:0;left:-30%;width:30%;height:100%;background:var(--acc);animation:mcw 1.6s linear infinite}@keyframes mcw{to{left:100%}}
 .mc-steps{padding-left:1.2em;margin:0 0 20px;font-size:25px;display:flex;flex-direction:column;gap:10px}
 .mc-dlg{background:#fff;border-radius:26px;box-shadow:0 0 0 1px var(--line),0 20px 50px rgba(0,0,0,.08);padding:34px 38px;display:flex;flex-direction:column;gap:10px}
 .mc-dt{margin:0 0 10px;font-size:30px;font-weight:700}.mc-dlg label{font-size:19px;color:var(--mut);margin-top:6px}
@@ -323,7 +323,7 @@ button:focus-visible,.pill:focus-visible{outline:3px solid var(--ok);outline-off
 .mc-btns{display:flex;justify-content:flex-end;gap:12px;margin-top:16px}.mc-btns span{padding:10px 24px;border-radius:99px;border:1px solid var(--line);font-size:21px}.mc-btns .on{background:#0d0d0d;color:#fff;border-color:#0d0d0d}
 .mc-rep{margin:6px 0 0;font-size:15px;color:var(--mut);text-align:center}
 .mc-res{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px 22px;font-size:21px}.mc-res table{width:100%;border-collapse:collapse}.mc-res td{padding:5px 8px;border-bottom:1px solid var(--line)}.mc-res td:first-child{white-space:nowrap;font-weight:600;width:1%}.mc-res p{margin:10px 0 0}
-.mc-ok{margin:0;font-size:24px;color:#10a37f;font-weight:700}
+.mc-ok{margin:0;font-size:24px;color:var(--acc);font-weight:700}
 .mc-kt{background:#b2c7da;border-radius:28px;padding:26px 30px;min-height:560px;display:flex;flex-direction:column;align-items:flex-end}
 .mc-kh{align-self:stretch;margin:0 0 22px;font-size:22px;font-weight:700;color:#1f2937}
 .mc-kb{background:#fee500;border-radius:18px 4px 18px 18px;padding:18px 22px;font-size:23px;line-height:1.6;white-space:pre-line;max-width:92%;color:#111}
@@ -365,7 +365,7 @@ button:focus-visible,.pill:focus-visible{outline:3px solid var(--ok);outline-off
 .pill.dark:hover{filter:brightness(1.25)}
 .si:hover{translate:4px 0}
 .go:hover,.go-bar:hover,.boxc:hover,.card:hover,.club:hover,.refbox:hover,.kpi:hover{translate:0 -4px;box-shadow:0 14px 34px rgba(0,0,0,.09);border-color:#cfcfcf}
-.u:hover{box-shadow:0 0 0 2px #10a37f33;background-color:#ececec}
+.u:hover{box-shadow:0 0 0 2px var(--acc)33;background-color:#ececec}
 .att:hover,.chip:hover{translate:0 -2px}
 .shot:hover{scale:1.015;box-shadow:0 0 0 1px var(--line),0 20px 48px rgba(0,0,0,.18)}
 .qr:hover{scale:1.06;box-shadow:0 0 0 1px var(--line),0 16px 40px rgba(0,0,0,.14)}
@@ -416,6 +416,58 @@ button:focus-visible,.pill:focus-visible{outline:3px solid var(--ok);outline-off
 .hpg .ht.ys{font-size:11.5px}
 .hpg .ht.ys th{font-size:12.5px}
 .hpg .ht.sm{font-size:10.5px}
+
+/* ===== AI 스타일 테마 (ChatGPT / Claude / Gemini) ===== */
+:root{--acc:#10a37f}
+:root[data-ai=claude]{--bg:light-dark(#faf9f5,#262624);--side:light-dark(#f5f4ed,#1f1e1d);--ink:light-dark(#141413,#faf9f5);--mut:light-dark(#6f6d66,#b7b5a9);--bub:light-dark(#f0eee6,#393937);--line:light-dark(#e6e3d8,#3e3e38);--hov:light-dark(#ebe8dd,#30302e);--btn:light-dark(#c6613f,#d97757);--btnk:#fff;--ok:#c6613f;--acc:#d97757;--out:light-dark(#ebe7dc,#0f0f0e)}
+:root[data-ai=claude] h1,:root[data-ai=claude] h2,:root[data-ai=claude] .cv-hi{font-family:"Nanum Myeongjo",serif;letter-spacing:-.03em}
+:root[data-ai=gemini]{--bg:light-dark(#ffffff,#131314);--side:light-dark(#f0f4f9,#1e1f20);--ink:light-dark(#1f1f1f,#e3e3e3);--mut:light-dark(#444746,#c4c7c5);--bub:light-dark(#e9eef6,#282a2c);--line:light-dark(#dde3ea,#3c4043);--hov:light-dark(#dde3ea,#333537);--btn:light-dark(#0b57d0,#a8c7fa);--btnk:light-dark(#fff,#062e6f);--ok:#0b57d0;--acc:#4285f4;--out:light-dark(#e6ebf2,#0b0b0c)}
+:root[data-ai=gemini] h1,:root[data-ai=gemini] .cv-hi{background:linear-gradient(90deg,#4285f4,#9b72cb 55%,#d96570);-webkit-background-clip:text;background-clip:text;color:transparent}
+#stage,.side,.bar{transition:background-color .5s,color .5s}
+/* 1-1 채팅 화면 */
+.cv{height:780px;display:flex;flex-direction:column;gap:16px}
+.cv-th{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:18px;padding:6px 4px 6px 0;scroll-behavior:smooth}
+.cv-hi{margin:auto 0;text-align:center;font-size:44px;font-weight:600;color:var(--ink)}
+.cv-u{display:flex;flex-direction:column;align-items:flex-end;gap:10px;animation:cvin .35s both}
+.cv-u .u{font-size:24px;padding:14px 24px}.cv-u .att{font-size:18px}
+.cv-a{font-size:21px;line-height:1.65;animation:cvin .35s both;position:relative}
+.cv-a p{margin:0 0 6px}
+@keyframes cvin{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
+.cv-caret{display:inline-block;width:10px;height:22px;background:var(--ink);vertical-align:-4px;margin-left:2px;animation:cvc .8s steps(2) infinite}@keyframes cvc{50%{opacity:0}}
+.cv-box{border:1px solid var(--line);border-radius:28px;padding:14px 16px 12px 20px;box-shadow:0 8px 28px rgba(0,0,0,.08);background:var(--bg);display:flex;flex-direction:column;gap:6px}
+.cv-box:focus-within{box-shadow:0 10px 34px rgba(0,0,0,.13)}
+.cv-att{align-self:flex-start;padding:8px 16px 8px 8px;font-size:17px;border-radius:14px}.cv-att i{width:38px;height:38px}
+.cv-in{font:inherit;font-size:26px;border:0;outline:0;resize:none;background:transparent;color:var(--ink);padding:6px 4px;line-height:1.45}
+.cv-row{display:flex;align-items:center;gap:12px}
+.cv-plus{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:26px;color:var(--mut)}
+.cv-model{font-size:17px;color:var(--mut);margin-right:auto}
+.cv-copy{font-size:16px}
+.cv-send{width:52px;height:52px;border-radius:50%;border:0;background:var(--btn);color:var(--btnk);display:grid;place-items:center;cursor:pointer;transition:scale .15s,filter .2s}
+.cv-send:hover{filter:brightness(1.2);scale:1.06}.cv-send:active{scale:.92}.cv-send[disabled]{opacity:.45;cursor:wait}
+:root[data-ai=claude] .cv-box{border-radius:20px;background:light-dark(#fff,#30302e)}
+:root[data-ai=claude] .cv-send{border-radius:12px;width:46px;height:46px}
+:root[data-ai=claude] .cv-a:before{content:"✻";position:absolute;left:-34px;top:-2px;color:var(--acc);font-size:26px}
+:root[data-ai=gemini] .cv-box{border:0;background:var(--bub);box-shadow:none}
+:root[data-ai=gemini] .cv-send{background:transparent;color:var(--btn)}
+:root[data-ai=gemini] .cv-a:before{content:"✦";position:absolute;left:-34px;top:-4px;font-size:26px;background:linear-gradient(135deg,#4285f4,#9b72cb,#d96570);-webkit-background-clip:text;background-clip:text;color:transparent}
+:root[data-ai=gemini] .u{border-radius:24px 4px 24px 24px}
+.cv-a{margin-left:34px}
+/* 준비 장 투표 */
+.vote{border:1px solid var(--line);border-radius:24px;padding:18px 24px;display:flex;flex-direction:column;gap:14px}
+.vote-q{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.vote-q>b{font-size:28px}#vTot{font-size:19px;color:var(--mut)}
+.vote-own{margin-left:auto;display:flex;align-items:center;gap:6px}.vote-own small{font-size:16px;color:var(--mut);margin-right:4px}
+.vote-own button{font:inherit;font-size:16px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer}
+.vote-own button.on{background:var(--btn);color:var(--btnk);border-color:var(--btn)}
+.vote-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.vo{font:inherit;display:grid;grid-template-columns:28px auto 1fr auto;align-items:center;gap:14px;padding:14px 20px;border:1.5px solid var(--line);border-radius:18px;background:var(--bg);color:var(--ink);cursor:pointer;transition:translate .2s,border-color .2s,box-shadow .2s}
+.vo:hover{translate:0 -3px;box-shadow:0 10px 24px rgba(0,0,0,.08)}
+.vo.mine{border-color:var(--btn);box-shadow:0 0 0 3px color-mix(in srgb,var(--btn) 20%,transparent)}
+.vo b{font-size:24px}.vo em{font-style:normal;font-size:20px;color:var(--mut);min-width:48px;text-align:right}
+.vbar{height:10px;border-radius:99px;background:var(--bub);overflow:hidden}.vbar i{display:block;height:100%;width:0;border-radius:99px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.vd{width:26px;height:26px;border-radius:50%}
+.vd-gpt,.vo[data-v=gpt] .vbar i{background:#10a37f}.vd-claude,.vo[data-v=claude] .vbar i{background:#d97757}.vd-gemini,.vo[data-v=gemini] .vbar i{background:linear-gradient(135deg,#4285f4,#9b72cb,#d96570)}
+.vo.lead b:after{content:" 👑";font-size:18px}
+:root[data-ai=claude] h2{font-size:50px}
 </style>
 <script src="config.js"></script>
 </head>
@@ -521,6 +573,15 @@ button:focus-visible,.pill:focus-visible{outline:3px solid var(--ok);outline-off
 <section class="slide" data-sec="start" data-t="준비"><div class="full">
   <h2>시작 전에 세 가지</h2>
   <div class="go-bar"><span class="k" style="margin:0">오늘 자료</span><b id="goUrl" data-ek>숏.한국/심훈철/화접초</b><span class="d" style="font-size:20px;margin:0">노트북 주소창에 입력하면 이 화면이 그대로 열립니다</span><button class="cp cp2" data-t="goUrl">⧉ 주소 복사</button></div>
+  <div class="vote widget" id="vote">
+    <div class="vote-q"><b data-ek>여러분이 가장 많이 쓰는 AI는?</b><span id="vTot">아직 참여 전</span>
+      <span class="vote-own"><small>화면 스타일</small><button data-th="auto" class="on">투표 결과대로</button><button data-th="gpt">ChatGPT</button><button data-th="claude">Claude</button><button data-th="gemini">Gemini</button></span></div>
+    <div class="vote-opts">
+      <button class="vo" data-v="gpt"><i class="vd vd-gpt"></i><b>ChatGPT</b><span class="vbar"><i></i></span><em>0명</em></button>
+      <button class="vo" data-v="claude"><i class="vd vd-claude"></i><b>Claude</b><span class="vbar"><i></i></span><em>0명</em></button>
+      <button class="vo" data-v="gemini"><i class="vd vd-gemini"></i><b>Gemini</b><span class="vbar"><i></i></span><em>0명</em></button>
+    </div>
+  </div>
   <div class="cols3">
     <div class="boxc"><h3>도구 열기</h3><p class="d" style="font-size:22px">새 탭으로 열어 두세요.</p>
       <div class="grid2"><a class="pill" href="https://claude.ai" target="_blank" rel="noopener">Claude</a><a class="pill" href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a><a class="pill" href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a><a class="pill" href="https://notebooklm.google.com" target="_blank" rel="noopener">NotebookLM</a></div></div>
@@ -701,15 +762,16 @@ button:focus-visible,.pill:focus-visible{outline:3px solid var(--ok);outline-off
 <!-- 5 1-1 -->
 <section class="slide" data-sec="p1" data-t="1-1 딸각"><div class="two">
   <div><p class="k">1-1</p><h2>딸각: 붙여넣고 요약하기</h2>
-    <p class="d">에듀파인에서 복사한 본문과 요청이 한 번에 복사됩니다. 세 AI에 똑같이 붙여넣고 결과를 비교해 보세요.</p>
+    <p class="d">에듀파인에서 복사한 본문과 요청이 한 번에 복사됩니다. 세 AI에 똑같이 붙여넣고 결과를 비교해 보세요. 오른쪽 칸의 <b>↑</b>를 누르면 여기서 바로 실행됩니다.</p>
     <div class="links"><a class="pill" href="https://claude.ai" target="_blank" rel="noopener">Claude</a><a class="pill" href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a><a class="pill" href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a></div>
     <div class="links" style="margin-top:22px"><button class="pill done-b" data-k="p1-1">완료</button></div></div>
-  <div class="chat">
-    <div class="att"><i>T</i><div><b>영재교육원 선발 공문 (본문복사)</b><small>붙여넣은 텍스트</small></div></div>
-    <div class="u" id="u11" data-ek>위 내용을 요약해줘.</div>
-    <div class="acts"><button class="cp" data-t="u11" data-doc="1">⧉ 자료 + 요청 복사</button><button class="pill dark ai-run" data-t="u11" data-doc="1" data-out="ai11">▶ 여기서 바로 실행</button></div>
-    <div class="ai-out widget" id="ai11" hidden></div>
-    <p class="note">세 AI의 길이, 순서, 빠뜨린 내용이 어떻게 다른가요? 로그인이 안 되면 [여기서 바로 실행]으로 따라오세요.</p>
+  <div class="cv widget" id="cv11">
+    <div class="cv-th" id="cvTh"><p class="cv-hi">무엇을 도와드릴까요?</p></div>
+    <div class="cv-box">
+      <div class="att cv-att"><i>T</i><div><b>영재교육원 선발 공문 (본문복사)</b><small>붙여넣은 텍스트</small></div></div>
+      <textarea id="u11" class="cv-in" rows="2" aria-label="프롬프트 입력">위 내용을 요약해줘.</textarea>
+      <div class="cv-row"><span class="cv-plus">+</span><span class="cv-model" id="cvModel">ChatGPT</span><button class="cp cv-copy" data-t="u11" data-doc="1">⧉ 자료 + 요청 복사</button><button class="cv-send ai-run" data-t="u11" data-doc="1" data-out="cvTh" aria-label="보내기"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div>
+    </div>
   </div>
 </div></section>
 
@@ -1194,7 +1256,7 @@ function fmtD(d,c){const y=d.getFullYear(),mo=d.getMonth()+1,da=d.getDate(),w=WD
 const DRE=/\{\{([+-]\d+(?:~\d)?):([A-Za-z])\}\}/g;const DT=t=>t.replace(DRE,(_,a,c)=>fmtD(dAt(a),c));
 {const tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while((n=tw.nextNode()))if(n.nodeValue.indexOf('{{')>-1)n.nodeValue=DT(n.nodeValue);}
 
-const VER='t13';
+const VER='t14';
 const store={get(k,d){try{const v=localStorage.getItem('teacherkit:'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('teacherkit:'+k,JSON.stringify(v))}catch(e){}}};
 const stage=$('#stage');
 const secs=[['start','시작',10],['p1','1 업무·보고서',20],['p2','2 안내·홍보·영상',30],['p3','3 HTML 발표',15],['p4','4 참여형 퀴즈',10],['p5','5 업무 웹앱',20],['mcp','6 연결 MCP',15],['p6','마무리',10]];
@@ -1361,13 +1423,32 @@ addEventListener('keydown',e=>{const t=e.target;const typing=t.isContentEditable
   else if(k==='f'||k==='F')$('#tFs').click();
   else if(k==='r'||k==='R'){$('#res').classList.contains('on')?closeRes():$('#tRes').click()}
   wake()});
-/* AI 바로 실행 (키는 Apps Script에만 있음) */
-function aiMd(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').split('\n').map(l=>{if(/^#{1,6} /.test(l))return '<p><b>'+l.replace(/^#+ /,'')+'</b></p>';if(/^\s*[-*] /.test(l))return '<p>• '+l.replace(/^\s*[-*] /,'')+'</p>';return l.trim()?'<p>'+l+'</p>':''}).join('')}
-document.addEventListener('click',async e=>{const b=e.target.closest('.ai-run');if(!b)return;const box=document.getElementById(b.dataset.out);const el=document.getElementById(b.dataset.t);let t=el.innerText.trim();if(b.dataset.doc)t=document.getElementById(b.dataset.doc==='1'?'doc':b.dataset.doc).textContent.trim()+'\n\n'+t;box.hidden=false;const u=API();if(!u){box.innerHTML='<p class="ai-err">AI 연결 주소가 없어요. 직접 붙여넣어 해 보세요.</p>';return}
- b.disabled=true;box.innerHTML='<p class="ai-wait"><i></i><i></i><i></i>&nbsp;Claude가 읽고 있어요…</p>';
- try{const r=await fetch(u,{method:'POST',body:JSON.stringify({type:'ai',session:SESSION,name:pname(),prompt:t})});const j=await r.json();box.innerHTML=j.ok?'<p class="ai-by">Claude Haiku 5.5 · 이 페이지에서 바로 실행</p>'+aiMd(j.text||''):'<p class="ai-err">'+esc(j.error||'AI가 답하지 못했어요.')+'</p>'}
- catch(err){box.innerHTML='<p class="ai-err">연결이 안 됐어요. 잠시 뒤 다시 누르거나 직접 붙여넣어 해 보세요.</p>'}finally{b.disabled=false}});
-
+/* AI 바로 실행 (키는 Apps Script에만 있음) — 채팅처럼 보내고 한 글자씩 */
+function aiMd(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').split('\n').map(l=>{if(/^\s*([-*#]+|\d+\.)?\s*$/.test(l))return '';if(/^#{1,6} /.test(l))return '<p><b>'+l.replace(/^#+ /,'')+'</b></p>';if(/^\s*[-*] /.test(l))return '<p>• '+l.replace(/^\s*[-*] /,'')+'</p>';return l.trim()?'<p>'+l+'</p>':''}).join('')}
+function typeOut(a,txt,th){return new Promise(res=>{let n=0;const step=Math.max(2,Math.round(txt.length/240));(function f(){n=Math.min(txt.length,n+step);const done=n>=txt.length;a.innerHTML=aiMd(txt.slice(0,n))+(done?'<p class="ai-by">실제 답변: Claude Haiku 5.5 · 이 페이지에서 바로 실행</p>':'<span class="cv-caret"></span>');th.scrollTop=th.scrollHeight;if(!done)setTimeout(f,18);else res()})()})}
+async function aiRun(b){const th=document.getElementById(b.dataset.out);const el=document.getElementById(b.dataset.t);let q=(el.value!==undefined?el.value:el.innerText).trim();if(!q)q=el.defaultValue||'위 내용을 요약해줘.';let t=q;if(b.dataset.doc)t=document.getElementById(b.dataset.doc==='1'?'doc':b.dataset.doc).textContent.trim()+'\n\n'+q;
+ const hi=th.querySelector('.cv-hi');if(hi)hi.remove();
+ th.insertAdjacentHTML('beforeend','<div class="cv-u">'+(b.dataset.doc?'<div class="att"><i>T</i><div><b>영재교육원 선발 공문 (본문복사)</b><small>붙여넣은 텍스트</small></div></div>':'')+'<div class="u">'+esc(q)+'</div></div>');
+ const a=document.createElement('div');a.className='cv-a';a.innerHTML='<p class="ai-wait"><i></i><i></i><i></i>&nbsp;생각하는 중…</p>';th.appendChild(a);th.scrollTop=th.scrollHeight;
+ if(el.value!==undefined)el.value='';
+ const u=API();if(!u){a.innerHTML='<p class="ai-err">AI 연결 주소가 없어요. 직접 붙여넣어 해 보세요.</p>';return}
+ b.disabled=true;
+ try{const r=await fetch(u,{method:'POST',body:JSON.stringify({type:'ai',session:SESSION,name:pname(),prompt:t})});const j=await r.json();
+  if(!j.ok)a.innerHTML='<p class="ai-err">'+esc(j.error||'AI가 답하지 못했어요.')+'</p>';else await typeOut(a,j.text||'',th)}
+ catch(err){a.innerHTML='<p class="ai-err">연결이 안 됐어요. 잠시 뒤 다시 누르거나 직접 붙여넣어 해 보세요.</p>'}
+ finally{b.disabled=false;if(el.value!==undefined&&!el.value)el.value=el.defaultValue}}
+document.addEventListener('click',e=>{const b=e.target.closest('.ai-run');if(b&&!b.disabled)aiRun(b)});
+document.addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('cv-in')&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();const b=e.target.closest('.cv').querySelector('.ai-run');if(b&&!b.disabled)aiRun(b)}});
+/* AI 스타일 테마 + 많이 쓰는 AI 투표 */
+const AIN={gpt:'ChatGPT',claude:'Claude',gemini:'Gemini'},AIHI={gpt:'무엇을 도와드릴까요?',claude:'좋은 하루예요, 선생님',gemini:'안녕하세요, 선생님'};
+let vLead='gpt',vData={gpt:0,claude:0,gemini:0};
+function applyAi(){const o=store.get('aiTheme','auto');const t=o==='auto'?vLead:o;document.documentElement.dataset.ai=t;$$('.vote-own button').forEach(b=>b.classList.toggle('on',b.dataset.th===o));const m=$('#cvModel');if(m)m.textContent=AIN[t]+' 스타일';const hi=$('.cv-hi');if(hi)hi.textContent=AIHI[t]}
+function drawVotes(){const tot=vData.gpt+vData.claude+vData.gemini;$$('.vo').forEach(b=>{const n=vData[b.dataset.v]||0;b.querySelector('em').textContent=n+'명';b.querySelector('.vbar i').style.width=(tot?n/tot*100:0)+'%';b.classList.toggle('mine',store.get('myVote','')===b.dataset.v);b.classList.toggle('lead',tot>0&&b.dataset.v===vLead)});const vt=$('#vTot');if(vt)vt.textContent=tot?'참여 '+tot+'명':'아직 참여 전'}
+function setLead(){const e=Object.entries(vData).sort((x,y)=>y[1]-x[1]);if(e[0][1]>0&&!(e[1][1]===e[0][1]&&vData[vLead]===e[0][1]))vLead=e[0][0];applyAi();drawVotes()}
+async function pullVotes(){const u=API();if(!u)return;try{const r=await fetch(u+'?only=votes&session='+encodeURIComponent(SESSION));const j=await r.json();if(j.votes){vData={gpt:+j.votes.gpt||0,claude:+j.votes.claude||0,gemini:+j.votes.gemini||0};setLead()}}catch(err){}}
+document.addEventListener('click',e=>{const b=e.target.closest('.vo');if(b){const prev=store.get('myVote',''),v=b.dataset.v;if(prev===v)return;if(prev&&vData[prev]>0)vData[prev]--;vData[v]++;store.set('myVote',v);let id=store.get('voter','');if(!id){id=Math.random().toString(36).slice(2,10);store.set('voter',id)}send({type:'vote',voter:id,choice:v});setLead();return}
+ const t=e.target.closest('.vote-own button');if(t){store.set('aiTheme',t.dataset.th);applyAi()}});
+applyAi();pullVotes();setInterval(()=>{const s=slides[cur];if(s&&s.querySelector('.vote'))pullVotes()},4000);
 const h0=parseInt((location.hash.match(/^#s(\d+)$/)||[])[1]);go(h0?h0-1:0);
 }
 

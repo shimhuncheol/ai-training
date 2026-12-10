@@ -17,6 +17,7 @@ const SESSION_SHEETS = {
 };
 const QUIZ_SHEET = '퀴즈기록';
 const TASK_SHEET = '해볼업무';
+const VOTE_SHEET = '투표';
 
 function doPost(e) {
   const req = JSON.parse(e.postData.contents);
@@ -25,6 +26,11 @@ function doPost(e) {
   lock.waitLock(10000);
   try {
     const d = req;
+    if (d.type === 'vote') {
+      const ok = ['gpt', 'claude', 'gemini'].indexOf(d.choice) > -1;
+      if (ok) sheet_(VOTE_SHEET, d.session).appendRow([new Date(), String(d.voter || '').slice(0, 40), d.choice, d.session || '', String(d.name || '').slice(0, 40)]);
+      return out_({ ok: ok });
+    }
     const isTask = d.type === 'task';
     const sh = sheet_(isTask ? TASK_SHEET : QUIZ_SHEET, d.session);
     const who = String(d.name || '이름 없음').slice(0, 40);
@@ -42,6 +48,7 @@ function doPost(e) {
 // 발표자 화면(결과 버튼)이 읽어 가는 부분
 function doGet(e) {
   const session = (e && e.parameter && e.parameter.session) || '';
+  if (e && e.parameter && e.parameter.only === 'votes') return out_({ votes: votes_(session) });
   const read = n => {
     const sh = book_(session).getSheetByName(n);
     if (!sh || sh.getLastRow() < 2) return [];
@@ -53,7 +60,7 @@ function doGet(e) {
   const tasks = read(TASK_SHEET)
     .filter(r => !session || r[3] === session)
     .map(r => ({ t: new Date(r[0]).getTime(), name: r[1], text: r[2] }));
-  return out_({ quiz: quiz, tasks: tasks });
+  return out_({ quiz: quiz, tasks: tasks, votes: votes_(session) });
 }
 
 // ▶ 리허설용: 가상 참여자 8명의 답을 넣어 점수판이 채워지는 모습을 미리 봅니다.
@@ -72,7 +79,7 @@ function 시연데이터넣기(session) {
 
 // ▶ 연수 시작 전: 퀴즈기록과 해볼업무를 모두 지웁니다. (점수판은 자동으로 비워져요)
 function 기록지우기(session) {
-  [QUIZ_SHEET, TASK_SHEET].forEach(n => {
+  [QUIZ_SHEET, TASK_SHEET, VOTE_SHEET].forEach(n => {
     const sh = sheet_(n, session);
     if (sh.getLastRow() > 1) sh.getRange(2, 1, sh.getLastRow() - 1, sh.getLastColumn()).clearContent();
   });
@@ -89,6 +96,7 @@ function sheet_(name, session) {
     sh = ss.insertSheet(name);
     sh.appendRow(name === QUIZ_SHEET
       ? ['시각', '이름', '문항', '답', '정답여부', '회차']
+      : name === VOTE_SHEET ? ['시각', '참여자', '선택', '회차', '이름']
       : ['시각', '이름', '내용', '회차']);
   }
   return sh;
@@ -164,4 +172,19 @@ function AI연결테스트() {
 function AI사용횟수() {
   const day = Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyyMMdd');
   console.log(day + ' : ' + (PropertiesService.getScriptProperties().getProperty('AI_COUNT_' + day) || 0) + '회');
+}
+
+// ───────── 많이 쓰는 AI 투표 (교사용 준비 장) ─────────
+// 한 사람(브라우저)이 여러 번 누르면 마지막 선택만 셉니다.
+function votes_(session) {
+  const sh = book_(session).getSheetByName(VOTE_SHEET);
+  const c = { gpt: 0, claude: 0, gemini: 0 };
+  if (!sh || sh.getLastRow() < 2) return c;
+  const last = {};
+  sh.getRange(2, 1, sh.getLastRow() - 1, 4).getValues().forEach(r => {
+    if (session && r[3] !== session) return;
+    if (r[1]) last[r[1]] = r[2];
+  });
+  Object.keys(last).forEach(k => { if (c[last[k]] !== undefined) c[last[k]]++; });
+  return c;
 }
