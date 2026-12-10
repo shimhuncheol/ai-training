@@ -411,6 +411,11 @@ button:focus-visible,.pill:focus-visible{outline:3px solid var(--ok);outline-off
 .hpg .ht.ys td.t{text-align:left;word-break:normal}
 .hpg .ht.ys td.nw2{white-space:normal}
 .ef-l{overflow:auto}
+.hpg{font-size:12.5px;line-height:1.95;padding:26px 30px 30px 44px}
+.hpg .org{font-size:21px;margin-bottom:18px}
+.hpg .ht.ys{font-size:11.5px}
+.hpg .ht.ys th{font-size:12.5px}
+.hpg .ht.sm{font-size:10.5px}
 </style>
 <script src="config.js"></script>
 </head>
@@ -752,7 +757,9 @@ button:focus-visible,.pill:focus-visible{outline:3px solid var(--ok);outline-off
   <div><p class="k">1-4</p><h2>NotebookLM: 자료를 주고 묻기</h2>
     <ol class="d" style="padding-left:1.2em;margin:0 0 18px">
       <li data-ek>새 노트북 만들기</li><li data-ek>소스 추가 → <b>복사된 텍스트</b></li><li data-ek>에듀파인에서 복사한 본문 붙여넣기</li><li data-ek>질문하고, 답의 번호를 눌러 근거 확인</li></ol>
-    <div class="links"><button class="pill cp2" data-t="doc">본문 복사</button><a class="pill" href="https://notebooklm.google.com" target="_blank" rel="noopener">NotebookLM</a><button class="pill done-b" data-k="p1-4">완료</button></div></div>
+    <div class="links"><button class="pill cp2" data-t="doc">본문 복사</button><a class="pill" href="https://notebooklm.google.com" target="_blank" rel="noopener">NotebookLM</a><button class="pill done-b" data-k="p1-4">완료</button></div>
+    <div class="links" style="margin-top:14px"><a class="pill dark" href="https://drive.google.com/drive/folders/1zUDMLt5wRIpqfnv1gVY89JQdIjHnoXv9?usp=sharing" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 6.5A1.5 1.5 0 014.5 5h4l2 2h9A1.5 1.5 0 0121 8.5v9a1.5 1.5 0 01-1.5 1.5h-15A1.5 1.5 0 013 17.5z"/></svg>업무 매뉴얼</a></div>
+    <p class="note" data-ek>업무 매뉴얼 폴더의 자료를 내려받아 NotebookLM 소스로 넣으면, 매뉴얼에 근거해 답을 받을 수 있어요.</p></div>
   <div class="chat">
     <div class="u" id="u15" data-ek>담임교사가 이 공문으로 챙겨야 할 일을 날짜순으로 정리해줘.</div>
     <div class="acts"><button class="cp" data-t="u15">⧉ 복사</button></div>
@@ -1187,7 +1194,7 @@ function fmtD(d,c){const y=d.getFullYear(),mo=d.getMonth()+1,da=d.getDate(),w=WD
 const DRE=/\{\{([+-]\d+(?:~\d)?):([A-Za-z])\}\}/g;const DT=t=>t.replace(DRE,(_,a,c)=>fmtD(dAt(a),c));
 {const tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while((n=tw.nextNode()))if(n.nodeValue.indexOf('{{')>-1)n.nodeValue=DT(n.nodeValue);}
 
-const VER='t12';
+const VER='t13';
 const store={get(k,d){try{const v=localStorage.getItem('teacherkit:'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('teacherkit:'+k,JSON.stringify(v))}catch(e){}}};
 const stage=$('#stage');
 const secs=[['start','시작',10],['p1','1 업무·보고서',20],['p2','2 안내·홍보·영상',30],['p3','3 HTML 발표',15],['p4','4 참여형 퀴즈',10],['p5','5 업무 웹앱',20],['mcp','6 연결 MCP',15],['p6','마무리',10]];
