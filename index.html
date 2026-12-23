@@ -468,6 +468,19 @@ button:focus-visible,.pill:focus-visible{outline:3px solid var(--ok);outline-off
 .vd-gpt,.vo[data-v=gpt] .vbar i{background:#10a37f}.vd-claude,.vo[data-v=claude] .vbar i{background:#d97757}.vd-gemini,.vo[data-v=gemini] .vbar i{background:linear-gradient(135deg,#4285f4,#9b72cb,#d96570)}
 .vo.lead b:after{content:" 👑";font-size:18px}
 :root[data-ai=claude] h2{font-size:50px}
+
+/* 출석·만족도 QR 크게 보기 */
+.qrov{position:fixed;inset:0;z-index:40;display:none;place-items:center;background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(8px)}
+.qrov.on{display:grid;animation:qrin .25s both}@keyframes qrin{from{opacity:0}to{opacity:1}}
+.qrov-card{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:32px;box-shadow:0 30px 80px rgba(0,0,0,.22);padding:clamp(20px,3vh,36px) clamp(24px,4vw,56px);text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;max-height:96vh}
+.qrov-card h2{font-size:clamp(20px,3.2vh,34px);margin:0}
+.qrov-k{margin:0;font-size:clamp(18px,2.6vh,26px);font-weight:700;color:var(--btnk);background:var(--btn);border-radius:999px;padding:4px 20px}
+.qrov-card img{width:min(62vh,80vw);height:min(62vh,80vw);image-rendering:pixelated;border-radius:16px;background:#fff;margin-top:6px}
+.qrov-u{margin:0;font-size:clamp(13px,1.8vh,18px)}.qrov-u a{color:var(--mut)}
+.qrov-x{position:absolute;right:16px;top:14px;width:44px;height:44px;border:0;border-radius:50%;background:var(--bub);color:var(--ink);font-size:20px;cursor:pointer}
+.qrov-x:hover{background:var(--hov)}
+.qrov-sw{display:flex;gap:8px;margin-top:4px}.qrov-sw button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 16px;cursor:pointer}
+.qrov-sw button.on{background:var(--btn);color:var(--btnk);border-color:var(--btn)}
 </style>
 <script src="config.js"></script>
 </head>
@@ -1222,12 +1235,26 @@ button:focus-visible,.pill:focus-visible{outline:3px solid var(--ok);outline-off
   <span class="sep"></span>
   <button id="tTmr" title="타이머 (T)"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg><span id="tmr">10:00</span></button>
   <span class="sep"></span>
+  <button id="tAtt" class="qrb" data-qr="att" title="출석 QR (A)"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v.01M14 21h3M21 18v3"/></svg>출석</button>
+  <button id="tSur" class="qrb" data-qr="sur" title="만족도 조사 QR (M)"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>만족도</button>
+  <span class="sep"></span>
   <button id="tRes" title="참여 결과 (R)"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>결과</button>
   <span class="sep"></span>
   <button id="tSide" title="사이드바 접기 (S)"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></button>
   <button id="tEdit" title="편집 (E)"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>편집</button>
   <button id="tFs" title="전체 화면 (F)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
 </div></div>
+
+<div class="qrov" id="qrov" role="dialog" aria-modal="true" aria-labelledby="qrT">
+  <div class="qrov-card">
+    <button class="qrov-x" id="qrX" aria-label="닫기">✕</button>
+    <p class="qrov-k" id="qrK">출석 체크</p>
+    <h2 id="qrT">휴대폰 카메라로 QR을 비춰 주세요</h2>
+    <img id="qrImg" src="img/qr-attend.png" alt="QR 코드">
+    <p class="qrov-u"><a id="qrA" href="#" target="_blank" rel="noopener"></a></p>
+    <div class="qrov-sw"><button data-qr="att">출석 체크</button><button data-qr="sur">만족도 조사</button></div>
+  </div>
+</div>
 
 <div class="pop" id="tpop">
   <div style="display:flex;justify-content:space-between;align-items:center"><span class="bigt" id="tBig">10:00</span><span id="tSecHint" style="color:var(--mut)"></span></div>
@@ -1256,7 +1283,7 @@ function fmtD(d,c){const y=d.getFullYear(),mo=d.getMonth()+1,da=d.getDate(),w=WD
 const DRE=/\{\{([+-]\d+(?:~\d)?):([A-Za-z])\}\}/g;const DT=t=>t.replace(DRE,(_,a,c)=>fmtD(dAt(a),c));
 {const tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while((n=tw.nextNode()))if(n.nodeValue.indexOf('{{')>-1)n.nodeValue=DT(n.nodeValue);}
 
-const VER='t14';
+const VER='t15';
 const store={get(k,d){try{const v=localStorage.getItem('teacherkit:'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('teacherkit:'+k,JSON.stringify(v))}catch(e){}}};
 const stage=$('#stage');
 const secs=[['start','시작',10],['p1','1 업무·보고서',20],['p2','2 안내·홍보·영상',30],['p3','3 HTML 발표',15],['p4','4 참여형 퀴즈',10],['p5','5 업무 웹앱',20],['mcp','6 연결 MCP',15],['p6','마무리',10]];
@@ -1449,6 +1476,18 @@ async function pullVotes(){const u=API();if(!u)return;try{const r=await fetch(u+
 document.addEventListener('click',e=>{const b=e.target.closest('.vo');if(b){const prev=store.get('myVote',''),v=b.dataset.v;if(prev===v)return;if(prev&&vData[prev]>0)vData[prev]--;vData[v]++;store.set('myVote',v);let id=store.get('voter','');if(!id){id=Math.random().toString(36).slice(2,10);store.set('voter',id)}send({type:'vote',voter:id,choice:v});setLead();return}
  const t=e.target.closest('.vote-own button');if(t){store.set('aiTheme',t.dataset.th);applyAi()}});
 applyAi();pullVotes();setInterval(()=>{const s=slides[cur];if(s&&s.querySelector('.vote'))pullVotes()},4000);
+/* 출석·만족도 QR (발표 도구) */
+const QRS={att:{k:'출석 체크',img:'img/qr-attend.png',url:'https://dxcheck.kr/85bf86d2-d435-4c24-afc8-d5401187f0ff'},sur:{k:'만족도 조사',img:'img/qr-survey.png',url:'https://walla.my/a/tch'}};
+let qrNow='';
+function qrShow(w){const q=QRS[w];if(!q)return;qrNow=w;$('#qrK').textContent=q.k;$('#qrImg').src=q.img;$('#qrImg').alt=q.k+' QR 코드';const a=$('#qrA');a.href=q.url;a.textContent=q.url.replace(/^https?:\/\//,'');$('#qrov').classList.add('on');$$('.qrb').forEach(b=>b.classList.toggle('on',b.dataset.qr===w));$$('.qrov-sw button').forEach(b=>b.classList.toggle('on',b.dataset.qr===w))}
+function qrHide(){qrNow='';$('#qrov').classList.remove('on');$$('.qrb').forEach(b=>b.classList.remove('on'))}
+$$('.qrb').forEach(b=>b.addEventListener('click',()=>qrNow===b.dataset.qr?qrHide():qrShow(b.dataset.qr)));
+$$('.qrov-sw button').forEach(b=>b.addEventListener('click',()=>qrShow(b.dataset.qr)));
+$('#qrX').addEventListener('click',qrHide);
+$('#qrov').addEventListener('click',e=>{if(e.target.id==='qrov')qrHide()});
+addEventListener('keydown',e=>{const t=e.target;if(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;
+ if(e.key==='Escape'&&qrNow){qrHide();return}
+ const k=e.key.toLowerCase();if(k==='a'){qrNow==='att'?qrHide():qrShow('att')}else if(k==='m'){qrNow==='sur'?qrHide():qrShow('sur')}});
 const h0=parseInt((location.hash.match(/^#s(\d+)$/)||[])[1]);go(h0?h0-1:0);
 }
 
