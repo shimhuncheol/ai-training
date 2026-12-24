@@ -8,6 +8,7 @@
 //   퀴즈기록      : 연수 페이지에서 답을 누를 때마다 한 줄씩 쌓임
 //   해볼업무      : 마무리 장에서 '제출'을 누르면 쌓임
 //   집계          : 점수판 계산용 (손대지 마세요)
+//   연수설정      : 지금 연수할 학교, 단축 주소, QR, 저장된 답변 (연수 페이지의 [설정]에서 저장)
 
 // 시트 주소의 /d/ 와 /edit 사이 값. 시트에서 직접 Apps Script를 열었다면 비워 두어도 됩니다.
 const SHEET_ID = '1gl0ywtK0Cpare6lKb1jD4s0V5wCTBbziixicV8SJuek';
@@ -21,6 +22,7 @@ const VOTE_SHEET = '투표';
 
 function doPost(e) {
   const req = JSON.parse(e.postData.contents);
+  if (req.type === 'setup' || req.type === 'prep') return out_(admin_(req));
   if (req.type === 'ai') return out_(ai_(req));   // AI 바로 실행은 잠금 없이 (여러 명 동시 사용)
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
@@ -49,6 +51,7 @@ function doPost(e) {
 function doGet(e) {
   const session = (e && e.parameter && e.parameter.session) || '';
   if (e && e.parameter && e.parameter.only === 'votes') return out_({ votes: votes_(session) });
+  if (e && e.parameter && e.parameter.only === 'setup') return out_(setupRead_(session));
   const read = n => {
     const sh = book_(session).getSheetByName(n);
     if (!sh || sh.getLastRow() < 2) return [];
@@ -103,7 +106,7 @@ function sheet_(name, session) {
 }
 
 function book_(session) {
-  const id = SESSION_SHEETS[session] || SHEET_ID;
+  const id = SESSION_SHEETS[String(session || '').split(':')[0]] || SHEET_ID;   // 'teacher:수원동신초' 도 교사용 시트로
   return id ? SpreadsheetApp.openById(id) : SpreadsheetApp.getActiveSpreadsheet();
 }
 
@@ -120,7 +123,7 @@ const AI_DAILY_LIMIT = 600;    // 하루 최대 호출 수 (넘으면 멈춤)
 const AI_MAX_CHARS = 12000;    // 한 번에 보낼 수 있는 글자 수
 const AI_SYSTEM = '당신은 한국 초등학교 교사의 학교 업무를 돕는 조수입니다. 한국어로, 읽기 쉽게 간결하게 답합니다. 표가 필요하면 마크다운 표 대신 줄과 기호로 정리합니다.';
 
-function ai_(d) {
+function ai_(d, maxTokens) {
   const props = PropertiesService.getScriptProperties();
   const key = props.getProperty('ANTHROPIC_API_KEY');
   if (!key) return { ok: false, error: 'AI 연결이 아직 설정되지 않았어요. Claude·ChatGPT·Gemini에 붙여넣어 해 보세요.' };
@@ -146,7 +149,7 @@ function ai_(d) {
     headers: { 'x-api-key': key, 'anthropic-version': '2023-06-01' },
     payload: JSON.stringify({
       model: AI_MODEL,
-      max_tokens: 1200,
+      max_tokens: maxTokens || 1200,
       system: AI_SYSTEM,
       messages: [{ role: 'user', content: text }]
     })
@@ -187,4 +190,99 @@ function votes_(session) {
   });
   Object.keys(last).forEach(k => { if (c[last[k]] !== undefined) c[last[k]]++; });
   return c;
+}
+
+// ───────── 연수 설정 · 저장된 답변 (교사용) ─────────
+// 학교 이름, 단축 주소, 출석·만족도 QR, 미리 저장한 답변을 '연수설정' 탭에 둡니다.
+// 저장하려면 강사 비밀번호가 필요합니다. 프로젝트 설정 > 스크립트 속성에
+//   속성: KIT_PASSWORD   값: 정한 비밀번호
+// 를 추가하세요. 비밀번호는 시트나 웹페이지에 나오지 않습니다.
+const SETUP_SHEET = '연수설정';
+
+function setupSheet_(session) {
+  const ss = book_(session);
+  let sh = ss.getSheetByName(SETUP_SHEET);
+  if (!sh) {
+    sh = ss.insertSheet(SETUP_SHEET);
+    sh.getRange('A1:B1').setValues([['지금 회차', String(session).split(':')[0]]]);
+  }
+  return sh;
+}
+
+function setupRead_(session) {
+  const sh = book_(session).getSheetByName(SETUP_SHEET);
+  const o = { setup: null, replays: {} };
+  if (!sh || sh.getLastRow() < 2) return o;
+  sh.getRange(2, 1, sh.getLastRow() - 1, 2).getValues().forEach(r => {
+    if (!r[1]) return;
+    try {
+      const v = JSON.parse(r[1]);
+      if (r[0] === '설정') o.setup = v;
+      else if (String(r[0]).indexOf('답변:') === 0) o.replays[String(r[0]).slice(3)] = v;
+    } catch (err) {}
+  });
+  return o;
+}
+
+function setupPut_(sh, key, value) {
+  const n = Math.max(sh.getLastRow(), 1);
+  const keys = sh.getRange(1, 1, n, 1).getValues().map(r => r[0]);
+  const i = keys.indexOf(key);
+  const row = i < 0 ? n + 1 : i + 1;
+  const text = value === null ? '' : JSON.stringify(value);
+  if (text.length > 49000) throw new Error('내용이 너무 깁니다');
+  sh.getRange(row, 1, 1, 2).setNumberFormat('@').setValues([[key, text]]);
+}
+
+function admin_(d) {
+  const pw = PropertiesService.getScriptProperties().getProperty('KIT_PASSWORD');
+  if (!pw) return { ok: false, code: 'nopw', error: '강사 비밀번호가 아직 정해지지 않았어요.' };
+  const cache = CacheService.getScriptCache();
+  const fails = Number(cache.get('pwfail') || 0);
+  if (fails >= 20) return { ok: false, error: '비밀번호를 여러 번 틀렸어요. 한 시간 뒤에 다시 해 주세요.' };
+  if (String(d.pw || '') !== pw) {
+    cache.put('pwfail', String(fails + 1), 3600);
+    return { ok: false, code: 'badpw', error: '비밀번호가 맞지 않아요.' };
+  }
+  if (d.type === 'prep') return ai_({ prompt: d.prompt }, 2500);
+
+  const base = String(d.session || 'teacher').split(':')[0];
+  if (!SESSION_SHEETS[base]) return { ok: false, error: '교사용 연수에서만 쓸 수 있어요.' };
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const sh = setupSheet_(base);
+    if (d.setup) {
+      const s = d.setup, cut = (v, n) => String(v || '').slice(0, n);
+      const img = v => /^data:image\/(png|jpeg|webp);base64,/.test(String(v || '')) ? String(v) : '';
+      const link = v => /^https?:\/\//.test(String(v || '')) ? cut(v, 500) : '';
+      const school = cut(s.school, 40).trim();
+      const v = { school: school, url: cut(s.url, 100), attImg: img(s.attImg), attUrl: link(s.attUrl), attAt: cut(s.attAt, 20), surImg: img(s.surImg), surUrl: link(s.surUrl), at: Date.now() };
+      setupPut_(sh, '설정', v);
+      sh.getRange('B1').setNumberFormat('@').setValue(school ? base + ':' + school : base);
+      scoreFormulas_(book_(base));
+    }
+    if (d.replays) Object.keys(d.replays).slice(0, 30).forEach(k => {
+      if (/^u\d{2}$/.test(k)) setupPut_(sh, '답변:' + k, d.replays[k]);
+    });
+    return Object.assign({ ok: true }, setupRead_(base));
+  } catch (err) {
+    return { ok: false, error: '저장하지 못했어요: ' + err.message };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+// 점수판이 '연수설정' B1의 회차만 모으게 합니다. (다른 학교 기록은 지우지 않고 그대로 남음)
+function scoreFormulas_(ss) {
+  const sh = ss.getSheetByName('집계');
+  if (!sh || sh.getRange('A2').getFormula().indexOf(SETUP_SHEET) > -1) return;
+  const now = "'" + SETUP_SHEET + "'!$B$1", q = "'" + QUIZ_SHEET + "'!";
+  sh.getRange('A2').setFormula('=IFERROR(SORT(UNIQUE(FILTER(' + q + 'B2:B,' + q + 'B2:B<>"",' + q + 'F2:F=' + now + '))),"")');
+  const rows = [];
+  for (let r = 2; r <= 101; r++) {
+    rows.push(['B', 'C', 'D', 'E', 'F'].map(c =>
+      '=IF($A' + r + '="","",IFERROR(LET(f,FILTER(' + q + '$E$2:$E,' + q + '$B$2:$B=$A' + r + ',' + q + '$C$2:$C=' + c + '$1,' + q + '$F$2:$F=' + now + '),IF(INDEX(f,ROWS(f)),"○","×")),""))'));
+  }
+  sh.getRange('B2:F101').setFormulas(rows);
 }

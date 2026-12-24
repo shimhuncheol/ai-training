@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI 업무 실습 · 교사용</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic+Coding:wght@400;700&family=Nanum+Myeongjo:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic+Coding:wght@400;700&family=Nanum+Myeongjo:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE work: 관리자 연수용 16:9 발표 겸 실습 화면
    IDEA 대화형 AI 채팅 화면: 왼쪽 사이드바가 목차, 프롬프트는 회색 말풍선, 결과는 답변처럼
@@ -482,6 +482,7 @@ button:focus-visible,.pill:focus-visible{outline:3px solid var(--ok);outline-off
 .qrov-sw{display:flex;gap:8px;margin-top:4px}.qrov-sw button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 16px;cursor:pointer}
 .qrov-sw button.on{background:var(--btn);color:var(--btnk);border-color:var(--btn)}
 </style>
+<link rel="stylesheet" href="kit.css">
 <script src="config.js"></script>
 </head>
 <body>
@@ -498,12 +499,12 @@ button:focus-visible,.pill:focus-visible{outline:3px solid var(--ok);outline-off
 
 <!-- 1 표지 -->
 <section class="slide" data-sec="start" data-t="표지"><div class="full" style="text-align:center;align-items:center">
-  <p class="k">교원 연수 · 실습</p>
+  <p class="k" id="kxSchool">교원 연수 · 실습</p>
   <h1>AI로 돕는 학교 업무<br>딸각부터 웹앱까지</h1>
   <div class="composer"><span style="font-size:40px;color:var(--mut)">+</span><span class="t" data-ek>위 내용을 요약해줘.</span><span class="send"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span></div>
   <p class="d" style="margin-top:36px">공문 하나로, 프롬프트에 한 줄씩 더해 갑니다 · 강사 심훈철</p>
   <div class="go"><div class="qr" style="width:150px;height:150px;padding:8px;border-radius:16px;flex:none"><svg width="100%" height="100%" version="1.1" viewBox="0 0 35 35" xmlns="http://www.w3.org/2000/svg"><path d="M1,1H2V2H1zM2,1H3V2H2zM3,1H4V2H3zM4,1H5V2H4zM5,1H6V2H5zM6,1H7V2H6zM7,1H8V2H7zM9,1H10V2H9zM10,1H11V2H10zM11,1H12V2H11zM12,1H13V2H12zM14,1H15V2H14zM15,1H16V2H15zM18,1H19V2H18zM19,1H20V2H19zM22,1H23V2H22zM27,1H28V2H27zM28,1H29V2H28zM29,1H30V2H29zM30,1H31V2H30zM31,1H32V2H31zM32,1H33V2H32zM33,1H34V2H33zM1,2H2V3H1zM7,2H8V3H7zM9,2H10V3H9zM10,2H11V3H10zM11,2H12V3H11zM12,2H13V3H12zM14,2H15V3H14zM15,2H16V3H15zM17,2H18V3H17zM19,2H20V3H19zM20,2H21V3H20zM21,2H22V3H21zM25,2H26V3H25zM27,2H28V3H27zM33,2H34V3H33zM1,3H2V4H1zM3,3H4V4H3zM4,3H5V4H4zM5,3H6V4H5zM7,3H8V4H7zM9,3H10V4H9zM11,3H12V4H11zM12,3H13V4H12zM13,3H14V4H13zM14,3H15V4H14zM15,3H16V4H15zM16,3H17V4H16zM17,3H18V4H17zM21,3H22V4H21zM22,3H23V4H22zM25,3H26V4H25zM27,3H28V4H27zM29,3H30V4H29zM30,3H31V4H30zM31,3H32V4H31zM33,3H34V4H33zM1,4H2V5H1zM3,4H4V5H3zM4,4H5V5H4zM5,4H6V5H5zM7,4H8V5H7zM10,4H11V5H10zM11,4H12V5H11zM12,4H13V5H12zM15,4H16V5H15zM16,4H17V5H16zM17,4H18V5H17zM19,4H20V5H19zM20,4H21V5H20zM21,4H22V5H21zM23,4H24V5H23zM24,4H25V5H24zM25,4H26V5H25zM27,4H28V5H27zM29,4H30V5H29zM30,4H31V5H30zM31,4H32V5H31zM33,4H34V5H33zM1,5H2V6H1zM3,5H4V6H3zM4,5H5V6H4zM5,5H6V6H5zM7,5H8V6H7zM9,5H10V6H9zM11,5H12V6H11zM12,5H13V6H12zM14,5H15V6H14zM16,5H17V6H16zM17,5H18V6H17zM18,5H19V6H18zM22,5H23V6H22zM23,5H24V6H23zM24,5H25V6H24zM27,5H28V6H27zM29,5H30V6H29zM30,5H31V6H30zM31,5H32V6H31zM33,5H34V6H33zM1,6H2V7H1zM7,6H8V7H7zM10,6H11V7H10zM12,6H13V7H12zM14,6H15V7H14zM15,6H16V7H15zM16,6H17V7H16zM17,6H18V7H17zM20,6H21V7H20zM25,6H26V7H25zM27,6H28V7H27zM33,6H34V7H33zM1,7H2V8H1zM2,7H3V8H2zM3,7H4V8H3zM4,7H5V8H4zM5,7H6V8H5zM6,7H7V8H6zM7,7H8V8H7zM9,7H10V8H9zM11,7H12V8H11zM13,7H14V8H13zM15,7H16V8H15zM17,7H18V8H17zM19,7H20V8H19zM21,7H22V8H21zM23,7H24V8H23zM25,7H26V8H25zM27,7H28V8H27zM28,7H29V8H28zM29,7H30V8H29zM30,7H31V8H30zM31,7H32V8H31zM32,7H33V8H32zM33,7H34V8H33zM10,8H11V9H10zM11,8H12V9H11zM13,8H14V9H13zM14,8H15V9H14zM16,8H17V9H16zM17,8H18V9H17zM23,8H24V9H23zM24,8H25V9H24zM1,9H2V10H1zM4,9H5V10H4zM5,9H6V10H5zM6,9H7V10H6zM7,9H8V10H7zM8,9H9V10H8zM9,9H10V10H9zM10,9H11V10H10zM17,9H18V10H17zM18,9H19V10H18zM24,9H25V10H24zM25,9H26V10H25zM26,9H27V10H26zM29,9H30V10H29zM31,9H32V10H31zM32,9H33V10H32zM33,9H34V10H33zM1,10H2V11H1zM4,10H5V11H4zM5,10H6V11H5zM6,10H7V11H6zM9,10H10V11H9zM12,10H13V11H12zM14,10H15V11H14zM15,10H16V11H15zM16,10H17V11H16zM18,10H19V11H18zM19,10H20V11H19zM20,10H21V11H20zM21,10H22V11H21zM22,10H23V11H22zM23,10H24V11H23zM24,10H25V11H24zM29,10H30V11H29zM30,10H31V11H30zM31,10H32V11H31zM2,11H3V12H2zM3,11H4V12H3zM4,11H5V12H4zM7,11H8V12H7zM9,11H10V12H9zM12,11H13V12H12zM13,11H14V12H13zM14,11H15V12H14zM16,11H17V12H16zM21,11H22V12H21zM23,11H24V12H23zM24,11H25V12H24zM26,11H27V12H26zM29,11H30V12H29zM30,11H31V12H30zM31,11H32V12H31zM33,11H34V12H33zM2,12H3V13H2zM4,12H5V13H4zM5,12H6V13H5zM6,12H7V13H6zM11,12H12V13H11zM12,12H13V13H12zM13,12H14V13H13zM14,12H15V13H14zM16,12H17V13H16zM19,12H20V13H19zM21,12H22V13H21zM22,12H23V13H22zM23,12H24V13H23zM24,12H25V13H24zM27,12H28V13H27zM28,12H29V13H28zM31,12H32V13H31zM32,12H33V13H32zM1,13H2V14H1zM6,13H7V14H6zM7,13H8V14H7zM8,13H9V14H8zM9,13H10V14H9zM11,13H12V14H11zM13,13H14V14H13zM14,13H15V14H14zM18,13H19V14H18zM22,13H23V14H22zM25,13H26V14H25zM27,13H28V14H27zM28,13H29V14H28zM32,13H33V14H32zM1,14H2V15H1zM8,14H9V15H8zM12,14H13V15H12zM15,14H16V15H15zM18,14H19V15H18zM19,14H20V15H19zM20,14H21V15H20zM21,14H22V15H21zM22,14H23V15H22zM25,14H26V15H25zM26,14H27V15H26zM28,14H29V15H28zM30,14H31V15H30zM1,15H2V16H1zM5,15H6V16H5zM6,15H7V16H6zM7,15H8V16H7zM10,15H11V16H10zM12,15H13V16H12zM15,15H16V16H15zM16,15H17V16H16zM19,15H20V16H19zM20,15H21V16H20zM21,15H22V16H21zM27,15H28V16H27zM29,15H30V16H29zM30,15H31V16H30zM31,15H32V16H31zM2,16H3V17H2zM4,16H5V17H4zM6,16H7V17H6zM9,16H10V17H9zM11,16H12V17H11zM13,16H14V17H13zM14,16H15V17H14zM17,16H18V17H17zM21,16H22V17H21zM23,16H24V17H23zM24,16H25V17H24zM26,16H27V17H26zM30,16H31V17H30zM31,16H32V17H31zM33,16H34V17H33zM4,17H5V18H4zM6,17H7V18H6zM7,17H8V18H7zM11,17H12V18H11zM14,17H15V18H14zM16,17H17V18H16zM21,17H22V18H21zM23,17H24V18H23zM25,17H26V18H25zM26,17H27V18H26zM27,17H28V18H27zM28,17H29V18H28zM29,17H30V18H29zM3,18H4V19H3zM5,18H6V19H5zM6,18H7V19H6zM8,18H9V19H8zM9,18H10V19H9zM10,18H11V19H10zM12,18H13V19H12zM13,18H14V19H13zM14,18H15V19H14zM15,18H16V19H15zM16,18H17V19H16zM17,18H18V19H17zM18,18H19V19H18zM20,18H21V19H20zM21,18H22V19H21zM23,18H24V19H23zM26,18H27V19H26zM27,18H28V19H27zM29,18H30V19H29zM31,18H32V19H31zM33,18H34V19H33zM2,19H3V20H2zM4,19H5V20H4zM7,19H8V20H7zM8,19H9V20H8zM13,19H14V20H13zM15,19H16V20H15zM16,19H17V20H16zM17,19H18V20H17zM18,19H19V20H18zM19,19H20V20H19zM20,19H21V20H20zM22,19H23V20H22zM23,19H24V20H23zM24,19H25V20H24zM26,19H27V20H26zM28,19H29V20H28zM30,19H31V20H30zM31,19H32V20H31zM33,19H34V20H33zM1,20H2V21H1zM4,20H5V21H4zM5,20H6V21H5zM8,20H9V21H8zM12,20H13V21H12zM14,20H15V21H14zM15,20H16V21H15zM16,20H17V21H16zM23,20H24V21H23zM25,20H26V21H25zM27,20H28V21H27zM29,20H30V21H29zM30,20H31V21H30zM31,20H32V21H31zM33,20H34V21H33zM1,21H2V22H1zM2,21H3V22H2zM7,21H8V22H7zM10,21H11V22H10zM11,21H12V22H11zM13,21H14V22H13zM14,21H15V22H14zM15,21H16V22H15zM16,21H17V22H16zM17,21H18V22H17zM19,21H20V22H19zM22,21H23V22H22zM23,21H24V22H23zM24,21H25V22H24zM25,21H26V22H25zM28,21H29V22H28zM30,21H31V22H30zM32,21H33V22H32zM1,22H2V23H1zM2,22H3V23H2zM4,22H5V23H4zM9,22H10V23H9zM11,22H12V23H11zM12,22H13V23H12zM15,22H16V23H15zM24,22H25V23H24zM25,22H26V23H25zM28,22H29V23H28zM29,22H30V23H29zM30,22H31V23H30zM31,22H32V23H31zM1,23H2V24H1zM3,23H4V24H3zM5,23H6V24H5zM7,23H8V24H7zM8,23H9V24H8zM10,23H11V24H10zM12,23H13V24H12zM13,23H14V24H13zM18,23H19V24H18zM20,23H21V24H20zM21,23H22V24H21zM24,23H25V24H24zM27,23H28V24H27zM30,23H31V24H30zM31,23H32V24H31zM32,23H33V24H32zM33,23H34V24H33zM1,24H2V25H1zM9,24H10V25H9zM11,24H12V25H11zM12,24H13V25H12zM16,24H17V25H16zM18,24H19V25H18zM19,24H20V25H19zM20,24H21V25H20zM21,24H22V25H21zM26,24H27V25H26zM27,24H28V25H27zM29,24H30V25H29zM31,24H32V25H31zM32,24H33V25H32zM33,24H34V25H33zM1,25H2V26H1zM2,25H3V26H2zM5,25H6V26H5zM7,25H8V26H7zM8,25H9V26H8zM10,25H11V26H10zM12,25H13V26H12zM14,25H15V26H14zM17,25H18V26H17zM21,25H22V26H21zM24,25H25V26H24zM25,25H26V26H25zM26,25H27V26H26zM27,25H28V26H27zM28,25H29V26H28zM29,25H30V26H29zM32,25H33V26H32zM9,26H10V27H9zM12,26H13V27H12zM15,26H16V27H15zM16,26H17V27H16zM17,26H18V27H17zM18,26H19V27H18zM19,26H20V27H19zM22,26H23V27H22zM25,26H26V27H25zM29,26H30V27H29zM31,26H32V27H31zM32,26H33V27H32zM1,27H2V28H1zM2,27H3V28H2zM3,27H4V28H3zM4,27H5V28H4zM5,27H6V28H5zM6,27H7V28H6zM7,27H8V28H7zM9,27H10V28H9zM10,27H11V28H10zM16,27H17V28H16zM18,27H19V28H18zM20,27H21V28H20zM21,27H22V28H21zM24,27H25V28H24zM25,27H26V28H25zM27,27H28V28H27zM29,27H30V28H29zM31,27H32V28H31zM1,28H2V29H1zM7,28H8V29H7zM9,28H10V29H9zM10,28H11V29H10zM13,28H14V29H13zM15,28H16V29H15zM18,28H19V29H18zM19,28H20V29H19zM22,28H23V29H22zM23,28H24V29H23zM24,28H25V29H24zM25,28H26V29H25zM29,28H30V29H29zM30,28H31V29H30zM31,28H32V29H31zM32,28H33V29H32zM1,29H2V30H1zM3,29H4V30H3zM4,29H5V30H4zM5,29H6V30H5zM7,29H8V30H7zM9,29H10V30H9zM10,29H11V30H10zM13,29H14V30H13zM14,29H15V30H14zM16,29H17V30H16zM17,29H18V30H17zM18,29H19V30H18zM22,29H23V30H22zM23,29H24V30H23zM24,29H25V30H24zM25,29H26V30H25zM26,29H27V30H26zM27,29H28V30H27zM28,29H29V30H28zM29,29H30V30H29zM32,29H33V30H32zM1,30H2V31H1zM3,30H4V31H3zM4,30H5V31H4zM5,30H6V31H5zM7,30H8V31H7zM9,30H10V31H9zM13,30H14V31H13zM14,30H15V31H14zM17,30H18V31H17zM19,30H20V31H19zM22,30H23V31H22zM23,30H24V31H23zM24,30H25V31H24zM25,30H26V31H25zM26,30H27V31H26zM28,30H29V31H28zM30,30H31V31H30zM31,30H32V31H31zM33,30H34V31H33zM1,31H2V32H1zM3,31H4V32H3zM4,31H5V32H4zM5,31H6V32H5zM7,31H8V32H7zM11,31H12V32H11zM13,31H14V32H13zM15,31H16V32H15zM16,31H17V32H16zM18,31H19V32H18zM19,31H20V32H19zM20,31H21V32H20zM22,31H23V32H22zM23,31H24V32H23zM24,31H25V32H24zM26,31H27V32H26zM28,31H29V32H28zM29,31H30V32H29zM30,31H31V32H30zM32,31H33V32H32zM33,31H34V32H33zM1,32H2V33H1zM7,32H8V33H7zM11,32H12V33H11zM12,32H13V33H12zM13,32H14V33H13zM14,32H15V33H14zM19,32H20V33H19zM20,32H21V33H20zM21,32H22V33H21zM28,32H29V33H28zM29,32H30V33H29zM30,32H31V33H30zM31,32H32V33H31zM32,32H33V33H32zM33,32H34V33H33zM1,33H2V34H1zM2,33H3V34H2zM3,33H4V34H3zM4,33H5V34H4zM5,33H6V34H5zM6,33H7V34H6zM7,33H8V34H7zM9,33H10V34H9zM11,33H12V34H11zM12,33H13V34H12zM16,33H17V34H16zM18,33H19V34H18zM20,33H21V34H20zM24,33H25V34H24zM25,33H26V34H25zM26,33H27V34H26zM27,33H28V34H27zM28,33H29V34H28zM29,33H30V34H29z" fill="#000000" fill-opacity="1" fill-rule="nonzero" stroke="none"/></svg></div>
-    <div style="text-align:left"><p class="k" style="margin:0 0 4px">이 자료 바로 들어오기</p><p class="go-u" data-ek>숏.한국/심훈철/수원동신초</p><p class="d" style="font-size:20px;margin:0">휴대폰은 QR, 노트북은 주소창에 그대로 입력</p></div></div>
+    <div style="text-align:left"><p class="k" style="margin:0 0 4px">이 자료 바로 들어오기</p><p class="go-u kx-url">숏.한국/심훈철/수원동신초</p><p class="d" style="font-size:20px;margin:0">휴대폰은 QR, 노트북은 주소창에 그대로 입력</p></div></div>
 </div></section>
 
 <!-- 1b 강사 소개 -->
@@ -538,10 +539,10 @@ button:focus-visible,.pill:focus-visible{outline:3px solid var(--ok);outline-off
     <div class="nz-nw">
       <div class="nz-nv nz-exam">
         <p class="nz-ch">2027학년도 수능 · AI 풀이 시간</p>
-        <div class="nz-tm"><span>국어</span><b>44초</b></div><div class="nz-tm"><span>수학</span><b>1분 25초</b></div><div class="nz-tm"><span>영어</span><b>35초</b></div>
+        <div class="nz-tm"><span>국어</span><b>44초</b></div><div class="nz-tm"><span>수학</span><b>1분 25초</b></div><div class="nz-tm"><span>영어 독해</span><b>35초</b></div>
         <div class="nz-tot"><span>합계</span><b class="nz-cnt" data-to="164">0:00</b></div><div class="nz-stamp">만점</div>
       </div>
-      <div class="nz-nt"><p class="nz-nd">2026. 11. 19. · 시험</p><h3 data-ek>AI, 수능 국어·수학·영어<br>2분 44초 만에 만점</h3><p class="d" data-ek>사람은 하루 종일 보는 시험을, AI는 커피 한 잔 시간도 안 돼 풀었습니다.</p><a class="pill" href="https://www.topstarnews.net/news/articleView.html?idxno=16281096" target="_blank" rel="noopener">기사 보기 · 톱스타뉴스</a></div>
+      <div class="nz-nt"><p class="nz-nd">2026. 11. 19. · 시험</p><h3 data-ek>AI, 수능 국어·수학 만점<br>영어 독해까지 2분 44초</h3><p class="d" data-ek>영어는 듣기를 뺀 독해 28문항을 모두 맞혔습니다. 챗GPT로 푼 시간입니다.</p><a class="pill" href="https://www.topstarnews.net/news/articleView.html?idxno=16281096" target="_blank" rel="noopener">기사 보기 · 톱스타뉴스</a></div>
     </div>
     <div class="nz-nw">
       <div class="nz-nv nz-phone">
@@ -551,15 +552,15 @@ button:focus-visible,.pill:focus-visible{outline:3px solid var(--ok);outline-off
           <div class="nz-al"><b>⚠ 위급재난문자</b>시험장 부정행위 방지 안내</div></div>
         <p class="nz-rep">화면은 이해를 돕는 재현입니다</p>
       </div>
-      <div class="nz-nt"><p class="nz-nd">2026. 11. 19. · 치팅</p><h3 data-ek>수능 시험 중<br>위급재난문자 세 번</h3><p class="d" data-ek>AI·첨단기기 부정행위를 막으려는 조치였습니다. 스마트 안경은 쓰기만 해도 시험이 무효입니다.</p><a class="pill" href="https://www.fnnews.com/news/202611191829022423" target="_blank" rel="noopener">기사 보기 · 파이낸셜뉴스</a></div>
+      <div class="nz-nt"><p class="nz-nd">2026. 11. 19. · 치팅</p><h3 data-ek>수능 시험 중<br>위급재난문자 세 번</h3><p class="d" data-ek>AI·첨단기기 부정행위를 막으려는 조치였습니다. 스마트 안경은 시험장 반입부터 금지됐습니다.</p><a class="pill" href="https://www.fnnews.com/news/202611191829022423" target="_blank" rel="noopener">기사 보기 · 파이낸셜뉴스</a></div>
     </div>
     <div class="nz-nw">
       <div class="nz-nv nz-hide">
         <div class="nz-gl"><svg viewBox="0 0 200 80" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"><circle cx="48" cy="44" r="28"/><circle cx="152" cy="44" r="28"/><path d="M76 40q24-14 48 0M20 30L6 18M180 30l14-12"/></svg></div>
-        <div class="nz-who3"><span>만점자 ①</span><span>만점자 ②</span><span>만점자 ③</span></div>
+        <div class="nz-who3"><span>만점자 ①</span><span>만점자 ②</span><span>만점자 ③</span><span>만점자 ④</span></div>
         <p class="nz-ch" style="margin-top:22px">이름 · 학교 · 공부법 <b>비공개</b></p>
       </div>
-      <div class="nz-nt"><p class="nz-nd">2026. 11. 26. · 그림자</p><h3 data-ek>만점을 받고도<br>이름을 숨긴 수험생들</h3><p class="d" data-ek>AI 부정행위 의혹을 받을까 봐, 가채점 만점자 3명 모두 신원 공개를 거부했습니다.</p><a class="pill" href="https://weekly.khan.co.kr/article/202611261109011" target="_blank" rel="noopener">기사 보기 · 주간경향</a></div>
+      <div class="nz-nt"><p class="nz-nd">2026. 12. 10. · 그림자</p><h3 data-ek>만점을 받고도<br>이름을 숨긴 수험생들</h3><p class="d" data-ek>공식 만점자는 4명. AI 부정행위 논란 속에 모두 신원 공개를 꺼리는 것으로 알려졌습니다.</p><a class="pill" href="https://weekly.khan.co.kr/article/202612101804001" target="_blank" rel="noopener">기사 보기 · 주간경향</a></div>
     </div>
     <div class="nz-ndots" id="nzDots"></div>
   </div>
@@ -585,7 +586,7 @@ button:focus-visible,.pill:focus-visible{outline:3px solid var(--ok);outline-off
 <!-- 3 준비 -->
 <section class="slide" data-sec="start" data-t="준비"><div class="full">
   <h2>시작 전에 세 가지</h2>
-  <div class="go-bar"><span class="k" style="margin:0">오늘 자료</span><b id="goUrl" data-ek>숏.한국/심훈철/수원동신초</b><span class="d" style="font-size:20px;margin:0">노트북 주소창에 입력하면 이 화면이 그대로 열립니다</span><button class="cp cp2" data-t="goUrl">⧉ 주소 복사</button></div>
+  <div class="go-bar"><span class="k" style="margin:0">오늘 자료</span><b id="goUrl" class="kx-url">숏.한국/심훈철/수원동신초</b><span class="d" style="font-size:20px;margin:0">노트북 주소창에 입력하면 이 화면이 그대로 열립니다</span><button class="cp cp2" data-t="goUrl">⧉ 주소 복사</button></div>
   <div class="vote widget" id="vote">
     <div class="vote-q"><b data-ek>여러분이 가장 많이 쓰는 AI는?</b><span id="vTot">아직 참여 전</span>
       <span class="vote-own"><small>화면 스타일</small><button data-th="auto" class="on">투표 결과대로</button><button data-th="gpt">ChatGPT</button><button data-th="claude">Claude</button><button data-th="gemini">Gemini</button></span></div>
@@ -874,7 +875,7 @@ button:focus-visible,.pill:focus-visible{outline:3px solid var(--ok);outline-off
     <div class="u" id="u22" data-ek>학급 게시판에 붙일 영재교육원 모집 포스터 배경 이미지를 만들어줘. 밤하늘과 별, 현미경과 작은 로봇이 있는 탐구 분위기, 세로 비율, 위쪽 3분의 1은 글자를 얹을 수 있게 비워두고, 글자는 넣지 마.</div>
     <div class="acts"><button class="cp" data-t="u22">⧉ 복사</button></div>
     <p class="k" style="align-self:flex-end;margin:10px 0 0">보너스: 우리 학교 행사로 바꾸기</p>
-    <div class="u" id="u23" data-ek>방금 만든 카드뉴스 형식 그대로, 12월 19일(토) 학예발표회 학부모 안내로 바꿔줘. 시간, 장소, 주차 안내를 넣어줘.</div>
+    <div class="u" id="u23" data-ek>방금 만든 카드뉴스 형식 그대로, {{+14~6:K}} 학예발표회 학부모 안내로 바꿔줘. 시간, 장소, 주차 안내를 넣어줘.</div>
     <div class="acts"><button class="cp" data-t="u23">⧉ 복사</button></div>
   </div>
 </div></section>
@@ -1207,7 +1208,7 @@ button:focus-visible,.pill:focus-visible{outline:3px solid var(--ok);outline-off
   <div class="club">
     <div class="qr" style="width:250px;height:250px;padding:12px;border-radius:22px;flex:none"><svg width="100%" height="100%" version="1.1" viewBox="0 0 31 31" xmlns="http://www.w3.org/2000/svg"><path d="M1,1H2V2H1zM2,1H3V2H2zM3,1H4V2H3zM4,1H5V2H4zM5,1H6V2H5zM6,1H7V2H6zM7,1H8V2H7zM11,1H12V2H11zM12,1H13V2H12zM15,1H16V2H15zM18,1H19V2H18zM19,1H20V2H19zM20,1H21V2H20zM21,1H22V2H21zM23,1H24V2H23zM24,1H25V2H24zM25,1H26V2H25zM26,1H27V2H26zM27,1H28V2H27zM28,1H29V2H28zM29,1H30V2H29zM1,2H2V3H1zM7,2H8V3H7zM10,2H11V3H10zM13,2H14V3H13zM17,2H18V3H17zM19,2H20V3H19zM21,2H22V3H21zM23,2H24V3H23zM29,2H30V3H29zM1,3H2V4H1zM3,3H4V4H3zM4,3H5V4H4zM5,3H6V4H5zM7,3H8V4H7zM11,3H12V4H11zM13,3H14V4H13zM15,3H16V4H15zM16,3H17V4H16zM18,3H19V4H18zM21,3H22V4H21zM23,3H24V4H23zM25,3H26V4H25zM26,3H27V4H26zM27,3H28V4H27zM29,3H30V4H29zM1,4H2V5H1zM3,4H4V5H3zM4,4H5V5H4zM5,4H6V5H5zM7,4H8V5H7zM10,4H11V5H10zM11,4H12V5H11zM14,4H15V5H14zM17,4H18V5H17zM19,4H20V5H19zM23,4H24V5H23zM25,4H26V5H25zM26,4H27V5H26zM27,4H28V5H27zM29,4H30V5H29zM1,5H2V6H1zM3,5H4V6H3zM4,5H5V6H4zM5,5H6V6H5zM7,5H8V6H7zM12,5H13V6H12zM18,5H19V6H18zM19,5H20V6H19zM23,5H24V6H23zM25,5H26V6H25zM26,5H27V6H26zM27,5H28V6H27zM29,5H30V6H29zM1,6H2V7H1zM7,6H8V7H7zM9,6H10V7H9zM10,6H11V7H10zM16,6H17V7H16zM17,6H18V7H17zM18,6H19V7H18zM19,6H20V7H19zM20,6H21V7H20zM23,6H24V7H23zM29,6H30V7H29zM1,7H2V8H1zM2,7H3V8H2zM3,7H4V8H3zM4,7H5V8H4zM5,7H6V8H5zM6,7H7V8H6zM7,7H8V8H7zM9,7H10V8H9zM11,7H12V8H11zM13,7H14V8H13zM15,7H16V8H15zM17,7H18V8H17zM19,7H20V8H19zM21,7H22V8H21zM23,7H24V8H23zM24,7H25V8H24zM25,7H26V8H25zM26,7H27V8H26zM27,7H28V8H27zM28,7H29V8H28zM29,7H30V8H29zM10,8H11V9H10zM12,8H13V9H12zM14,8H15V9H14zM16,8H17V9H16zM17,8H18V9H17zM18,8H19V9H18zM19,8H20V9H19zM20,8H21V9H20zM21,8H22V9H21zM1,9H2V10H1zM4,9H5V10H4zM6,9H7V10H6zM7,9H8V10H7zM9,9H10V10H9zM10,9H11V10H10zM12,9H13V10H12zM13,9H14V10H13zM15,9H16V10H15zM17,9H18V10H17zM19,9H20V10H19zM20,9H21V10H20zM22,9H23V10H22zM24,9H25V10H24zM3,10H4V11H3zM4,10H5V11H4zM6,10H7V11H6zM9,10H10V11H9zM10,10H11V11H10zM12,10H13V11H12zM14,10H15V11H14zM16,10H17V11H16zM17,10H18V11H17zM21,10H22V11H21zM22,10H23V11H22zM23,10H24V11H23zM24,10H25V11H24zM26,10H27V11H26zM29,10H30V11H29zM2,11H3V12H2zM3,11H4V12H3zM4,11H5V12H4zM7,11H8V12H7zM9,11H10V12H9zM11,11H12V12H11zM13,11H14V12H13zM14,11H15V12H14zM15,11H16V12H15zM16,11H17V12H16zM18,11H19V12H18zM20,11H21V12H20zM22,11H23V12H22zM23,11H24V12H23zM26,11H27V12H26zM27,11H28V12H27zM28,11H29V12H28zM2,12H3V13H2zM3,12H4V13H3zM4,12H5V13H4zM6,12H7V13H6zM8,12H9V13H8zM10,12H11V13H10zM12,12H13V13H12zM13,12H14V13H13zM14,12H15V13H14zM17,12H18V13H17zM19,12H20V13H19zM21,12H22V13H21zM22,12H23V13H22zM23,12H24V13H23zM24,12H25V13H24zM25,12H26V13H25zM27,12H28V13H27zM28,12H29V13H28zM2,13H3V14H2zM5,13H6V14H5zM6,13H7V14H6zM7,13H8V14H7zM8,13H9V14H8zM9,13H10V14H9zM10,13H11V14H10zM11,13H12V14H11zM12,13H13V14H12zM15,13H16V14H15zM16,13H17V14H16zM17,13H18V14H17zM18,13H19V14H18zM21,13H22V14H21zM22,13H23V14H22zM23,13H24V14H23zM26,13H27V14H26zM28,13H29V14H28zM29,13H30V14H29zM3,14H4V15H3zM5,14H6V15H5zM6,14H7V15H6zM10,14H11V15H10zM14,14H15V15H14zM15,14H16V15H15zM16,14H17V15H16zM17,14H18V15H17zM18,14H19V15H18zM20,14H21V15H20zM21,14H22V15H21zM22,14H23V15H22zM4,15H5V16H4zM6,15H7V16H6zM7,15H8V16H7zM10,15H11V16H10zM11,15H12V16H11zM12,15H13V16H12zM14,15H15V16H14zM15,15H16V16H15zM25,15H26V16H25zM26,15H27V16H26zM27,15H28V16H27zM28,15H29V16H28zM29,15H30V16H29zM2,16H3V17H2zM3,16H4V17H3zM5,16H6V17H5zM6,16H7V17H6zM8,16H9V17H8zM10,16H11V17H10zM11,16H12V17H11zM16,16H17V17H16zM18,16H19V17H18zM19,16H20V17H19zM21,16H22V17H21zM23,16H24V17H23zM26,16H27V17H26zM28,16H29V17H28zM2,17H3V18H2zM4,17H5V18H4zM5,17H6V18H5zM7,17H8V18H7zM8,17H9V18H8zM11,17H12V18H11zM13,17H14V18H13zM14,17H15V18H14zM16,17H17V18H16zM18,17H19V18H18zM21,17H22V18H21zM22,17H23V18H22zM28,17H29V18H28zM2,18H3V19H2zM4,18H5V19H4zM6,18H7V19H6zM8,18H9V19H8zM10,18H11V19H10zM11,18H12V19H11zM14,18H15V19H14zM15,18H16V19H15zM17,18H18V19H17zM19,18H20V19H19zM21,18H22V19H21zM22,18H23V19H22zM23,18H24V19H23zM24,18H25V19H24zM26,18H27V19H26zM29,18H30V19H29zM1,19H2V20H1zM3,19H4V20H3zM4,19H5V20H4zM6,19H7V20H6zM7,19H8V20H7zM8,19H9V20H8zM10,19H11V20H10zM11,19H12V20H11zM12,19H13V20H12zM15,19H16V20H15zM19,19H20V20H19zM23,19H24V20H23zM25,19H26V20H25zM28,19H29V20H28zM29,19H30V20H29zM3,20H4V21H3zM5,20H6V21H5zM6,20H7V21H6zM10,20H11V21H10zM11,20H12V21H11zM15,20H16V21H15zM17,20H18V21H17zM18,20H19V21H18zM20,20H21V21H20zM21,20H22V21H21zM23,20H24V21H23zM24,20H25V21H24zM28,20H29V21H28zM29,20H30V21H29zM1,21H2V22H1zM4,21H5V22H4zM5,21H6V22H5zM6,21H7V22H6zM7,21H8V22H7zM8,21H9V22H8zM10,21H11V22H10zM12,21H13V22H12zM13,21H14V22H13zM16,21H17V22H16zM17,21H18V22H17zM18,21H19V22H18zM20,21H21V22H20zM21,21H22V22H21zM22,21H23V22H22zM23,21H24V22H23zM24,21H25V22H24zM25,21H26V22H25zM27,21H28V22H27zM9,22H10V23H9zM10,22H11V23H10zM11,22H12V23H11zM13,22H14V23H13zM15,22H16V23H15zM17,22H18V23H17zM20,22H21V23H20zM21,22H22V23H21zM25,22H26V23H25zM27,22H28V23H27zM28,22H29V23H28zM29,22H30V23H29zM1,23H2V24H1zM2,23H3V24H2zM3,23H4V24H3zM4,23H5V24H4zM5,23H6V24H5zM6,23H7V24H6zM7,23H8V24H7zM13,23H14V24H13zM17,23H18V24H17zM18,23H19V24H18zM19,23H20V24H19zM21,23H22V24H21zM23,23H24V24H23zM25,23H26V24H25zM28,23H29V24H28zM1,24H2V25H1zM7,24H8V25H7zM9,24H10V25H9zM11,24H12V25H11zM12,24H13V25H12zM13,24H14V25H13zM15,24H16V25H15zM16,24H17V25H16zM19,24H20V25H19zM21,24H22V25H21zM25,24H26V25H25zM26,24H27V25H26zM27,24H28V25H27zM1,25H2V26H1zM3,25H4V26H3zM4,25H5V26H4zM5,25H6V26H5zM7,25H8V26H7zM16,25H17V26H16zM17,25H18V26H17zM18,25H19V26H18zM21,25H22V26H21zM22,25H23V26H22zM23,25H24V26H23zM24,25H25V26H24zM25,25H26V26H25zM29,25H30V26H29zM1,26H2V27H1zM3,26H4V27H3zM4,26H5V27H4zM5,26H6V27H5zM7,26H8V27H7zM9,26H10V27H9zM10,26H11V27H10zM11,26H12V27H11zM12,26H13V27H12zM14,26H15V27H14zM16,26H17V27H16zM18,26H19V27H18zM20,26H21V27H20zM23,26H24V27H23zM25,26H26V27H25zM26,26H27V27H26zM27,26H28V27H27zM28,26H29V27H28zM1,27H2V28H1zM3,27H4V28H3zM4,27H5V28H4zM5,27H6V28H5zM7,27H8V28H7zM12,27H13V28H12zM13,27H14V28H13zM19,27H20V28H19zM25,27H26V28H25zM26,27H27V28H26zM27,27H28V28H27zM29,27H30V28H29zM1,28H2V29H1zM7,28H8V29H7zM10,28H11V29H10zM17,28H18V29H17zM18,28H19V29H18zM20,28H21V29H20zM21,28H22V29H21zM22,28H23V29H22zM23,28H24V29H23zM25,28H26V29H25zM28,28H29V29H28zM1,29H2V30H1zM2,29H3V30H2zM3,29H4V30H3zM4,29H5V30H4zM5,29H6V30H5zM6,29H7V30H6zM7,29H8V30H7zM9,29H10V30H9zM11,29H12V30H11zM13,29H14V30H13zM17,29H18V30H17zM21,29H22V30H21zM22,29H23V30H22zM23,29H24V30H23zM24,29H25V30H24zM26,29H27V30H26zM28,29H29V30H28z" fill="#0d0d0d" fill-opacity="1" fill-rule="nonzero" stroke="none"/></svg></div>
     <div style="min-width:0"><p class="k" style="margin:0 0 6px" data-ek>경기도 교육연구회</p><h3 style="margin:0 0 12px;font-size:38px;white-space:nowrap" data-ek>LiNK 연구회</h3>
-      <p class="d" style="font-size:24px;margin:0 0 20px" data-ek>3주마다 모여 AI 수업과 업무 사례를 나눕니다. 회원 가입은 오픈채팅방에서 안내합니다.</p>
+      <p class="d" style="font-size:24px;margin:0 0 20px" data-ek>2~3주마다 모여 AI 수업과 업무 사례를 나눕니다. 회원 가입은 오픈채팅방에서 안내합니다.</p>
       <a class="pill dark" href="https://open.kakao.com/o/gpKbWIki" target="_blank" rel="noopener">회원 가입 바로가기</a><p class="addr">open.kakao.com/o/gpKbWIki</p></div>
   </div>
   </div>
@@ -1240,6 +1241,8 @@ button:focus-visible,.pill:focus-visible{outline:3px solid var(--ok);outline-off
   <span class="sep"></span>
   <button id="tRes" title="참여 결과 (R)"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>결과</button>
   <span class="sep"></span>
+  <button id="tSpot" title="설명 강조 (G)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>강조</button>
+  <button id="tSet" title="연수 설정"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>설정</button>
   <button id="tSide" title="사이드바 접기 (S)"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></button>
   <button id="tEdit" title="편집 (E)"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>편집</button>
   <button id="tFs" title="전체 화면 (F)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
@@ -1283,7 +1286,7 @@ function fmtD(d,c){const y=d.getFullYear(),mo=d.getMonth()+1,da=d.getDate(),w=WD
 const DRE=/\{\{([+-]\d+(?:~\d)?):([A-Za-z])\}\}/g;const DT=t=>t.replace(DRE,(_,a,c)=>fmtD(dAt(a),c));
 {const tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while((n=tw.nextNode()))if(n.nodeValue.indexOf('{{')>-1)n.nodeValue=DT(n.nodeValue);}
 
-const VER='t15';
+const VER='t16';
 const store={get(k,d){try{const v=localStorage.getItem('teacherkit:'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('teacherkit:'+k,JSON.stringify(v))}catch(e){}}};
 const stage=$('#stage');
 const secs=[['start','시작',10],['p1','1 업무·보고서',20],['p2','2 안내·홍보·영상',30],['p3','3 HTML 발표',15],['p4','4 참여형 퀴즈',10],['p5','5 업무 웹앱',20],['mcp','6 연결 MCP',15],['p6','마무리',10]];
@@ -1387,19 +1390,19 @@ $('#tEdit').onclick=()=>editOn(!document.body.classList.contains('editing'));
 $('#eOff').onclick=()=>editOn(false);
 $('#eSlide').onclick=()=>{eds.forEach((el,i)=>{if(slides[cur].contains(el)){el.innerHTML=orig[i];delete saved.m[i]}});store.set('edits',saved);toast('이 장을 처음 내용으로 되돌렸어요')};
 $('#eAll').onclick=()=>{eds.forEach((el,i)=>el.innerHTML=orig[i]);saved={v:VER,m:{}};store.set('edits',saved);toast('전체를 처음 내용으로 되돌렸어요')};
-$('#eHtml').onclick=async e=>{const c=document.documentElement.cloneNode(true);c.querySelector('body').classList.remove('editing');c.querySelectorAll('[contenteditable]').forEach(x=>x.removeAttribute('contenteditable'));c.querySelectorAll('.slide').forEach(x=>x.classList.remove('on'));const ok=await copyText('<!DOCTYPE html>\n'+c.outerHTML);toast(ok?'수정된 HTML을 복사했어요':'복사가 막혔어요')};
+$('#eHtml').onclick=async e=>{const c=document.documentElement.cloneNode(true);c.querySelector('body').classList.remove('editing');c.querySelectorAll('[contenteditable]').forEach(x=>x.removeAttribute('contenteditable'));c.querySelectorAll('.slide').forEach(x=>x.classList.remove('on'));c.querySelectorAll('.kx').forEach(x=>x.remove());const ok=await copyText('<!DOCTYPE html>\n'+c.outerHTML);toast(ok?'수정된 HTML을 복사했어요':'복사가 막혔어요')};
 
 /* 도구 막대 자동 숨김 */
 let idle;function wake(){$('#tbw').classList.remove('idle');clearTimeout(idle);idle=setTimeout(()=>{if(!$('#tpop').classList.contains('on')&&!$('#tbw').matches(':hover'))$('#tbw').classList.add('idle')},2500)}
 addEventListener('pointermove',wake);wake();
 
 /* 참여 결과 */
-const CFG=window.KIT_CONFIG||{};const SESSION=CFG.session||'default';
+const CFG=window.KIT_CONFIG||{};const BASE=CFG.session||'default';let SESSION=BASE;let kitGo;const ready=new Promise(r=>{kitGo=r;setTimeout(r,5000)});
 const apiIn=$('#apiUrl');apiIn.value=store.get('api','');apiIn.addEventListener('change',()=>{store.set('api',apiIn.value.trim());load()});
 const API=()=>store.get('api','')||CFG.api||'';
 function pname(){return($('#pname').value||'').trim()}
 $$('.pname').forEach(i=>{i.value=store.get('pname','');i.addEventListener('input',()=>{$$('.pname').forEach(o=>{if(o!==i)o.value=i.value});store.set('pname',i.value)})});
-async function send(d){const u=API();if(!u)return false;d.name=pname();d.session=SESSION;try{await fetch(u,{method:'POST',mode:'no-cors',body:JSON.stringify(d)});return true}catch(e){return false}}
+async function send(d){const u=API();if(!u)return false;await ready;d.name=pname();d.session=SESSION;try{await fetch(u,{method:'POST',mode:'no-cors',body:JSON.stringify(d)});return true}catch(e){return false}}
 $('#tSend').onclick=async()=>{const t=$('#mine').value.trim();if(!pname()){toast('이름 또는 학교를 먼저 적어 주세요');$('#pname2').focus();return}if(!t){toast('해볼 업무를 적어 주세요');$('#mine').focus();return}
   if(!API()){toast('결과 저장소가 아직 연결되지 않았어요');return}const ok=await send({type:'task',text:t});$('#tLive').textContent=ok?'제출했어요 ✓':'제출하지 못했어요. 다시 눌러 주세요';done['p6-1']=true;store.set('done',done);drawToc()};
 let rTab='quiz',rData=null,rTimer=null,hide=store.get('hide',false),since=store.get('since',0);
@@ -1422,7 +1425,7 @@ function drawLive(){const k=$('#lvKpi');if(!k)return;if(!API()){$('#lvSt').textC
   const top=ps.sort((a,c)=>c[1].s-a[1].s||c[1].n-a[1].n).slice(0,10);
   $('#lvRank').innerHTML=top.length?top.map((p,i)=>'<div><span><em>'+(i+1)+'</em>'+(hide?'참여자 '+(i+1):esc(p[0]||'이름 없음'))+'</span><b>'+p[1].s+' / '+p[1].n+'</b></div>').join(''):'<p class="d">아직 답한 사람이 없어요. 퀴즈를 풀면 바로 올라옵니다.</p>';
   $('#lvSt').textContent='5초마다 자동으로 새로 고칩니다 · '+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit',second:'2-digit'})}
-async function load(){if(!API()){rDraw();$('#rSt').textContent='';return}try{const r=await fetch(API()+'?session='+encodeURIComponent(SESSION));rData=await r.json();$('#rSt').textContent='자동 새로고침 · '+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit',second:'2-digit'})}catch(e){$('#rSt').textContent='불러오지 못했어요. 주소와 배포 설정을 확인해 주세요';const ls=$('#lvSt');if(ls)ls.textContent='결과를 불러오지 못했어요'}rDraw();drawLive()}
+async function load(){if(!API()){rDraw();$('#rSt').textContent='';return}await ready;try{const r=await fetch(API()+'?session='+encodeURIComponent(SESSION));rData=await r.json();$('#rSt').textContent='자동 새로고침 · '+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit',second:'2-digit'})}catch(e){$('#rSt').textContent='불러오지 못했어요. 주소와 배포 설정을 확인해 주세요';const ls=$('#lvSt');if(ls)ls.textContent='결과를 불러오지 못했어요'}rDraw();drawLive()}
 setInterval(()=>{if(slides[cur].querySelector('#lvKpi')&&!$('#res').classList.contains('on'))load()},5000);
 if(CFG.sheet)$$('.sheetlink').forEach(a=>a.href=CFG.sheet);
 function openRes(tab){if(tab)rTab=tab;$$('.res .tabs button').forEach(x=>x.classList.toggle('on',x.dataset.rt===rTab));$('#res').classList.add('on');rDraw();load();clearInterval(rTimer);rTimer=setInterval(load,5000)}
@@ -1450,30 +1453,14 @@ addEventListener('keydown',e=>{const t=e.target;const typing=t.isContentEditable
   else if(k==='f'||k==='F')$('#tFs').click();
   else if(k==='r'||k==='R'){$('#res').classList.contains('on')?closeRes():$('#tRes').click()}
   wake()});
-/* AI 바로 실행 (키는 Apps Script에만 있음) — 채팅처럼 보내고 한 글자씩 */
-function aiMd(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').split('\n').map(l=>{if(/^\s*([-*#]+|\d+\.)?\s*$/.test(l))return '';if(/^#{1,6} /.test(l))return '<p><b>'+l.replace(/^#+ /,'')+'</b></p>';if(/^\s*[-*] /.test(l))return '<p>• '+l.replace(/^\s*[-*] /,'')+'</p>';return l.trim()?'<p>'+l+'</p>':''}).join('')}
-function typeOut(a,txt,th){return new Promise(res=>{let n=0;const step=Math.max(2,Math.round(txt.length/240));(function f(){n=Math.min(txt.length,n+step);const done=n>=txt.length;a.innerHTML=aiMd(txt.slice(0,n))+(done?'<p class="ai-by">실제 답변: Claude Haiku 5.5 · 이 페이지에서 바로 실행</p>':'<span class="cv-caret"></span>');th.scrollTop=th.scrollHeight;if(!done)setTimeout(f,18);else res()})()})}
-async function aiRun(b){const th=document.getElementById(b.dataset.out);const el=document.getElementById(b.dataset.t);let q=(el.value!==undefined?el.value:el.innerText).trim();if(!q)q=el.defaultValue||'위 내용을 요약해줘.';let t=q;if(b.dataset.doc)t=document.getElementById(b.dataset.doc==='1'?'doc':b.dataset.doc).textContent.trim()+'\n\n'+q;
- const hi=th.querySelector('.cv-hi');if(hi)hi.remove();
- th.insertAdjacentHTML('beforeend','<div class="cv-u">'+(b.dataset.doc?'<div class="att"><i>T</i><div><b>영재교육원 선발 공문 (본문복사)</b><small>붙여넣은 텍스트</small></div></div>':'')+'<div class="u">'+esc(q)+'</div></div>');
- const a=document.createElement('div');a.className='cv-a';a.innerHTML='<p class="ai-wait"><i></i><i></i><i></i>&nbsp;생각하는 중…</p>';th.appendChild(a);th.scrollTop=th.scrollHeight;
- if(el.value!==undefined)el.value='';
- const u=API();if(!u){a.innerHTML='<p class="ai-err">AI 연결 주소가 없어요. 직접 붙여넣어 해 보세요.</p>';return}
- b.disabled=true;
- try{const r=await fetch(u,{method:'POST',body:JSON.stringify({type:'ai',session:SESSION,name:pname(),prompt:t})});const j=await r.json();
-  if(!j.ok)a.innerHTML='<p class="ai-err">'+esc(j.error||'AI가 답하지 못했어요.')+'</p>';else await typeOut(a,j.text||'',th)}
- catch(err){a.innerHTML='<p class="ai-err">연결이 안 됐어요. 잠시 뒤 다시 누르거나 직접 붙여넣어 해 보세요.</p>'}
- finally{b.disabled=false;if(el.value!==undefined&&!el.value)el.value=el.defaultValue}}
-document.addEventListener('click',e=>{const b=e.target.closest('.ai-run');if(b&&!b.disabled)aiRun(b)});
-document.addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('cv-in')&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();const b=e.target.closest('.cv').querySelector('.ai-run');if(b&&!b.disabled)aiRun(b)}});
 /* AI 스타일 테마 + 많이 쓰는 AI 투표 */
 const AIN={gpt:'ChatGPT',claude:'Claude',gemini:'Gemini'},AIHI={gpt:'무엇을 도와드릴까요?',claude:'좋은 하루예요, 선생님',gemini:'안녕하세요, 선생님'};
 let vLead='gpt',vData={gpt:0,claude:0,gemini:0};
-function applyAi(){const o=store.get('aiTheme','auto');const t=o==='auto'?vLead:o;document.documentElement.dataset.ai=t;$$('.vote-own button').forEach(b=>b.classList.toggle('on',b.dataset.th===o));const m=$('#cvModel');if(m)m.textContent=AIN[t]+' 스타일';const hi=$('.cv-hi');if(hi)hi.textContent=AIHI[t]}
-function drawVotes(){const tot=vData.gpt+vData.claude+vData.gemini;$$('.vo').forEach(b=>{const n=vData[b.dataset.v]||0;b.querySelector('em').textContent=n+'명';b.querySelector('.vbar i').style.width=(tot?n/tot*100:0)+'%';b.classList.toggle('mine',store.get('myVote','')===b.dataset.v);b.classList.toggle('lead',tot>0&&b.dataset.v===vLead)});const vt=$('#vTot');if(vt)vt.textContent=tot?'참여 '+tot+'명':'아직 참여 전'}
+function applyAi(){const o=store.get('aiTheme','auto');const t=o==='auto'?vLead:o;document.documentElement.dataset.ai=t;$$('.vote-own button').forEach(b=>b.classList.toggle('on',b.dataset.th===o));const m=$('#cvModel');if(m)m.textContent=AIN[t]+' 스타일';const hi=$('.cv-hi');if(hi)hi.textContent=AIHI[t];if(window.kxTheme)window.kxTheme(t)}
+function drawVotes(){const tot=vData.gpt+vData.claude+vData.gemini;$$('.vo').forEach(b=>{const n=vData[b.dataset.v]||0;b.querySelector('em').textContent=n+'명';b.querySelector('.vbar i').style.width=(tot?n/tot*100:0)+'%';b.classList.toggle('mine',store.get('myVote:'+SESSION,'')===b.dataset.v);b.classList.toggle('lead',tot>0&&b.dataset.v===vLead)});const vt=$('#vTot');if(vt)vt.textContent=tot?'참여 '+tot+'명':'아직 참여 전'}
 function setLead(){const e=Object.entries(vData).sort((x,y)=>y[1]-x[1]);if(e[0][1]>0&&!(e[1][1]===e[0][1]&&vData[vLead]===e[0][1]))vLead=e[0][0];applyAi();drawVotes()}
-async function pullVotes(){const u=API();if(!u)return;try{const r=await fetch(u+'?only=votes&session='+encodeURIComponent(SESSION));const j=await r.json();if(j.votes){vData={gpt:+j.votes.gpt||0,claude:+j.votes.claude||0,gemini:+j.votes.gemini||0};setLead()}}catch(err){}}
-document.addEventListener('click',e=>{const b=e.target.closest('.vo');if(b){const prev=store.get('myVote',''),v=b.dataset.v;if(prev===v)return;if(prev&&vData[prev]>0)vData[prev]--;vData[v]++;store.set('myVote',v);let id=store.get('voter','');if(!id){id=Math.random().toString(36).slice(2,10);store.set('voter',id)}send({type:'vote',voter:id,choice:v});setLead();return}
+async function pullVotes(){const u=API();if(!u)return;await ready;try{const r=await fetch(u+'?only=votes&session='+encodeURIComponent(SESSION));const j=await r.json();if(j.votes){vData={gpt:+j.votes.gpt||0,claude:+j.votes.claude||0,gemini:+j.votes.gemini||0};setLead()}}catch(err){}}
+document.addEventListener('click',e=>{const b=e.target.closest('.vo');if(b){const prev=store.get('myVote:'+SESSION,''),v=b.dataset.v;if(prev===v)return;if(prev&&vData[prev]>0)vData[prev]--;vData[v]++;store.set('myVote:'+SESSION,v);let id=store.get('voter','');if(!id){id=Math.random().toString(36).slice(2,10);store.set('voter',id)}send({type:'vote',voter:id,choice:v});setLead();return}
  const t=e.target.closest('.vote-own button');if(t){store.set('aiTheme',t.dataset.th);applyAi()}});
 applyAi();pullVotes();setInterval(()=>{const s=slides[cur];if(s&&s.querySelector('.vote'))pullVotes()},4000);
 /* 출석·만족도 QR (발표 도구) */
@@ -1488,6 +1475,7 @@ $('#qrov').addEventListener('click',e=>{if(e.target.id==='qrov')qrHide()});
 addEventListener('keydown',e=>{const t=e.target;if(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;
  if(e.key==='Escape'&&qrNow){qrHide();return}
  const k=e.key.toLowerCase();if(k==='a'){qrNow==='att'?qrHide():qrShow('att')}else if(k==='m'){qrNow==='sur'?qrHide():qrShow('sur')}});
+window.KITX={$,$$,slides,store,go,API,esc,toast,DT,dAt,TODAY,WD,pname,QRS,done,drawToc,BASE,kitGo,applyAi,get cur(){return cur},get session(){return SESSION},set session(v){SESSION=v},refresh(){drawVotes();pullVotes()}};
 const h0=parseInt((location.hash.match(/^#s(\d+)$/)||[])[1]);go(h0?h0-1:0);
 }
 
@@ -1501,5 +1489,7 @@ const h0=parseInt((location.hash.match(/^#s(\d+)$/)||[])[1]);go(h0?h0-1:0);
 
 {const efS=document.querySelector('.ef')&&document.querySelector('.ef').closest('.slide');if(efS){const sc=()=>{if(!efS.classList.contains('on')||efS.dataset.sc)return;const hc=efS.querySelector('.hc'),p=[...hc.querySelectorAll('p')].find(x=>x.textContent.trim().startsWith('1. 관련'));if(p&&hc.clientHeight){hc.scrollTop+=p.getBoundingClientRect().top-hc.getBoundingClientRect().top-14;efS.dataset.sc=1}};new MutationObserver(sc).observe(efS,{attributes:true,attributeFilter:['class']});setTimeout(sc,300)}}
 </script>
+<script src="replays.js"></script>
+<script src="kit.js"></script>
 </body>
 </html>
