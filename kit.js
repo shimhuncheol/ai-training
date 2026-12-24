@@ -190,7 +190,7 @@ const S = el(`<div class="st-ov" id="stOv" role="dialog" aria-modal="true" aria-
 document.body.append(S); let draft = {};
 const msg = (t, bad) => { $('#stM').textContent = t; $('#stM').classList.toggle('bad', !!bad) };
 const pw = v => { try { if (v !== undefined) sessionStorage.setItem('kitpw', v); return sessionStorage.getItem('kitpw') || '' } catch (e) { return v || '' } };
-function repInfo() { const s = Object.values(saved).find(x => x && x.text); $('#stR').textContent = s ? s.by + ' · ' + kDate(s.at) + ' 저장' : 'Claude Opus 5.6 · 12월 25일 저장 (기본)' }
+function repInfo() { const s = Object.values(saved).find(x => x && x.text); $('#stR').textContent = s ? s.by + ' · ' + kDate(s.at) + ' 저장' : 'Claude Opus 5.6 · 12월 25일 저장' }
 function stOpen() { draft = {}; const s = setup || {}; $('#stSchool').value = s.school || ''; $('#stUrl').value = $('.kx-url').textContent; $('#stPw').value = pw(); $$('.st-q').forEach(q => q.querySelector('img').src = K.QRS[q.dataset.w].img); repInfo(); msg(''); K.applyAi(); S.classList.add('on') }
 $('#tSet').onclick = stOpen; $('#stX').onclick = () => S.classList.remove('on'); S.addEventListener('mousedown', e => { if (e.target === S) S.classList.remove('on') });
 addEventListener('keydown', e => { if (e.key === 'Escape' && S.classList.contains('on')) { S.classList.remove('on'); e.stopImmediatePropagation() } }, true);
