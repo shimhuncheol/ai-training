@@ -427,10 +427,14 @@ button:focus-visible,.pill:focus-visible{outline:3px solid var(--ok);outline-off
 .hpg .ht.ys td.nw2{white-space:normal}
 .ef-l{overflow:auto}
 .hpg{font-size:12.5px;line-height:1.95;padding:26px 30px 30px 44px}
+/* 공문 본문 글꼴: K-에듀파인 본문의 굴림체와 같은 모양을 자료 안에 넣음 (컴퓨터에 깔린 굴림체는 작은 크기에서 획이 깨짐) */
+@font-face{font-family:"KitGulimE";src:url(fonts/edufine-gulim.woff2) format("woff2");font-display:swap}
+.hpg{font-family:"KitGulimE","굴림체","GulimChe",monospace;-webkit-text-stroke:.15px currentColor;letter-spacing:0;font-size:15px;line-height:1.6;padding:26px 24px 30px 30px}
 .hpg .org{font-size:21px;margin-bottom:18px}
-.hpg .ht.ys{font-size:11.5px}
-.hpg .ht.ys th{font-size:12.5px}
-.hpg .ht.sm{font-size:10.5px}
+.hpg .ht.ys{font-size:14px;margin-left:0;width:100%}
+.hpg .ht.ys th{font-size:14.5px}
+.hpg .ht.sm{font-size:12px;margin-left:0;width:100%}
+.hpg .ht th{color:#111}.hpg .ht.sm th{font-size:12px;padding:4px 2px}
 
 /* ===== AI 스타일 테마 (ChatGPT / Claude / Gemini) ===== */
 :root{--acc:#10a37f}

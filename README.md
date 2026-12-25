@@ -63,3 +63,7 @@ script.google.com의 「2026 안성 연수 참여결과」 프로젝트에서 `�
 ## 차곡 작동 영상 (5-2)
 
 `img/chagok-demo.mp4`는 차곡을 실제로 움직여 녹화한 19초 영상입니다. 영상 속 날짜는 녹화한 날 기준이라, 새로 찍으려면 차곡 저장소를 받아 `python3 tools/record_chagok.py <차곡 폴더>`를 실행합니다.
+
+## 6쪽 공문 글꼴
+
+`fonts/edufine-gulim.woff2`는 백묵 굴림을 자주 쓰는 글자로 줄이고 숫자·영문 폭을 반 칸으로 바꾼 글꼴입니다(`fonts/LICENSE-Baekmuk.txt`). 백묵 바탕, 백묵 돋음, 백묵 굴림, 백묵 헤드라인은 김정환의 등록상표입니다.
