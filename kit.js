@@ -180,6 +180,7 @@ const S = el(`<div class="st-ov" id="stOv" role="dialog" aria-modal="true" aria-
   <header><h3>연수 설정</h3><button type="button" id="stX">닫기</button></header>
   <p class="st-n">학교가 바뀔 때 여기만 고치면 됩니다.</p>
   <div class="st-2"><label>학교 이름<input id="stSchool" maxlength="40" placeholder="예: 수원동신초등학교"></label><label>단축 주소<input id="stUrl" maxlength="100"></label></div>
+  <label class="st-c"><input type="checkbox" id="stShort"> 저장할 때 숏.한국에 이 주소를 만들기</label>
   <div class="st-2"><div class="st-q" data-w="att" tabindex="0"><b>출석 QR</b><img alt="출석 QR 미리보기"><span>눌러서 고르거나, 이 칸을 누르고 Ctrl+V</span><input type="file" accept="image/*" hidden></div>
   <div class="st-q" data-w="sur" tabindex="0"><b>만족도 QR</b><img alt="만족도 QR 미리보기"><span>매번 같으면 그대로 두세요</span><input type="file" accept="image/*" hidden></div></div>
   <div class="st-f"><label>강사 비밀번호<input id="stPw" type="password" autocomplete="off" placeholder="모든 컴퓨터에 저장할 때 필요"></label><button type="submit" class="on">저장</button></div>
@@ -191,7 +192,13 @@ document.body.append(S); let draft = {};
 const msg = (t, bad) => { $('#stM').textContent = t; $('#stM').classList.toggle('bad', !!bad) };
 const pw = v => { try { if (v !== undefined) sessionStorage.setItem('kitpw', v); return sessionStorage.getItem('kitpw') || '' } catch (e) { return v || '' } };
 function repInfo() { const s = Object.values(saved).find(x => x && x.text); $('#stR').textContent = s ? s.by + ' · ' + kDate(s.at) + ' 저장' : 'Claude Opus 5.6 · 12월 25일 저장' }
-function stOpen() { draft = {}; const s = setup || {}; $('#stSchool').value = s.school || ''; $('#stUrl').value = $('.kx-url').textContent; $('#stPw').value = pw(); $$('.st-q').forEach(q => q.querySelector('img').src = K.QRS[q.dataset.w].img); repInfo(); msg(''); K.applyAi(); S.classList.add('on') }
+const curUrl = () => $('.kx-url').textContent.trim();
+/* 학교 이름을 적으면 단축 주소도 같은 이름으로 (수원동신초등학교 → 수원동신초) */
+const autoUrl = n => '숏.한국/심훈철/' + n.replace(/\s/g, '').replace(/등학교$|학교$/, '').replace(/[^0-9A-Za-z가-힣_-]/g, '');
+const shortSync = () => { $('#stShort').checked = $('#stUrl').value.trim() !== curUrl() };
+$('#stSchool').addEventListener('input', () => { const n = $('#stSchool').value.trim(); if (n) { $('#stUrl').value = autoUrl(n); shortSync() } });
+$('#stUrl').addEventListener('input', shortSync);
+function stOpen() { $('#stShort').checked = false; draft = {}; const s = setup || {}; $('#stSchool').value = s.school || ''; $('#stUrl').value = $('.kx-url').textContent; $('#stPw').value = pw(); $$('.st-q').forEach(q => q.querySelector('img').src = K.QRS[q.dataset.w].img); repInfo(); msg(''); K.applyAi(); S.classList.add('on') }
 $('#tSet').onclick = stOpen; $('#stX').onclick = () => S.classList.remove('on'); S.addEventListener('mousedown', e => { if (e.target === S) S.classList.remove('on') });
 addEventListener('keydown', e => { if (e.key === 'Escape' && S.classList.contains('on')) { S.classList.remove('on'); e.stopImmediatePropagation() } }, true);
 async function qrFile(f, w) {
@@ -213,12 +220,13 @@ let hotQ = 'att'; $$('.st-q').forEach(q => ['pointerenter', 'focus'].forEach(v =
 document.addEventListener('paste', e => { if (!S.classList.contains('on')) return; const f = [...(e.clipboardData || {}).files || []][0]; if (f) { e.preventDefault(); qrFile(f, hotQ) } });
 async function post(d) { const u = API(); if (!u) throw new Error('결과 저장소 주소가 없어요.'); const r = await fetch(u, { method: 'POST', body: JSON.stringify({ ...d, pw: pw(), session: K.BASE }) }); return r.json() }
 S.querySelector('form').addEventListener('submit', async e => {
-  e.preventDefault(); const old = (setup || {}).school || ''; const n = { ...(setup || {}), ...draft, school: $('#stSchool').value.trim(), url: $('#stUrl').value.trim() || $('.kx-url').textContent, at: Date.now() };
+  e.preventDefault(); const old = (setup || {}).school || '', want = $('#stShort').checked, oldUrl = curUrl(); const n = { ...(setup || {}), ...draft, school: $('#stSchool').value.trim(), url: $('#stUrl').value.trim() || $('.kx-url').textContent, at: Date.now() };
   pw($('#stPw').value); const fresh = () => { if (old !== n.school) { store.set('done', {}); store.set('since', 0) } };
-  if (!pw()) { setup = { ...n, local: 1 }; store.set('setup', setup); applySetup(); fresh(); return msg('이 컴퓨터에 저장했어요. 다른 컴퓨터와 학교별 결과에도 쓰려면 비밀번호를 넣고 다시 저장하세요.') }
+  if (!pw()) { if (want) n.url = oldUrl; setup = { ...n, local: 1 }; store.set('setup', setup); applySetup(); fresh(); return msg((want ? '단축 주소는 비밀번호를 넣어야 만들 수 있어요. ' : '') + '이 컴퓨터에 저장했어요. 다른 컴퓨터와 학교별 결과에도 쓰려면 비밀번호를 넣고 다시 저장하세요.', want) }
   msg('저장하는 중…');
-  try { const j = await post({ type: 'setup', setup: n }); if (!j.ok) { setup = { ...n, local: 1 }; store.set('setup', setup); applySetup(); return msg(j.code === 'nopw' ? '이 컴퓨터에만 저장했어요. Apps Script의 스크립트 속성에 KIT_PASSWORD를 먼저 정해 주세요.' : (j.error || '저장하지 못했어요.') + ' 이 컴퓨터에는 저장했어요.', 1) }
-    setup = j.setup; store.set('setup', setup); K.session = K.BASE + (setup.school ? ':' + setup.school : ''); applySetup(); fresh(); K.refresh(); draft = {}; msg('저장했어요. 어느 컴퓨터에서 열어도 그대로 나옵니다.') }
+  try { const j = await post({ type: 'setup', setup: n, short: want, oldUrl }); if (!j.ok) { if (want) n.url = oldUrl; setup = { ...n, local: 1 }; store.set('setup', setup); applySetup(); return msg(j.code === 'nopw' ? '이 컴퓨터에만 저장했어요. Apps Script의 스크립트 속성에 KIT_PASSWORD를 먼저 정해 주세요.' : (j.error || '저장하지 못했어요.') + ' 이 컴퓨터에는 저장했어요.', 1) }
+    setup = j.setup; store.set('setup', setup); K.session = K.BASE + (setup.school ? ':' + setup.school : ''); applySetup(); fresh(); K.refresh(); draft = {}; const h = j.short; $('#stShort').checked = false; if (h && !h.ok) $('#stUrl').value = curUrl();
+    msg(!h ? '저장했어요. 어느 컴퓨터에서 열어도 그대로 나옵니다.' : !h.ok ? '저장했지만 단축 주소는 못 만들었어요. ' + h.error : h.made ? '저장했어요. ' + h.url + ' 주소도 만들었어요.' : '저장했어요. ' + h.url + ' 는 이미 있는 주소라 그대로 씁니다. 한 번 열어 확인해 주세요.', h && !h.ok) }
   catch (x) { msg('연결이 안 됐어요. 인터넷을 확인하고 다시 눌러 주세요.', 1) }
 });
 $('#stPrep').onclick = async e => {

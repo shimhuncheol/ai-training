@@ -260,6 +260,31 @@ function setupPut_(sh, key, value) {
   sh.getRange(row, 1, 1, 2).setNumberFormat('@').setValues([[key, text]]);
 }
 
+// 숏.한국에 본인 주소를 새로 만듭니다. 키는 스크립트 속성 SHORT_KEY (숏.한국 프로필에서 발급)
+const KIT_PAGE = 'https://shimhuncheol.github.io/ai-training/';
+function short_(url) {
+  const m = String(url || '').trim().match(/^(?:https?:\/\/)?숏\.한국\/([^\/\s]+)\/([0-9A-Za-z가-힣_-]{1,40})\/?$/);
+  if (!m) return { ok: false, error: '주소를 숏.한국/심훈철/학교이름 모양으로 적어 주세요.' };
+  const key = PropertiesService.getScriptProperties().getProperty('SHORT_KEY');
+  if (!key) return { ok: false, code: 'nokey', error: 'Apps Script의 스크립트 속성에 SHORT_KEY(숏.한국 API 키)를 먼저 넣어 주세요.' };
+  try {
+    const res = UrlFetchApp.fetch('https://xn--0p4b.xn--3e0b707e/api/v1/shorten', {
+      method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+      headers: { Authorization: 'Bearer ' + key.trim() },
+      payload: JSON.stringify({ original_url: KIT_PAGE, custom_code: m[2] })
+    });
+    const code = res.getResponseCode();
+    let j = {};
+    try { j = JSON.parse(res.getContentText()); } catch (err) {}
+    if (code === 201 && j.data && !j.data.is_temp) return { ok: true, made: true, url: '숏.한국/' + (j.data.username || m[1]) + '/' + (j.data.code || m[2]) };
+    if (/이미 사용/.test(j.message || '')) return { ok: true, made: false, url: '숏.한국/' + m[1] + '/' + m[2] };
+    if (code === 401) return { ok: false, error: '숏.한국 API 키가 맞지 않아요. 새로 발급해 SHORT_KEY를 바꿔 주세요.' };
+    return { ok: false, error: '숏.한국 답: ' + String(j.message || code).slice(0, 120) };
+  } catch (err) {
+    return { ok: false, error: '숏.한국에 연결하지 못했어요.' };
+  }
+}
+
 function admin_(d) {
   const pw = PropertiesService.getScriptProperties().getProperty('KIT_PASSWORD');
   if (!pw) return { ok: false, code: 'nopw', error: '강사 비밀번호가 아직 정해지지 않았어요.' };
@@ -274,6 +299,9 @@ function admin_(d) {
 
   const base = String(d.session || 'teacher').split(':')[0];
   if (!SESSION_SHEETS[base]) return { ok: false, error: '교사용 연수에서만 쓸 수 있어요.' };
+  // 주소를 못 만들면 전에 쓰던 주소를 그대로 둡니다. (안 열리는 주소가 화면에 나오지 않게)
+  const short = d.short && d.setup ? short_(d.setup.url) : null;
+  if (short) d.setup.url = short.ok ? short.url : String(d.oldUrl || '');
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
@@ -291,7 +319,7 @@ function admin_(d) {
     if (d.replays) Object.keys(d.replays).slice(0, 30).forEach(k => {
       if (/^u\d{2}$/.test(k)) setupPut_(sh, '답변:' + k, d.replays[k]);
     });
-    return Object.assign({ ok: true }, setupRead_(base));
+    return Object.assign({ ok: true, short: short }, setupRead_(base));
   } catch (err) {
     return { ok: false, error: '저장하지 못했어요: ' + err.message };
   } finally {

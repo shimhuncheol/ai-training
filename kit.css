@@ -71,3 +71,4 @@ tr.fx-hot>*{background:var(--mk)}
 .st-p{flex-wrap:nowrap}.st-p>*{white-space:nowrap}.st-p button{font-size:15px;padding-inline:14px}
 @media(prefers-reduced-motion:reduce){#plGo,.pl.on{animation:none}}
 .d>li.fx-hot{box-shadow:0 0 0 4px var(--mk)}
+.st .st-c{flex-direction:row;align-items:center;gap:9px;font-size:15px;color:var(--ink);cursor:pointer}.st .st-c input{width:18px;height:18px;padding:0;margin:0;flex:none}
