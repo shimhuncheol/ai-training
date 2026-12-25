@@ -241,71 +241,13 @@ function spotSet(v) { spot = v; store.set('spot', v); clear(); $('#tSpot').class
 $('#tSpot').onclick = () => { spotSet(!spot); toast(spot ? '마우스를 올린 설명이 또렷해집니다' : '설명 강조를 껐어요') };
 addEventListener('keydown', e => { if (/^(INPUT|TEXTAREA)$/.test(e.target.tagName) || e.target.isContentEditable || e.ctrlKey || e.metaKey) return; if (e.key.toLowerCase() === 'g') $('#tSpot').click() });
 
-/* ===== 장마다 어울리는 움직임 ===== */
-const doc = (x, y, c = '') => `<g class="${c}"><rect class="p" x="${x}" y="${y}" width="46" height="60" rx="6"/><path class="l" d="M${x + 10} ${y + 16}h26M${x + 10} ${y + 28}h26M${x + 10} ${y + 40}h16"/></g>`;
-const cal = (x, y) => `<rect class="p" x="${x}" y="${y}" width="66" height="62" rx="8"/><path class="l" d="M${x} ${y + 18}h66M${x + 18} ${y - 6}v12M${x + 48} ${y - 6}v12"/>`;
-const bub = (x, y, w, h, c) => `<path class="${c}" d="M${x + 10} ${y}h${w - 20}a10 10 0 0 1 10 10v${h - 20}a10 10 0 0 1-10 10h-${w - 36}l-12 12v-12h-4a10 10 0 0 1-10-10v-${h - 20}a10 10 0 0 1 10-10z"/>`;
-const cur = (x, y, c) => `<path class="cur ${c}" d="M${x} ${y}l0 22 6-5 4 9 5-2-4-9 8-1z"/>`;
-const chk = (x, y, d) => `<path class="g dr" style="--d:${d}s" pathLength="1" d="M${x} ${y}l6 7 12-14"/>`;
-const X = [
-/* 표지 */ null,
-/* 강사 */ `<circle class="p" cx="60" cy="46" r="20"/><path class="p" d="M24 104c2-26 18-34 36-34s34 8 36 34z"/>${bub(112, 18, 104, 52, 'f flt')}<path class="lw dr" pathLength="1" d="M130 36h66M130 50h40"/>`,
-/* 뉴스 */ `<rect class="p" x="20" y="16" width="120" height="88" rx="10"/><rect class="f swp" x="34" y="32" width="40" height="30" rx="4"/><path class="l" d="M86 34h40M86 48h40M34 76h92M34 90h60"/><g class="wv"><path class="g" d="M160 60a24 24 0 0 1 0 24"/><path class="g" d="M174 48a42 42 0 0 1 0 48"/><path class="g" d="M190 36a60 60 0 0 1 0 72"/></g>`,
-/* 계단 */ null,
-/* 준비 */ `<rect class="p" x="44" y="20" width="110" height="70" rx="8"/><path class="l" d="M26 102h146"/>${chk(64, 48, .3)}<path class="l" d="M92 48h44"/>${chk(64, 72, .8)}<path class="l" d="M92 72h30"/><circle class="f po" cx="190" cy="40" r="16"/><path class="lw" d="M183 40l5 6 9-11"/>`,
-/* 에듀파인 */ `${doc(40, 30)}<g class="cpy">${doc(40, 30)}</g>${cur(150, 60, 'tap')}`,
-/* 1-1 */ `<rect class="p" x="24" y="66" width="150" height="38" rx="19"/><path class="l" d="M44 85h60"/><circle class="f prs" cx="154" cy="85" r="13"/><path class="lw" d="M154 91v-12M149 84l5-5 5 5"/><g class="cpy2">${doc(76, 2)}</g>${cur(156, 88, 'tap')}`,
-/* 1-2 */ `<path class="l" d="M20 24h70M20 40h70M20 56h70M20 72h70M20 88h50"/><path class="g fun" d="M104 28l30 26v14l-30 26"/><path class="gb dr" style="--d:.5s" pathLength="1" d="M150 42h70"/><path class="gb dr" style="--d:.8s" pathLength="1" d="M150 60h70"/><path class="gb dr" style="--d:1.1s" pathLength="1" d="M150 78h46"/>`,
-/* 1-3 */ `<rect class="p" x="50" y="34" width="120" height="70" rx="8"/><g class="ltr"><rect class="f" x="62" y="14" width="96" height="60" rx="6"/><path class="lw" d="M76 32h68M76 46h48"/></g><path class="p" d="M50 48l60 34 60-34v48a8 8 0 0 1-8 8H58a8 8 0 0 1-8-8z"/>`,
-/* 1-4a */ `${bub(44, 20, 110, 66, 'p')}<g class="flt"><path class="g" d="M86 42a13 13 0 1 1 18 12c-5 2-5 5-5 8"/><circle class="f" cx="99" cy="72" r="3"/></g><path class="l dash" d="M172 40h40M172 56h28"/>`,
-/* 1-4b */ `${doc(26, 24)}${doc(38, 34)}<path class="g dr" style="--d:.4s" pathLength="1" d="M92 60h50"/><circle class="p" cx="176" cy="54" r="26"/><path class="l" d="M195 73l16 16"/><text class="t po" x="176" y="62">1</text>`,
-/* 2-1 */ `<g class="fan f1"><rect class="p" x="84" y="24" width="60" height="76" rx="8"/></g><g class="fan f2"><rect class="p" x="84" y="24" width="60" height="76" rx="8"/></g><g class="fan f3"><rect class="p" x="84" y="24" width="60" height="76" rx="8"/></g><rect class="f" x="84" y="24" width="60" height="76" rx="8"/><path class="lw" d="M96 46h36M96 60h24"/>`,
-/* 2-2 */ `<rect class="p" x="60" y="10" width="84" height="100" rx="8"/><path class="f gro" d="M64 106l24-34 18 20 14-16 20 30z"/><circle class="g po" cx="122" cy="36" r="9"/><path class="g tw" d="M176 26v16M168 34h16M192 66v12M186 72h12"/>`,
-/* 2-3 */ `<rect class="p" x="30" y="16" width="150" height="86" rx="8"/><text class="t big jmp" x="80" y="76">1</text><text class="t big jmp" style="--d:.2s" x="106" y="76">2</text><text class="t big jmp" style="--d:.4s" x="132" y="76">3</text><path class="gb fil" d="M30 102h150"/>`,
-/* 2-4 */ `<rect class="p" x="34" y="44" width="100" height="58" rx="8"/><path class="p" d="M134 62l34-16v54l-34-16z"/><g class="clp"><path class="f" d="M34 38l98-18 3 14-98 18z"/><path class="lw" d="M58 34l8 12M84 29l8 12M110 24l8 12"/></g><circle class="g bln" cx="60" cy="74" r="8"/>`,
-/* 3-1 */ `<rect class="p" x="30" y="14" width="160" height="92" rx="8"/><path class="l" d="M30 32h160"/><path class="g" d="M58 54l-14 14 14 14M88 54l14 14-14 14"/><path class="g" d="M78 50l-10 36"/><path class="gb dr" style="--d:.5s" pathLength="1" d="M122 58h50"/><path class="l dr" style="--d:.9s" pathLength="1" d="M122 76h36"/>`,
-/* 3-2 */ `${bub(20, 14, 92, 46, 'f flt')}<path class="lw" d="M36 32h60M36 44h34"/><rect class="p" x="130" y="34" width="84" height="66" rx="8"/><rect class="chg" x="142" y="48" width="60" height="20" rx="4"/><path class="l" d="M142 84h40"/>`,
-/* 퀴즈 */ null,
-/* 결과 */ `<path class="l" d="M30 104h170"/><rect class="p bx" style="--d:.1s" x="46" y="56" width="28" height="48" rx="4"/><rect class="f bx" style="--d:.3s" x="92" y="22" width="28" height="82" rx="4"/><rect class="p bx" style="--d:.5s" x="138" y="40" width="28" height="64" rx="4"/>`,
-/* 4-1 */ `<circle class="g po" cx="70" cy="58" r="28" style="--d:.2s"/><path class="l dr" style="--d:.7s" pathLength="1" d="M134 34l48 48M182 34l-48 48"/>${cur(78, 66, 'tap')}`,
-/* 차곡 */ `<rect class="p" x="50" y="78" width="120" height="26" rx="6"/><g class="drp" style="--d:.2s"><rect class="p" x="58" y="50" width="104" height="24" rx="6"/></g><g class="drp" style="--d:.6s"><rect class="f" x="66" y="22" width="88" height="24" rx="6"/><path class="lw" d="M80 34l5 5 9-10M104 34h36"/></g>`,
-/* 5-1 */ `${bub(30, 16, 120, 70, 'p')}<path class="l" d="M48 38h84M48 52h84M48 66h40"/><rect class="hl" x="44" y="30" width="92" height="44" rx="4"/>${cur(140, 72, 'drg')}`,
-/* 5-2 */ `<path class="l" d="M16 44h44M16 58h44M16 72h28"/><path class="g fly" d="M72 58h34M96 48l12 10-12 10"/>${cal(130, 30)}<rect class="f po" style="--d:.8s" x="140" y="56" width="14" height="12" rx="3"/><rect class="f po" style="--d:1.1s" x="164" y="72" width="14" height="12" rx="3"/>`,
-/* 5-3 */ `<rect class="p" x="60" y="10" width="110" height="98" rx="10"/><rect class="p" x="72" y="22" width="86" height="20" rx="4"/><g class="drp" style="--d:.3s"><path class="gb" d="M92 58h60"/><circle class="f" cx="78" cy="58" r="5"/></g><g class="drp" style="--d:.6s"><path class="l" d="M92 74h60"/><circle class="p" cx="78" cy="74" r="5"/></g><g class="drp" style="--d:.9s"><path class="l" d="M92 90h40"/><circle class="p" cx="78" cy="90" r="5"/></g>`,
-/* 5-4 */ `<g class="eq"><path class="gb" d="M28 60v0" /><path class="gb e1" d="M30 48v24"/><path class="gb e2" d="M44 34v52"/><path class="gb e3" d="M58 44v32"/><path class="gb e4" d="M72 28v64"/><path class="gb e5" d="M86 50v20"/></g><path class="l" d="M104 60h18"/><rect class="p" x="134" y="26" width="30" height="30" rx="6"/><rect class="p po" style="--d:.5s" x="170" y="26" width="30" height="30" rx="6"/><rect class="p" x="134" y="62" width="30" height="30" rx="6"/><rect class="f po" style="--d:1s" x="170" y="62" width="30" height="30" rx="6"/>`,
-/* 6-0 */ `<path class="l" d="M10 60h44"/><g class="plg"><rect class="p" x="54" y="40" width="40" height="40" rx="8"/><path class="l" d="M94 50h14M94 70h14"/></g><rect class="f" x="138" y="36" width="44" height="48" rx="8"/><path class="lw" d="M146 50h12M146 70h12"/><path class="l" d="M182 60h44"/><path class="g spk" d="M122 34v10M122 78v10M112 44l5 5M112 76l5-5"/>`,
-/* 6-1 */ `<rect class="p" x="60" y="34" width="110" height="52" rx="26"/><rect class="ton" x="60" y="34" width="110" height="52" rx="26"/><circle class="knb" cx="86" cy="60" r="20"/>`,
-/* 6-2 */ `${bub(16, 28, 76, 46, 'f')}<path class="lw" d="M30 46h48M30 58h30"/><path class="g fly" d="M100 56h28M118 46l12 10-12 10"/>${cal(146, 28)}<g class="po" style="--d:.9s">${chk(170, 64, 1)}</g>`,
-/* 6-3 */ `<rect class="p" x="80" y="6" width="62" height="108" rx="12"/><path class="l" d="M102 104h18"/><g class="ntf"><rect class="f" x="58" y="28" width="106" height="30" rx="8"/><path class="lw" d="M72 40h62M72 49h36"/></g><g class="wv"><path class="g" d="M178 34a14 14 0 0 1 0 18"/><path class="g" d="M190 26a26 26 0 0 1 0 34"/></g>`,
-/* 사다리 */ null,
-/* 해볼 업무 */ `<circle class="p" cx="110" cy="62" r="44"/><circle class="p" cx="110" cy="62" r="27"/><circle class="f" cx="110" cy="62" r="10"/><g class="arw"><path class="g" d="M206 6l-90 52"/><path class="g" d="M206 6l-4 16M206 6l-16-2"/></g>`,
-/* 연구회 */ `<path class="l dr" pathLength="1" d="M56 60L110 26 164 60 110 96z"/><path class="l dr" style="--d:.4s" pathLength="1" d="M56 60h108M110 26v70"/><circle class="f po" cx="56" cy="60" r="13"/><circle class="p po" style="--d:.2s" cx="110" cy="26" r="13"/><circle class="f po" style="--d:.4s" cx="164" cy="60" r="13"/><circle class="p po" style="--d:.6s" cx="110" cy="96" r="13"/>`,
-];
-const svg = (i, c = '') => `<svg class="ex ${c}" viewBox="0 0 230 116" aria-hidden="true">${i}</svg>`;
-K.slides.forEach((s, n) => {
-  if (n === 0) { const f = s.querySelector('.full'); f.append(el(svg(`${doc(20, 26, 'flt')}<g class="flt2">${doc(74, 44)}</g><path class="g dash" d="M136 70c30-6 40-30 80-34"/>`, 'cvL')), el(svg(`<rect class="p flt" x="20" y="16" width="70" height="46" rx="8"/><path class="gb dr" pathLength="1" d="M34 32h40"/><path class="l dr" style="--d:.3s" pathLength="1" d="M34 46h26"/><g class="flt2">${cal(120, 34)}<rect class="f po" style="--d:.8s" x="132" y="62" width="14" height="12" rx="3"/></g>${chk(60, 90, 1)}`, 'cvR'))); return }
-  if (!X[n]) return; const g = el(svg(X[n])); const two = s.querySelector('.two'), cap = s.querySelector('.cap4');
-  if (cap) { g.classList.add('sm'); cap.firstElementChild.prepend(g); cap.firstElementChild.classList.add('ex-row'); return }
-  if (two) { const L = two.firstElementChild; g.classList.add('lf'); L.prepend(g); return }
-  if (s.querySelector('#lvKpi')) { g.classList.add('md'); const h = s.querySelector('h2'); h.parentElement.classList.add('ex-row'); h.parentElement.prepend(g); const w = document.createElement('div'); w.append(...[...h.parentElement.children].filter(c => c !== g)); g.after(w); return }
-  g.classList.add('tr'); s.querySelector('.full').append(g);
-});
-/* 왼쪽 설명이 길면 그림을 줄여 넘치지 않게 */
-function fitEx() { const s = K.slides[K.cur], g = s.querySelector('.ex.lf'); if (!g || g.dataset.ok) return; const L = g.parentElement, max = s.clientHeight - 134; g.style.height = ''; let h = 116; while (L.scrollHeight > max && h > 84) { h -= 8; g.style.height = h + 'px' } if (L.scrollHeight > max) { g.style.height = ''; g.classList.replace('lf', 'cor') } g.dataset.ok = 1 }
-/* 제목은 한 줄씩 떠오르게 */
-K.slides.forEach(s => { const L = [...s.querySelectorAll('.two>div:first-child>*, .full>*')]; L.forEach((x, i) => { if (!x.matches('.lad,.ex,.nz-news')) { x.classList.add('in'); x.style.setProperty('--n', Math.min(i, 7)) } }); s.querySelectorAll('.two>div:last-child').forEach(d => (d.matches('.chat') ? [...d.children] : [d]).forEach((x, i) => { x.classList.add('in'); x.style.setProperty('--n', Math.min(i + 2, 9)) })) });
-let lastS = K.slides[K.cur]; new MutationObserver(() => { const s = K.slides[K.cur]; if (s !== lastS) { lastS = s; clear(); shut(); requestAnimationFrame(fitEx) } }).observe($('#slides'), { subtree: true, attributes: true, attributeFilter: ['class'], attributeOldValue: false });
-document.fonts.ready.then(fitEx);
+let lastS = K.slides[K.cur]; new MutationObserver(() => { const s = K.slides[K.cur]; if (s !== lastS) { lastS = s; clear(); shut() } }).observe($('#slides'), { subtree: true, attributes: true, attributeFilter: ['class'], attributeOldValue: false });
 /* 해를 넘겨 길어진 날짜도 한 줄로 */
 $$('#mg .sc b').forEach(b => { b.style.fontSize = Math.min(108, Math.round(1420 / b.textContent.length)) + 'px'; b.style.whiteSpace = 'nowrap' });
 $$('.card h4').forEach(h => h.innerHTML = h.innerHTML.replace(/(\d\.) (?=\d)/g, '$1\u00a0'));
 
-/* ===== AI별 디자인: 계단 색, 입력칸 이름 ===== */
-const RAMP = { gpt: ['#f4f4f4', '#0d0d0d'], claude: ['#f0eee6', '#a34a2c'], gemini: ['#e9eef6', '#0b57d0'] };
-const hx = c => [1, 3, 5].map(i => parseInt(c.substr(i, 2), 16)), lum = c => { const [r, g, b] = c.map(v => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b };
+/* 재생 화면 입력칸에 고른 AI 이름 */
 window.kxTheme = t => {
-  const [a, b] = RAMP[t].map(hx);
-  $$('.lad').forEach(l => { const r = [...l.querySelectorAll('.lad-r')]; r.forEach((x, i) => { const k = i / (r.length - 1), c = a.map((v, j) => Math.round(v + (b[j] - v) * k)); x.style.background = 'rgb(' + c + ')'; x.style.color = lum(c) > .2 ? '#0d0d0d' : '#fff' }) });
   $$('.kx-model').forEach(m => m.textContent = { gpt: 'ChatGPT', claude: 'Claude', gemini: 'Gemini' }[t] + ' 스타일');
 };
 K.applyAi();

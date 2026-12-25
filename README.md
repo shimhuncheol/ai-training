@@ -50,6 +50,6 @@ script.google.com의 「2026 안성 연수 참여결과」 프로젝트에서 `�
 | 파일 | 내용 |
 |---|---|
 | `index.html` | 연수 자료 본문 |
-| `kit.js`, `kit.css` | 답변 재생, 설정, 마우스 강조(G), 장마다 모션그래픽, AI별 디자인 |
+| `kit.js`, `kit.css` | 답변 재생, 설정, 마우스 강조(G) |
 | `replays.js` | 저장된 답변과 설명 포인트 |
 | `apps-script/Code.gs` | 결과 저장, 설정 저장, Haiku 연결 |
