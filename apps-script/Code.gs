@@ -32,7 +32,7 @@ const TEACHER_QUIZ = [
 
 function doPost(e) {
   const req = JSON.parse(e.postData.contents);
-  if (req.type === 'setup' || req.type === 'prep' || req.type === 'key') return out_(admin_(req));
+  if (req.type === 'setup' || req.type === 'prep' || req.type === 'key' || req.type === 'firstpw') return out_(admin_(req));
   if (req.type === 'ai') return out_(ai_(req));   // AI 바로 실행은 잠금 없이 (여러 명 동시 사용)
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
@@ -285,6 +285,21 @@ function short_(url) {
   }
 }
 
+// 비밀번호가 없을 때 한 번만, 아래 시각까지만 연수 페이지의 [설정]에서 정할 수 있습니다.
+const FIRST_PW_UNTIL = Date.parse('Dec 26 2026 23:59:00 GMT+0900');
+function firstPw_(v) {
+  v = String(v || '');
+  if (v.length < 8 || v.length > 60) return { ok: false, error: '비밀번호는 8자 이상으로 정해 주세요.' };
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const props = PropertiesService.getScriptProperties();
+    if (props.getProperty('KIT_PASSWORD')) return { ok: false, error: '비밀번호가 이미 정해져 있어요.' };
+    props.setProperty('KIT_PASSWORD', v);
+    return { ok: true };
+  } finally { lock.releaseLock(); }
+}
+
 // 숏.한국 키를 확인한 뒤 스크립트 속성에 보관합니다. 키는 페이지로 돌려보내지 않습니다.
 function key_(k) {
   const props = PropertiesService.getScriptProperties();
@@ -304,7 +319,9 @@ function key_(k) {
 
 function admin_(d) {
   const pw = PropertiesService.getScriptProperties().getProperty('KIT_PASSWORD');
-  if (!pw) return { ok: false, code: 'nopw', error: '강사 비밀번호가 아직 정해지지 않았어요.' };
+  const first = !pw && Date.now() < FIRST_PW_UNTIL;
+  if (d.type === 'firstpw') return first ? firstPw_(d.pw) : { ok: false, error: pw ? '비밀번호가 이미 정해져 있어요.' : '첫 비밀번호를 정하는 기간이 지났어요. 스크립트 속성에 KIT_PASSWORD를 넣어 주세요.' };
+  if (!pw) return { ok: false, code: 'nopw', first: first, error: '강사 비밀번호가 아직 정해지지 않았어요.' };
   const cache = CacheService.getScriptCache();
   const fails = Number(cache.get('pwfail') || 0);
   if (fails >= 20) return { ok: false, error: '비밀번호를 여러 번 틀렸어요. 한 시간 뒤에 다시 해 주세요.' };

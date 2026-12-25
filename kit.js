@@ -186,11 +186,15 @@ const S = el(`<div class="st-ov" id="stOv" role="dialog" aria-modal="true" aria-
   <div class="st-f"><label>강사 비밀번호<input id="stPw" type="password" autocomplete="off" placeholder="모든 컴퓨터에 저장할 때 필요"></label><button type="submit" class="on">저장</button></div>
   <div class="st-f"><label>숏.한국 API 키 (처음 한 번만)<input id="stKey" type="password" autocomplete="off" placeholder="sk_short_ 로 시작하는 키"></label><button type="button" id="stKeyB">키 저장</button></div>
   <p class="st-m" id="stM" role="status"></p>
+  <button type="button" class="on" id="stFirst" hidden>이 비밀번호로 정하기</button>
   <div class="st-p"><b>실습 답변</b><span id="stR"></span><button type="button" id="stPrep">Haiku로 다시 저장</button><button type="button" id="stBase">기본 답변으로</button></div>
   <div class="st-p"><b>화면 스타일</b><span class="vote-own"><button type="button" data-th="auto">투표 결과대로</button><button type="button" data-th="gpt">ChatGPT</button><button type="button" data-th="claude">Claude</button><button type="button" data-th="gemini">Gemini</button></span></div>
 </form></div>`);
 document.body.append(S); let draft = {};
-const msg = (t, bad) => { $('#stM').textContent = t; $('#stM').classList.toggle('bad', !!bad) };
+/* 비밀번호가 아직 없으면 여기서 바로 정하고, 하던 일을 이어서 합니다 */
+const askFirst = again => { msg('강사 비밀번호가 아직 없어요. 위에 적은 비밀번호를 앞으로 쓸 비밀번호로 정할까요?'); const b = $('#stFirst'); b.hidden = false;
+  b.onclick = async () => { pw($('#stPw').value); b.disabled = true; try { const j = await post({ type: 'firstpw' }); if (j.ok) again(); else { msg(j.error, 1); b.hidden = false } } catch (e) { msg('연결이 안 됐어요. 인터넷을 확인해 주세요.', 1); b.hidden = false } b.disabled = false } };
+const msg = (t, bad) => { $('#stFirst').hidden = true; $('#stM').textContent = t; $('#stM').classList.toggle('bad', !!bad) };
 const pw = v => { try { if (v !== undefined) sessionStorage.setItem('kitpw', v); return sessionStorage.getItem('kitpw') || '' } catch (e) { return v || '' } };
 function repInfo() { const s = Object.values(saved).find(x => x && x.text); $('#stR').textContent = s ? s.by + ' · ' + kDate(s.at) + ' 저장' : 'Claude Opus 5.6 · 12월 25일 저장' }
 const curUrl = () => $('.kx-url').textContent.trim();
@@ -225,7 +229,8 @@ S.querySelector('form').addEventListener('submit', async e => {
   pw($('#stPw').value); const fresh = () => { if (old !== n.school) { store.set('done', {}); store.set('since', 0) } };
   if (!pw()) { if (want) n.url = oldUrl; setup = { ...n, local: 1 }; store.set('setup', setup); applySetup(); fresh(); return msg((want ? '단축 주소는 비밀번호를 넣어야 만들 수 있어요. ' : '') + '이 컴퓨터에 저장했어요. 다른 컴퓨터와 학교별 결과에도 쓰려면 비밀번호를 넣고 다시 저장하세요.', want) }
   msg('저장하는 중…');
-  try { const j = await post({ type: 'setup', setup: n, short: want, oldUrl }); if (!j.ok) { if (want) n.url = oldUrl; setup = { ...n, local: 1 }; store.set('setup', setup); applySetup(); return msg(j.code === 'nopw' ? '이 컴퓨터에만 저장했어요. Apps Script의 스크립트 속성에 KIT_PASSWORD를 먼저 정해 주세요.' : (j.error || '저장하지 못했어요.') + ' 이 컴퓨터에는 저장했어요.', 1) }
+  try { const j = await post({ type: 'setup', setup: n, short: want, oldUrl }); if (j.code === 'nopw' && j.first) return askFirst(() => S.querySelector('button[type=submit]').click());
+    if (!j.ok) { if (want) n.url = oldUrl; setup = { ...n, local: 1 }; store.set('setup', setup); applySetup(); return msg(j.code === 'nopw' ? '이 컴퓨터에만 저장했어요. Apps Script의 스크립트 속성에 KIT_PASSWORD를 먼저 정해 주세요.' : (j.error || '저장하지 못했어요.') + ' 이 컴퓨터에는 저장했어요.', 1) }
     setup = j.setup; store.set('setup', setup); K.session = K.BASE + (setup.school ? ':' + setup.school : ''); applySetup(); fresh(); K.refresh(); draft = {}; const h = j.short; $('#stShort').checked = false; if (h && !h.ok) $('#stUrl').value = curUrl();
     msg(!h ? '저장했어요. 어느 컴퓨터에서 열어도 그대로 나옵니다.' : !h.ok ? '저장했지만 단축 주소는 못 만들었어요. ' + h.error : h.made ? '저장했어요. ' + h.url + ' 주소도 만들었어요.' : '저장했어요. ' + h.url + ' 는 이미 있는 주소라 그대로 씁니다. 한 번 열어 확인해 주세요.', h && !h.ok) }
   catch (x) { msg('연결이 안 됐어요. 인터넷을 확인하고 다시 눌러 주세요.', 1) }
@@ -240,7 +245,7 @@ $('#stKeyB').onclick = async e => {
   pw($('#stPw').value); if (!pw()) return msg('강사 비밀번호를 먼저 넣어 주세요.', 1);
   const i = $('#stKey'), b = e.target; if (!i.value.trim()) return msg('숏.한국 프로필에서 만든 키를 붙여넣어 주세요.', 1);
   b.disabled = true; msg('숏.한국에 확인하는 중이에요.');
-  try { const j = await post({ type: 'key', key: i.value.trim() }); if (!j.ok) msg(j.code === 'nopw' ? 'Apps Script의 스크립트 속성에 KIT_PASSWORD를 먼저 정해 주세요.' : j.error, 1); else { i.value = ''; i.placeholder = '저장됨'; msg('키를 저장했어요.' + (j.name ? ' 숏.한국/' + j.name + '/ 아래에 주소를 만듭니다.' : '')) } }
+  try { const j = await post({ type: 'key', key: i.value.trim() }); if (j.code === 'nopw' && j.first) { b.disabled = false; return askFirst(() => b.click()) } if (!j.ok) msg(j.code === 'nopw' ? 'Apps Script의 스크립트 속성에 KIT_PASSWORD를 먼저 정해 주세요.' : j.error, 1); else { i.value = ''; i.placeholder = '저장됨'; msg('키를 저장했어요.' + (j.name ? ' 숏.한국/' + j.name + '/ 아래에 주소를 만듭니다.' : '')) } }
   catch (err) { msg('연결이 안 됐어요. 인터넷을 확인해 주세요.', 1) }
   b.disabled = false;
 };
