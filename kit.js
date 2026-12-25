@@ -184,6 +184,7 @@ const S = el(`<div class="st-ov" id="stOv" role="dialog" aria-modal="true" aria-
   <div class="st-2"><div class="st-q" data-w="att" tabindex="0"><b>출석 QR</b><img alt="출석 QR 미리보기"><span>눌러서 고르거나, 이 칸을 누르고 Ctrl+V</span><input type="file" accept="image/*" hidden></div>
   <div class="st-q" data-w="sur" tabindex="0"><b>만족도 QR</b><img alt="만족도 QR 미리보기"><span>매번 같으면 그대로 두세요</span><input type="file" accept="image/*" hidden></div></div>
   <div class="st-f"><label>강사 비밀번호<input id="stPw" type="password" autocomplete="off" placeholder="모든 컴퓨터에 저장할 때 필요"></label><button type="submit" class="on">저장</button></div>
+  <div class="st-f"><label>숏.한국 API 키 (처음 한 번만)<input id="stKey" type="password" autocomplete="off" placeholder="sk_short_ 로 시작하는 키"></label><button type="button" id="stKeyB">키 저장</button></div>
   <p class="st-m" id="stM" role="status"></p>
   <div class="st-p"><b>실습 답변</b><span id="stR"></span><button type="button" id="stPrep">Haiku로 다시 저장</button><button type="button" id="stBase">기본 답변으로</button></div>
   <div class="st-p"><b>화면 스타일</b><span class="vote-own"><button type="button" data-th="auto">투표 결과대로</button><button type="button" data-th="gpt">ChatGPT</button><button type="button" data-th="claude">Claude</button><button type="button" data-th="gemini">Gemini</button></span></div>
@@ -234,6 +235,14 @@ $('#stPrep').onclick = async e => {
   try { for (const k of ids) { msg('실습 답변을 새로 받는 중… ' + (Object.keys(out).length + 1) + ' / ' + ids.length); const d = docOf(k), q = document.getElementById(k); const j = await post({ type: 'prep', prompt: (d ? document.getElementById(d).textContent.trim() + '\n\n' : '') + (q.defaultValue || q.innerText).trim() }); if (!j.ok) throw new Error(j.error); out[k] = { by: 'Claude Haiku 5.5', at, text: freeze(j.text) } }
     const j = await post({ type: 'setup', replays: out }); if (!j.ok) throw new Error(j.error); saved = j.replays; store.set('replays', saved); repInfo(); msg('새 답변 ' + ids.length + '개를 저장했어요. 연수 전에 한 번 읽어 보세요.') }
   catch (x) { msg((x.message || '새 답변을 받지 못했어요.') + ' 저장된 답변은 그대로예요.', 1) } b.disabled = false;
+};
+$('#stKeyB').onclick = async e => {
+  pw($('#stPw').value); if (!pw()) return msg('강사 비밀번호를 먼저 넣어 주세요.', 1);
+  const i = $('#stKey'), b = e.target; if (!i.value.trim()) return msg('숏.한국 프로필에서 만든 키를 붙여넣어 주세요.', 1);
+  b.disabled = true; msg('숏.한국에 확인하는 중이에요.');
+  try { const j = await post({ type: 'key', key: i.value.trim() }); if (!j.ok) msg(j.code === 'nopw' ? 'Apps Script의 스크립트 속성에 KIT_PASSWORD를 먼저 정해 주세요.' : j.error, 1); else { i.value = ''; i.placeholder = '저장됨'; msg('키를 저장했어요.' + (j.name ? ' 숏.한국/' + j.name + '/ 아래에 주소를 만듭니다.' : '')) } }
+  catch (err) { msg('연결이 안 됐어요. 인터넷을 확인해 주세요.', 1) }
+  b.disabled = false;
 };
 $('#stBase').onclick = async () => { pw($('#stPw').value); if (!pw()) return msg('강사 비밀번호를 먼저 넣어 주세요.', 1); const o = {}; Object.keys(R.text).forEach(k => o[k] = null); try { const j = await post({ type: 'setup', replays: o }); if (!j.ok) return msg(j.error, 1); saved = j.replays; store.set('replays', saved); repInfo(); msg('기본 답변으로 되돌렸어요.') } catch (e) { msg('연결이 안 됐어요.', 1) } };
 

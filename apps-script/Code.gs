@@ -32,7 +32,7 @@ const TEACHER_QUIZ = [
 
 function doPost(e) {
   const req = JSON.parse(e.postData.contents);
-  if (req.type === 'setup' || req.type === 'prep') return out_(admin_(req));
+  if (req.type === 'setup' || req.type === 'prep' || req.type === 'key') return out_(admin_(req));
   if (req.type === 'ai') return out_(ai_(req));   // AI 바로 실행은 잠금 없이 (여러 명 동시 사용)
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
@@ -266,7 +266,7 @@ function short_(url) {
   const m = String(url || '').trim().match(/^(?:https?:\/\/)?숏\.한국\/([^\/\s]+)\/([0-9A-Za-z가-힣_-]{1,40})\/?$/);
   if (!m) return { ok: false, error: '주소를 숏.한국/심훈철/학교이름 모양으로 적어 주세요.' };
   const key = PropertiesService.getScriptProperties().getProperty('SHORT_KEY');
-  if (!key) return { ok: false, code: 'nokey', error: 'Apps Script의 스크립트 속성에 SHORT_KEY(숏.한국 API 키)를 먼저 넣어 주세요.' };
+  if (!key) return { ok: false, code: 'nokey', error: '아래 숏.한국 키를 먼저 저장해 주세요.' };
   try {
     const res = UrlFetchApp.fetch('https://xn--0p4b.xn--3e0b707e/api/v1/shorten', {
       method: 'post', contentType: 'application/json', muteHttpExceptions: true,
@@ -285,6 +285,23 @@ function short_(url) {
   }
 }
 
+// 숏.한국 키를 확인한 뒤 스크립트 속성에 보관합니다. 키는 페이지로 돌려보내지 않습니다.
+function key_(k) {
+  const props = PropertiesService.getScriptProperties();
+  k = String(k || '').trim();
+  if (!k) return { ok: true, hasKey: !!props.getProperty('SHORT_KEY') };
+  if (!/^sk_short_[\w-]{8,200}$/.test(k)) return { ok: false, error: '숏.한국 키는 sk_short_ 로 시작해요. 다시 복사해 주세요.' };
+  try {
+    const res = UrlFetchApp.fetch('https://xn--0p4b.xn--3e0b707e/api/v1/shorten', { muteHttpExceptions: true, headers: { Authorization: 'Bearer ' + k } });
+    if (res.getResponseCode() !== 200) return { ok: false, error: '숏.한국에서 이 키를 확인하지 못했어요. 새로 발급해 주세요.' };
+    const m = res.getContentText().match(/"username"\s*:\s*"([^"]+)"/);
+    props.setProperty('SHORT_KEY', k);
+    return { ok: true, hasKey: true, name: m ? JSON.parse('"' + m[1] + '"') : '' };
+  } catch (err) {
+    return { ok: false, error: '숏.한국에 연결하지 못했어요.' };
+  }
+}
+
 function admin_(d) {
   const pw = PropertiesService.getScriptProperties().getProperty('KIT_PASSWORD');
   if (!pw) return { ok: false, code: 'nopw', error: '강사 비밀번호가 아직 정해지지 않았어요.' };
@@ -295,6 +312,7 @@ function admin_(d) {
     cache.put('pwfail', String(fails + 1), 3600);
     return { ok: false, code: 'badpw', error: '비밀번호가 맞지 않아요.' };
   }
+  if (d.type === 'key') return key_(d.key);
   if (d.type === 'prep') return ai_({ prompt: d.prompt }, 2500);
 
   const base = String(d.session || 'teacher').split(':')[0];
