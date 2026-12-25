@@ -53,12 +53,12 @@
 
 /* ===== 설명 강조 ===== */
 .fx{transition:opacity .22s,translate .22s,scale .22s,background-color .22s,box-shadow .22s,filter .22s!important}
-.fx-dim{opacity:.34!important}
+.fx-dim{opacity:.42!important}
 .d>li.fx-hot,p.d.fx-hot,.a>p.fx-hot,.note.fx-hot{color:var(--ink);background:var(--mk);box-shadow:0 0 0 10px var(--mk);border-radius:6px}
 .u.fx-hot{scale:1.025;transform-origin:right;box-shadow:0 0 0 3px var(--btn)}
 tr.fx-hot>*{background:var(--mk)}
 :is(h1,h2).fx-hot{scale:1.02;transform-origin:left}
-:is(.card,.mdeck,.mg,.shot,.nz-nt h3,.mc-kb).fx-hot{scale:1.02}
+:is(.card,.mdeck,.mg,.boxc,.club,.go,.go-bar,.vote,.refbox,.mc-node,.mc-plug,.mc-apps>div,.kpi>div,.lad-r).fx-hot{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--btn)}
 :is(.lvb,.lvr>div).fx-hot{background:var(--mk);scale:1.01}
 .mk{transition:background-color .15s}body:not(.nospot) .mk:hover,body:not(.nospot) .mk:hover>*{background-color:#ffe98a!important;color:#111}
 .slide .d>li{padding:2px 0}
@@ -70,3 +70,4 @@ tr.fx-hot>*{background:var(--mk)}
 .slide :is(h1,h2,h3,h4,.d,.u,.card p,.note,.a p,.lad-e,.go-u){word-break:keep-all;overflow-wrap:anywhere}
 .st-p{flex-wrap:nowrap}.st-p>*{white-space:nowrap}.st-p button{font-size:15px;padding-inline:14px}
 @media(prefers-reduced-motion:reduce){#plGo,.pl.on{animation:none}}
+.d>li.fx-hot{box-shadow:0 0 0 4px var(--mk)}

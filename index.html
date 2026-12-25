@@ -269,6 +269,9 @@ button:focus-visible,.pill:focus-visible{outline:3px solid var(--ok);outline-off
 .qr{width:440px;height:440px;background:#fff;border-radius:28px;padding:18px;box-shadow:0 0 0 1px var(--line)}
 .qr svg{display:block;width:100%;height:100%}
 .shot{width:100%;border-radius:20px;box-shadow:0 0 0 1px var(--line),0 12px 36px rgba(0,0,0,.12);display:block}
+.vid{display:block;border-radius:20px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 12px 36px rgba(0,0,0,.12);text-decoration:none;color:var(--ink);background:var(--bub);justify-self:center;width:min(100%,970px)}
+.vid-b{display:flex;align-items:center;gap:8px;height:46px;padding:0 18px;font-size:18px}.vid-b i{width:12px;height:12px;border-radius:50%;background:var(--line)}.vid-b span{margin:0 auto 0 12px;color:var(--mut)}.vid-b b{font-weight:600}
+.vid video{display:block;width:100%;aspect-ratio:1120/940}
 .gm{width:620px;height:860px;display:grid;grid-template-rows:36px auto 30px minmax(0,1fr) 28px auto 28px auto 28px auto 54px;background:#fff;color:#111;border:1px solid #8fb3dc;box-shadow:0 12px 40px rgba(0,0,0,.18);font:15px/1.5 "Noto Sans KR","Malgun Gothic",sans-serif;color-scheme:light}
 .gm-t{background:linear-gradient(#7fb0ea,#6aa2e4);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-size:15px}
 .gm-t .w{letter-spacing:10px;font-size:14px}
@@ -328,12 +331,12 @@ button:focus-visible,.pill:focus-visible{outline:3px solid var(--ok);outline-off
 .mc-apps{display:flex;flex-direction:column;gap:14px}.mc-apps b{font-size:28px}.mc-apps .mc-dim{opacity:.55;border-style:dashed}
 .mc-wire{height:4px;background:var(--line);position:relative;margin:0 10px;overflow:hidden;border-radius:4px}.mc-wire i{position:absolute;top:0;left:-30%;width:30%;height:100%;background:var(--acc);animation:mcw 1.6s linear infinite}@keyframes mcw{to{left:100%}}
 .mc-steps{padding-left:1.2em;margin:0 0 20px;font-size:25px;display:flex;flex-direction:column;gap:10px}
-.mc-dlg{background:#fff;border-radius:26px;box-shadow:0 0 0 1px var(--line),0 20px 50px rgba(0,0,0,.08);padding:34px 38px;display:flex;flex-direction:column;gap:10px}
+.mc-dlg{background:light-dark(#fff,var(--bub));border-radius:26px;box-shadow:0 0 0 1px var(--line),0 20px 50px rgba(0,0,0,.08);padding:34px 38px;display:flex;flex-direction:column;gap:10px}
 .mc-dt{margin:0 0 10px;font-size:30px;font-weight:700}.mc-dlg label{font-size:19px;color:var(--mut);margin-top:6px}
 .mc-in{border:1px solid var(--line);border-radius:14px;padding:14px 18px;font-size:24px;display:flex;justify-content:space-between;align-items:center;gap:12px}.mc-url span{font-family:ui-monospace,Menlo,monospace;font-size:22px}
 .mc-btns{display:flex;justify-content:flex-end;gap:12px;margin-top:16px}.mc-btns span{padding:10px 24px;border-radius:99px;border:1px solid var(--line);font-size:21px}.mc-btns .on{background:#0d0d0d;color:#fff;border-color:#0d0d0d}
 .mc-rep{margin:6px 0 0;font-size:15px;color:var(--mut);text-align:center}
-.mc-res{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px 22px;font-size:21px}.mc-res table{width:100%;border-collapse:collapse}.mc-res td{padding:5px 8px;border-bottom:1px solid var(--line)}.mc-res td:first-child{white-space:nowrap;font-weight:600;width:1%}.mc-res p{margin:10px 0 0}
+.mc-res{background:light-dark(#fff,var(--bub));border:1px solid var(--line);border-radius:20px;padding:16px 22px;font-size:21px}.mc-res table{width:100%;border-collapse:collapse}.mc-res td{padding:5px 8px;border-bottom:1px solid var(--line)}.mc-res td:first-child{white-space:nowrap;font-weight:600;width:1%}.mc-res p{margin:10px 0 0}
 .mc-ok{margin:0;font-size:24px;color:var(--acc);font-weight:700}
 .mc-kt{background:#b2c7da;border-radius:28px;padding:26px 30px;min-height:560px;display:flex;flex-direction:column;align-items:flex-end}
 .mc-kh{align-self:stretch;margin:0 0 22px;font-size:22px;font-weight:700;color:#1f2937}
@@ -375,18 +378,19 @@ button:focus-visible,.pill:focus-visible{outline:3px solid var(--ok);outline-off
 .pill:active,.cp:active{translate:0 0;scale:.97;box-shadow:none}
 .pill.dark:hover{filter:brightness(1.25)}
 .si:hover{translate:4px 0}
-.go:hover,.go-bar:hover,.boxc:hover,.card:hover,.club:hover,.refbox:hover,.kpi:hover{translate:0 -4px;box-shadow:0 14px 34px rgba(0,0,0,.09);border-color:#cfcfcf}
-.u:hover{box-shadow:0 0 0 2px var(--acc)33;background-color:#ececec}
+.go:hover,.go-bar:hover,.boxc:hover,.card:hover,.club:hover,.refbox:hover,.kpi:hover{translate:0 -4px;box-shadow:0 14px 34px rgba(0,0,0,.09)}
+.u:hover{background-color:var(--hov)}
 .att:hover,.chip:hover{translate:0 -2px}
-.shot:hover{scale:1.015;box-shadow:0 0 0 1px var(--line),0 20px 48px rgba(0,0,0,.18)}
+.shot:hover{box-shadow:0 0 0 1px var(--line),0 20px 48px rgba(0,0,0,.18)}
 .qr:hover{scale:1.06;box-shadow:0 0 0 1px var(--line),0 16px 40px rgba(0,0,0,.14)}
+.vid:hover .vid-b b{text-decoration:underline}
 .ladder>div:hover{translate:0 -10px;filter:brightness(.96)}
 .lad-r:hover{translate:14px 0;scale:1.01;box-shadow:0 10px 26px rgba(0,0,0,.14)}
 .mc-node:hover,.mc-apps>div:hover{translate:0 -4px;box-shadow:0 12px 30px rgba(0,0,0,.09)}
 .mc-plug:hover{scale:1.05}
 .mc-dlg:hover,.mc-kt:hover,.mc-res:hover,.nz-nv:hover{translate:0 -3px;box-shadow:0 18px 44px rgba(0,0,0,.12)}
 .nz-rk:hover{translate:6px 0}
-.tb tbody tr:hover,.cmp tbody tr:hover{background-color:#f3f4f6}
+.tb tbody tr:hover,.cmp tbody tr:hover{background-color:var(--bub)}
 .me:hover{translate:0 -2px}
 .composer:hover{box-shadow:0 10px 30px rgba(0,0,0,.10)}
 .club .qr:hover,.qr:hover svg{cursor:zoom-in}
@@ -1061,14 +1065,16 @@ button:focus-visible,.pill:focus-visible{outline:3px solid var(--ok);outline-off
 </div></section>
 
 <!-- 17b 차곡 체험 -->
-<section class="slide" data-sec="p5" data-t="5-2 차곡에 붙여넣기"><div class="two" style="grid-template-columns:4fr 8fr;gap:48px">
+<section class="slide" data-sec="p5" data-t="5-2 차곡에 붙여넣기"><div class="two" style="grid-template-columns:400px minmax(0,1fr);gap:44px">
   <div><p class="k">5-2 · 써 보기</p><h2>붙여넣으면<br>할 일이 됩니다</h2>
     <ol class="d" style="padding-left:1.2em;margin:0 0 16px;font-size:24px">
       <li data-ek>찾아낸 날짜와 할 일 이름 확인하기</li>
       <li data-ek>필요한 것만 체크하고 ✅ 입력</li>
       <li data-ek>📅 할 일 보기에서 달력 확인</li></ol>
     <div class="links"><a class="pill dark" href="https://shimhuncheol.github.io/chagok/" target="_blank" rel="noopener">차곡 열기</a><button class="pill done-b" data-k="p5-1">완료</button></div></div>
-  <div class="widget"><img class="shot" src="img/chagok-msg2.jpg" alt="차곡에 연구회 일정 쪽지를 붙여넣은 정리 결과 화면"></div>
+  <a class="widget vid" href="https://shimhuncheol.github.io/chagok/" target="_blank" rel="noopener" aria-label="차곡 새 창으로 열기">
+    <span class="vid-b"><i></i><i></i><i></i><span>shimhuncheol.github.io/chagok</span><b>눌러서 차곡 열기 ↗</b></span>
+    <video src="img/chagok-demo.mp4" poster="img/chagok-demo.jpg" muted loop playsinline preload="auto" aria-label="쪽지를 붙여넣고, 필요한 일만 입력해, 달력에서 확인하는 차곡 화면"></video></a>
 </div></section>
 
 <!-- 18 5-2 -->
@@ -1339,6 +1345,9 @@ $('#mPrev').onclick=()=>{mi=Math.max(0,mi-1);drawM()};$('#mNext').onclick=()=>{m
 const mgS=$$('#mg .sc');let mgI=0;
 function mgGo(){mgS.forEach((x,j)=>x.classList.toggle('on',j===mgI));$('#mgNo').textContent=(mgI+1)+' / '+mgS.length;const b=$('#mgBar');b.classList.remove('run');void b.offsetWidth;b.classList.add('run');mgI=(mgI+1)%mgS.length}
 mgGo();setInterval(()=>{if(slides[cur]&&slides[cur].contains($('#mg')))mgGo()},3500);
+
+/* 차곡 작동 영상: 이 장을 볼 때만 처음부터 재생 */
+{const v=$('.vid video'),S=v.closest('.slide');const run=()=>{if(S.classList.contains('on')){if(v.paused){v.currentTime=0;v.play().catch(()=>{})}}else v.pause()};new MutationObserver(run).observe(S,{attributes:true,attributeFilter:['class']});run()}
 
 /* 퀴즈 */
 /* k: ox, pick(객관식), cho(초성), text(단답), match(연결) / s: 결과 화면에 보이는 정답 */
