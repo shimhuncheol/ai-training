@@ -97,6 +97,17 @@ th{font-weight:500;color:var(--mut);font-size:20px}
 .ox{display:flex;gap:24px}
 .ox button{flex:1;font:700 80px/1 "Noto Sans KR",sans-serif;height:150px;border-radius:28px;border:1px solid var(--line);background:var(--bub);color:var(--ink);cursor:pointer}
 .ox button:hover{background:var(--hov)}
+.ox button.sel,.qch button.sel{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+#qa button:disabled{cursor:default}#qa .good{background:color-mix(in srgb,var(--ok) 20%,var(--bg))!important;border-color:var(--ok)!important}#qa .bad{background:color-mix(in srgb,var(--red) 16%,var(--bg))!important;border-color:var(--red)!important}
+.qz .q.sm{min-height:0;font-size:38px;margin:8px 0 6px}
+.qch{display:grid;grid-template-columns:1fr 1fr;gap:18px}.qch button{font:inherit;font-size:32px;font-weight:600;padding:26px 30px;border-radius:24px;border:1px solid var(--line);background:var(--bub);color:var(--ink);cursor:pointer;text-align:left;display:flex;gap:18px}.qch button:hover:enabled{background:var(--hov)}.qch em{font-style:normal;color:var(--mut)}
+.qcho{font-size:92px;font-weight:700;letter-spacing:.16em;line-height:1.1;margin:0 0 26px}
+.qtx{display:flex;gap:14px}.qtx input{font-size:32px;padding:18px 26px;border-radius:24px}.qtx .pill{font-size:26px;padding:0 34px;white-space:nowrap}
+.qhp{font-size:22px;color:var(--mut);margin:0 0 14px}
+.qmt{display:grid;grid-template-columns:360px 1fr 360px;grid-template-rows:350px;height:350px}.qmt>div{display:grid;grid-template-rows:repeat(5,1fr);gap:10px}.qmt svg{width:100%;height:350px;overflow:visible}
+.qmt line{stroke:var(--ink);stroke-width:4;vector-effect:non-scaling-stroke;stroke-linecap:round}.qmt line.good{stroke:var(--ok)}.qmt line.bad{stroke:var(--red);stroke-dasharray:2 10}
+.qmt button{padding:0;font:inherit;line-height:1;font-size:26px;font-weight:600;border-radius:16px;border:1.5px solid var(--line);background:var(--bub);color:var(--ink);cursor:pointer}.qmt button:hover:enabled:not(.sel){background:var(--hov)}.qmt button.on{border-color:var(--ink)}.qmt button.sel{background:var(--btn);color:var(--btnk);border-color:var(--btn)}
+.qmtb{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.qmtb .qhp{margin:0}.qmtb .pill:disabled{opacity:.4;cursor:default;translate:none}
 .fb{margin-top:24px;padding:20px 26px;border-radius:20px;font-size:26px;display:none}
 .fb.y{display:block;background:color-mix(in srgb,var(--ok) 16%,var(--bg))}.fb.n{display:block;background:color-mix(in srgb,var(--red) 14%,var(--bg))}
 .qrow{display:flex;justify-content:space-between;align-items:center;font-size:24px;color:var(--mut)}
@@ -956,7 +967,7 @@ button:focus-visible,.pill:focus-visible{outline:3px solid var(--ok);outline-off
     <div class="who"><label for="pname">이름 또는 학교</label><input id="pname" class="pname" placeholder="예: 오남초 4학년 김○○"><span class="live" id="qLive"></span></div>
     <div class="qrow"><span id="qn">문제 1 / 5</span><span>점수 <b id="qs" style="color:var(--ink)">0</b> / 5</span></div>
     <div class="q" id="qq"></div>
-    <div class="ox"><button id="bo">O</button><button id="bx">X</button></div>
+    <div id="qa"></div>
     <div class="fb" id="fb"></div>
     <div class="qrow" style="margin-top:24px"><span></span><span><button class="pill showres" data-tab="quiz">참여 결과</button> <button class="pill" id="qr">처음부터</button> <button class="pill dark" id="qnx">다음 문제</button></span></div>
   </div>
@@ -1330,12 +1341,35 @@ function mgGo(){mgS.forEach((x,j)=>x.classList.toggle('on',j===mgI));$('#mgNo').
 mgGo();setInterval(()=>{if(slides[cur]&&slides[cur].contains($('#mg')))mgGo()},3500);
 
 /* 퀴즈 */
-const qs=[['학생 이름이나 연락처 같은 개인정보는 생성형 AI에 그대로 넣지 않는다.','O','개인정보는 지우거나 가린 뒤 넣는 것이 기본입니다.'],['AI가 써 준 학부모 안내문은 확인하지 않고 바로 보내도 된다.','X','AI는 날짜나 내용을 틀릴 수 있어서, 보내기 전에 원문과 꼭 맞춰 봅니다.'],['NotebookLM은 내가 넣은 자료를 바탕으로 답하고, 근거가 된 부분을 보여 준다.','O','답의 번호를 누르면 자료 속 근거 문장으로 이동합니다.'],['프롬프트는 짧게 쓸수록 언제나 결과가 더 좋다.','X','누가 읽을지, 어떤 모양으로, 얼마나 길게를 한 줄씩 더하면 결과가 좋아집니다.'],['AI로 만든 이미지나 영상을 학교 홍보물에 쓸 때도 저작권과 초상권을 확인한다.','O','특히 실제 학생 얼굴이나 다른 사람의 작품이 들어가지 않았는지 살핍니다.']];
-let qi=0,sc=0,ans=false;
-function drawQ(){$('#qn').textContent='문제 '+(qi+1)+' / '+qs.length;$('#qq').textContent=qs[qi][0];$('#fb').className='fb';ans=false;$('#qs').textContent=sc}
-function pick(a){if(ans)return;if(!pname()){toast('이름 또는 학교를 먼저 적어 주세요');$('#pname').focus();return}ans=true;const ok=a===qs[qi][1];send({type:'quiz',q:qi+1,a,ok});if(ok)sc++;$('#fb').className='fb '+(ok?'y':'n');$('#fb').textContent=(ok?'정답입니다. ':'아쉬워요. 정답은 '+qs[qi][1]+'. ')+'근거: '+qs[qi][2];$('#qs').textContent=sc}
-$('#bo').onclick=()=>pick('O');$('#bx').onclick=()=>pick('X');
-$('#qnx').onclick=()=>{if(qi<qs.length-1){qi++;drawQ()}else{$('#qq').textContent='끝! '+qs.length+'문제 중 '+sc+'개를 맞혔습니다.';$('#fb').className='fb'}};
+/* k: ox, pick(객관식), cho(초성), text(단답), match(연결) / s: 결과 화면에 보이는 정답 */
+const qs=[
+ {k:'ox',q:'생성형 AI는 글뿐만 아니라 이미지와 음악도 생성할 수 있다.',s:'O',w:'글, 이미지, 음악, 영상까지 만들 수 있습니다.'},
+ {k:'pick',q:'인공지능이 사실이 아닌 내용을 그럴듯하게 답변하는 현상은?',o:['할루시네이션','알고리즘','렌더링','파인튜닝'],s:'할루시네이션',w:'그럴듯해도 틀릴 수 있으니, AI 답은 꼭 원문으로 확인합니다.'},
+ {k:'cho',q:'AI에게 입력하는 질문이나 명령',c:'ㅍㄹㅍㅌ',s:'프롬프트',ok:['프롬프트','prompt'],w:'대상, 분량, 모양을 한 줄씩 더하면 답이 좋아집니다.'},
+ {k:'text',q:'AI가 문장을 처리할 때 사용하는 작은 데이터 단위를 무엇이라고 하는가?',s:'토큰',ok:['토큰','token','tokens'],w:'AI는 글을 토큰으로 잘게 나누어 읽고 씁니다.'},
+ {k:'match',q:'AI 서비스와 개발 기업을 알맞게 연결하시오.',l:['ChatGPT','Gemini','Claude','Grok','Firefly'],r:['Adobe','Anthropic','OpenAI','xAI','Google'],m:[2,4,1,3,0],s:'ChatGPT–OpenAI, Gemini–Google, Claude–Anthropic, Grok–xAI, Firefly–Adobe',z:'5개 모두 연결',w:''}];
+let qi=0,sc=0,ans=false,mt=[],ms=-1;
+const qn=t=>String(t).replace(/[\s.,!?()'"]/g,'').toLowerCase();
+function drawQ(){const x=qs[qi],A=$('#qa');$('#qn').textContent='문제 '+(qi+1)+' / '+qs.length;$('#qq').textContent=x.q;$('#qq').classList.toggle('sm',x.k==='match'||x.k==='cho');$('#fb').className='fb';ans=false;$('#qs').textContent=sc;$('#qnx').textContent=qi<qs.length-1?'다음 문제':'결과 보기';mt=[];ms=-1;
+ if(x.k==='ox')A.innerHTML='<div class="ox"><button data-a="O">O</button><button data-a="X">X</button></div>';
+ else if(x.k==='pick')A.innerHTML='<div class="qch">'+x.o.map((o,i)=>'<button data-a="'+o+'"><em>'+(i+1)+'</em>'+o+'</button>').join('')+'</div>';
+ else if(x.k==='match'){A.innerHTML='<div class="qmtb"><p class="qhp">왼쪽 AI 서비스를 선택한 후 오른쪽 기업을 선택하세요.</p><button class="pill dark" data-ok disabled>정답 확인</button></div><div class="qmt"><div>'+x.l.map((t,i)=>'<button data-l="'+i+'">'+t+'</button>').join('')+'</div><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg><div>'+x.r.map((t,i)=>'<button data-r="'+i+'">'+t+'</button>').join('')+'</div></div>'}
+ else A.innerHTML=(x.k==='cho'?'<p class="qcho">'+x.c+'</p>':'')+'<div class="qtx"><input id="qin" aria-label="답" placeholder="답을 적어 주세요" maxlength="30" autocomplete="off"><button class="pill dark" data-ok>확인</button></div>'}
+function drawLink(show){const x=qs[qi],A=$('#qa');A.querySelectorAll('[data-l]').forEach((b,i)=>{b.classList.toggle('sel',i===ms);b.classList.toggle('on',mt[i]!=null);b.setAttribute('aria-pressed',i===ms)});A.querySelectorAll('[data-r]').forEach((b,i)=>b.classList.toggle('on',mt.includes(i)));
+ A.querySelector('svg').innerHTML=x.l.map((_,i)=>mt[i]==null?'':'<line x1="1.5" x2="98.5" y1="'+(i*20+10)+'" y2="'+(mt[i]*20+10)+'" class="'+(show?(mt[i]===x.m[i]?'good':'bad'):'')+'"/>').join('');A.querySelector('[data-ok]').disabled=ans||x.l.some((_,i)=>mt[i]==null)}
+function pick(a,ok){if(ans)return;const x=qs[qi];ans=true;send({type:'quiz',q:qi+1,a,ok});if(ok)sc++;$('#qa').querySelectorAll('button,input').forEach(b=>b.disabled=true);
+ if(x.k==='match'){ms=-1;drawLink(true)}else $('#qa').querySelectorAll('[data-a]').forEach(b=>{if(b.dataset.a===x.s)b.classList.add('good');else if(b.dataset.a===a)b.classList.add('bad')});
+ $('#fb').className='fb '+(ok?'y':'n');$('#fb').textContent=(ok?'정답입니다. ':'아쉬워요. 정답은 '+x.s+'. ')+x.w;$('#qs').textContent=sc}
+function named(){if(pname())return true;toast('이름 또는 학교를 먼저 적어 주세요');$('#pname').focus();return false}
+function okText(){const x=qs[qi],i=$('#qin'),v=i.value.trim();if(!v){toast('답을 적어 주세요');i.focus();return}if(named())pick(v,x.ok.includes(qn(v)))}
+$('#qa').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||ans)return;const x=qs[qi];
+ if(b.dataset.a){if(named())pick(b.dataset.a,b.dataset.a===x.s)}
+ else if(b.dataset.l!=null){const i=+b.dataset.l;ms=ms===i?-1:i;drawLink()}
+ else if(b.dataset.r!=null){if(ms<0){toast('왼쪽 AI 서비스를 먼저 선택하세요');return}const r=+b.dataset.r,o=mt.indexOf(r);if(o>-1)mt[o]=null;mt[ms]=r;ms=-1;drawLink()}
+ else if(x.k==='match'){if(named())pick(x.l.map((t,i)=>t+'–'+x.r[mt[i]]).join(', '),x.m.every((r,i)=>r===mt[i]))}
+ else okText()});
+$('#qa').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='qin'&&!e.isComposing&&!ans){e.preventDefault();okText()}});
+$('#qnx').onclick=()=>{if(qi<qs.length-1){qi++;drawQ()}else{$('#qq').classList.remove('sm');$('#qq').textContent='끝! '+qs.length+'문제 중 '+sc+'개를 맞혔습니다.';$('#qa').innerHTML='';$('#fb').className='fb'}};
 $('#qr').onclick=()=>{qi=0;sc=0;drawQ()};drawQ();
 
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -1414,14 +1448,14 @@ function rDraw(){const b=$('#rBody');$('#rHide').textContent=hide?'이름 보이
   if(rTab==='quiz'){const{L,people}=agg();const ps=Object.entries(people);const avg=ps.length?(ps.reduce((a,p)=>a+p[1].s,0)/ps.length).toFixed(1):'0';
     $('#qLive').innerHTML='응답 <b>'+ps.length+'명</b>';
     b.innerHTML='<div class="kpi"><div><b>'+ps.length+'명</b>참여</div><div><b>'+avg+'점</b>평균 (5점 만점)</div><div><b>'+ps.filter(p=>p[1].s===5).length+'명</b>만점</div></div>'+
-    qs.map((x,i)=>{const r=L.filter(y=>+y.q===i+1);const ok=r.filter(y=>y.ok).length;const pc=r.length?Math.round(ok/r.length*100):0;const o=r.filter(y=>y.a==='O').length;return '<div class="qbar"><div>'+(i+1)+'. '+esc(x[0])+'<small>정답 '+x[1]+' · O '+o+'명 · X '+(r.length-o)+'명</small></div><div class="tr"><i style="width:'+pc+'%"></i></div><div class="pc">'+pc+'%</div></div>'}).join('')+
+    qs.map((x,i)=>{const r=L.filter(y=>+y.q===i+1);const ok=r.filter(y=>y.ok).length;const pc=r.length?Math.round(ok/r.length*100):0;return '<div class="qbar"><div>'+(i+1)+'. '+esc(x.q)+'<small>정답 '+(x.z||x.s)+' · 응답 '+r.length+'명 · 맞힘 '+ok+'명</small></div><div class="tr"><i style="width:'+pc+'%"></i></div><div class="pc">'+pc+'%</div></div>'}).join('')+
     '<div class="rank">'+ps.sort((a,c)=>c[1].s-a[1].s||c[1].n-a[1].n).map((p,i)=>'<div><span>'+nm(p[0],i)+'</span><b>'+p[1].s+' / '+p[1].n+'</b></div>').join('')+'</div>'}
   else{const T=(rData.tasks||[]).filter(r=>r.t>=since).sort((a,c)=>c.t-a.t);$('#tLive').textContent=$('#tLive').textContent||'';
     b.innerHTML='<div class="kpi"><div><b>'+T.length+'건</b>제출</div></div>'+(T.length?'<div class="tasks">'+T.map((r,i)=>'<div>'+esc(r.text)+'<small>'+nm(r.name,i)+'</small></div>').join('')+'</div>':'<p>아직 제출된 업무가 없어요.</p>')}}
 function drawLive(){const k=$('#lvKpi');if(!k)return;if(!API()){$('#lvSt').textContent='결과 저장소가 아직 연결되지 않았어요';return}if(!rData)return;
   const{L,people}=agg();const ps=Object.entries(people);const avg=ps.length?(ps.reduce((a,p)=>a+p[1].s,0)/ps.length).toFixed(1):'0.0';
   k.innerHTML='<div><b>'+ps.length+'명</b>참여</div><div><b>'+avg+'점</b>평균 (5점 만점)</div><div><b>'+ps.filter(p=>p[1].s===5).length+'명</b>만점</div>';
-  $('#lvBars').innerHTML=qs.map((x,i)=>{const r=L.filter(y=>+y.q===i+1);const ok=r.filter(y=>y.ok).length;const pc=r.length?Math.round(ok/r.length*100):0;return '<div class="lvb"><div>'+(i+1)+'. '+esc(x[0])+'<small>정답 '+x[1]+' · 응답 '+r.length+'명</small></div><div class="tr"><i style="width:'+pc+'%"></i></div><div class="pc">'+pc+'%</div></div>'}).join('');
+  $('#lvBars').innerHTML=qs.map((x,i)=>{const r=L.filter(y=>+y.q===i+1);const ok=r.filter(y=>y.ok).length;const pc=r.length?Math.round(ok/r.length*100):0;return '<div class="lvb"><div>'+(i+1)+'. '+esc(x.q)+'<small>정답 '+(x.z||x.s)+' · 응답 '+r.length+'명</small></div><div class="tr"><i style="width:'+pc+'%"></i></div><div class="pc">'+pc+'%</div></div>'}).join('');
   const top=ps.sort((a,c)=>c[1].s-a[1].s||c[1].n-a[1].n).slice(0,10);
   $('#lvRank').innerHTML=top.length?top.map((p,i)=>'<div><span><em>'+(i+1)+'</em>'+(hide?'참여자 '+(i+1):esc(p[0]||'이름 없음'))+'</span><b>'+p[1].s+' / '+p[1].n+'</b></div>').join(''):'<p class="d">아직 답한 사람이 없어요. 퀴즈를 풀면 바로 올라옵니다.</p>';
   $('#lvSt').textContent='5초마다 자동으로 새로 고칩니다 · '+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit',second:'2-digit'})}

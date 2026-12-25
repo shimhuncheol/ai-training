@@ -19,6 +19,16 @@ const SESSION_SHEETS = {
 const QUIZ_SHEET = '퀴즈기록';
 const TASK_SHEET = '해볼업무';
 const VOTE_SHEET = '투표';
+// 교사용 퀴즈 문항을 바꾼 날. 이날 전의 답은 시트에 남기고 점수에서만 뺍니다.
+// 문항을 다시 바꾸면 날짜와 문항을 고치고 '교사용_문항바꾸기'를 한 번 실행하세요.
+const TEACHER_QUIZ_FROM = [2026, 12, 25];
+const TEACHER_QUIZ = [
+  ['생성형 AI는 글뿐만 아니라 이미지와 음악도 생성할 수 있다', 'O'],
+  ['사실이 아닌 내용을 그럴듯하게 답변하는 현상은?', '할루시네이션'],
+  ['ㅍㄹㅍㅌ : AI에게 입력하는 질문이나 명령', '프롬프트'],
+  ['AI가 문장을 처리할 때 사용하는 작은 데이터 단위', '토큰'],
+  ['AI 서비스와 개발 기업 연결하기', '5개 모두 연결']
+];
 
 function doPost(e) {
   const req = JSON.parse(e.postData.contents);
@@ -35,16 +45,22 @@ function doPost(e) {
     }
     const isTask = d.type === 'task';
     const sh = sheet_(isTask ? TASK_SHEET : QUIZ_SHEET, d.session);
-    const who = String(d.name || '이름 없음').slice(0, 40);
+    const who = text_(d.name || '이름 없음', 40);
     if (isTask) {
-      sh.appendRow([new Date(), who, String(d.text || '').slice(0, 1000), d.session || '']);
+      sh.appendRow([new Date(), who, text_(d.text, 1000), d.session || '']);
     } else {
-      sh.appendRow([new Date(), who, Number(d.q) || 0, d.a === 'O' ? 'O' : 'X', d.ok === true, d.session || '']);
+      sh.appendRow([new Date(), who, Number(d.q) || 0, text_(d.a, 120), d.ok === true, d.session || '']);
     }
     return out_({ ok: true });
   } finally {
     lock.releaseLock();
   }
+}
+
+// 참여자가 적은 글이 시트 수식으로 실행되지 않게 합니다.
+function text_(v, n) {
+  const s = String(v || '').slice(0, n);
+  return /^[=+\-@]/.test(s) ? "'" + s : s;
 }
 
 // 발표자 화면(결과 버튼)이 읽어 가는 부분
@@ -57,8 +73,10 @@ function doGet(e) {
     if (!sh || sh.getLastRow() < 2) return [];
     return sh.getRange(2, 1, sh.getLastRow() - 1, sh.getLastColumn()).getValues().filter(r => r[1] !== '');
   };
+  const f = TEACHER_QUIZ_FROM;
+  const from = String(session).split(':')[0] === 'teacher' ? Date.parse(f[0] + '-' + f[1] + '-' + f[2] + ' 00:00 GMT+0900') : 0;
   const quiz = read(QUIZ_SHEET)
-    .filter(r => !session || r[5] === session)
+    .filter(r => (!session || r[5] === session) && new Date(r[0]).getTime() >= from)
     .map(r => ({ t: new Date(r[0]).getTime(), name: r[1], q: r[2], a: r[3], ok: r[4] === true || r[4] === 'TRUE' }));
   const tasks = read(TASK_SHEET)
     .filter(r => !session || r[3] === session)
@@ -69,12 +87,12 @@ function doGet(e) {
 // ▶ 리허설용: 가상 참여자 8명의 답을 넣어 점수판이 채워지는 모습을 미리 봅니다.
 function 시연데이터넣기(session) {
   const sh = sheet_(QUIZ_SHEET, session);
-  const answer = ['O', 'X', 'X', 'O', 'O'];
+  const answer = session === 'teacher' ? TEACHER_QUIZ.map(x => x[1]) : ['O', 'X', 'X', 'O', 'O'];
   const names = ['가온초', '나래초', '다솜초', '라온초', '마루초', '바다초', '사랑초', '아름초'];
   names.forEach((n, i) => {
     for (let q = 1; q <= 5; q++) {
       const ok = Math.random() < 0.55 + i * 0.05;
-      const a = ok ? answer[q - 1] : (answer[q - 1] === 'O' ? 'X' : 'O');
+      const a = ok ? answer[q - 1] : (answer[q - 1] === 'O' ? 'X' : answer[q - 1] === 'X' ? 'O' : '오답');
       sh.appendRow([new Date(), n, q, a, ok, 'rehearsal']);
     }
   });
@@ -91,6 +109,14 @@ function 기록지우기(session) {
 // ▶ 교사용 연수 시트에서 리허설·초기화
 function 교사용_시연데이터넣기() { 시연데이터넣기('teacher'); }
 function 교사용_기록지우기() { 기록지우기('teacher'); }
+
+// ▶ 문항을 바꾼 뒤 한 번: 교사용 시트의 문항 이름과 점수 계산을 새 문항에 맞춥니다. (기록은 지우지 않음)
+function 교사용_문항바꾸기() {
+  const ss = book_('teacher');
+  setupSheet_('teacher');
+  ss.getSheetByName('문항별 정답률').getRange(2, 2, TEACHER_QUIZ.length, 2).setValues(TEACHER_QUIZ);
+  scoreFormulas_(ss);
+}
 
 function sheet_(name, session) {
   const ss = book_(session);
@@ -276,13 +302,16 @@ function admin_(d) {
 // 점수판이 '연수설정' B1의 회차만 모으게 합니다. (다른 학교 기록은 지우지 않고 그대로 남음)
 function scoreFormulas_(ss) {
   const sh = ss.getSheetByName('집계');
-  if (!sh || sh.getRange('A2').getFormula().indexOf(SETUP_SHEET) > -1) return;
+  if (!sh) return;
   const now = "'" + SETUP_SHEET + "'!$B$1", q = "'" + QUIZ_SHEET + "'!";
-  sh.getRange('A2').setFormula('=IFERROR(SORT(UNIQUE(FILTER(' + q + 'B2:B,' + q + 'B2:B<>"",' + q + 'F2:F=' + now + '))),"")');
+  const day = '>=DATE(' + TEACHER_QUIZ_FROM.join(',') + ')';
+  const had = sh.getRange('A2').getFormula();
+  if (had.indexOf(SETUP_SHEET) > -1 && had.replace(/\s/g, '').indexOf(day) > -1) return;
+  sh.getRange('A2').setFormula('=IFERROR(SORT(UNIQUE(FILTER(' + q + 'B2:B,' + q + 'B2:B<>"",' + q + 'F2:F=' + now + ',' + q + 'A2:A' + day + '))),"")');
   const rows = [];
   for (let r = 2; r <= 101; r++) {
     rows.push(['B', 'C', 'D', 'E', 'F'].map(c =>
-      '=IF($A' + r + '="","",IFERROR(LET(f,FILTER(' + q + '$E$2:$E,' + q + '$B$2:$B=$A' + r + ',' + q + '$C$2:$C=' + c + '$1,' + q + '$F$2:$F=' + now + '),IF(INDEX(f,ROWS(f)),"○","×")),""))'));
+      '=IF($A' + r + '="","",IFERROR(LET(f,FILTER(' + q + '$E$2:$E,' + q + '$B$2:$B=$A' + r + ',' + q + '$C$2:$C=' + c + '$1,' + q + '$F$2:$F=' + now + ',' + q + '$A$2:$A' + day + '),IF(INDEX(f,ROWS(f)),"○","×")),""))'));
   }
   sh.getRange('B2:F101').setFormulas(rows);
 }

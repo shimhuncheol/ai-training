@@ -230,7 +230,7 @@ $('#stPrep').onclick = async e => {
 $('#stBase').onclick = async () => { pw($('#stPw').value); if (!pw()) return msg('강사 비밀번호를 먼저 넣어 주세요.', 1); const o = {}; Object.keys(R.text).forEach(k => o[k] = null); try { const j = await post({ type: 'setup', replays: o }); if (!j.ok) return msg(j.error, 1); saved = j.replays; store.set('replays', saved); repInfo(); msg('기본 답변으로 되돌렸어요.') } catch (e) { msg('연결이 안 됐어요.', 1) } };
 
 /* ===== 설명 강조: 마우스를 올린 곳만 또렷하게 ===== */
-const FX = '.d>li,p.d,.u,.a>p,.a tr,.card,.boxc,.note,.refbox,.lad-r,.mc-node,.mc-plug,.mc-apps>div,.mc-res tr,.mc-kb,.mc-in,.club,.go,.go-bar,.vote,.nz-nt h3,.nz-nt .d,.cmp tr,.lvb,.lvr>div,.shot,.qr,.mdeck,.mg,.cv-box,.composer,.qz .q,.ox button,.kpi>div,h1,h2';
+const FX = '.d>li,p.d,.u,.a>p,.a tr,.card,.boxc,.note,.refbox,.lad-r,.mc-node,.mc-plug,.mc-apps>div,.mc-res tr,.mc-kb,.mc-in,.club,.go,.go-bar,.vote,.nz-nt h3,.nz-nt .d,.cmp tr,.lvb,.lvr>div,.shot,.qr,.mdeck,.mg,.cv-box,.composer,.kpi>div,h1,h2';
 const MK = '.ef-info tr,.ef-path tbody tr,.ef-files tr,.hpg p,.hpg .ht tr,.gm-b p>b,.gm-c,.gm-time';
 let spot = store.get('spot', true), hot = null, tmr;
 function spotOn(s, t) { clear(); if (!s || !t) return; hot = t; t.classList.add('fx-hot'); s.classList.add('fx-on'); s.querySelectorAll('.fx').forEach(x => { if (x !== t && !x.contains(t) && !t.contains(x)) x.classList.add('fx-dim') }) }
