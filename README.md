@@ -3,7 +3,7 @@
 교사 대상 AI 업무 실습 연수 자료입니다. 이 저장소의 **메인 자료**이고, 2026 안성 학교관리자 직무연수 자료(관리자용)에서 갈라져 나왔습니다.
 
 - 연수 페이지: https://shimhuncheol.github.io/ai-training/
-  - 특정 장으로 바로 가기: 주소 끝에 `#s번호` (예: 퀴즈 체험 `#s18`)
+  - 특정 장으로 바로 가기: 주소 끝에 `#s번호` (예: 퀴즈 체험 `#s19`)
 - 관리자용(2026 안성, 그대로 보관): https://shimhuncheol.github.io/ai-training/admin/ (`admin/` 폴더)
 - 결과 시트(보기 전용): https://docs.google.com/spreadsheets/d/1nfazKUIj9_vVrPrj1hnHxSA4cOr-6EoAFKRcPC5-KPM/edit?usp=sharing
 
@@ -45,6 +45,14 @@ script.google.com의 「2026 안성 연수 참여결과」 프로젝트에서 `�
 
 - 기본 답변은 `replays.js`에 있습니다. 설정의 **Haiku로 다시 저장**은 글 답변 10개를 새로 받아 시트에 저장합니다.
 - 이미지·영상(2-2, 2-4)은 파일을 `img/replay/`에 넣고 `replays.js`의 `media`에 경로를 적으면 버튼이 나타납니다.
+
+## 2-5 내 사진 영상
+
+사진 12장 → 소리 없는 영상 → 음악 박자에 맞춘 영상 순서로 보여 줍니다.
+
+- 그림을 바꾸려면 `img/photo/01.jpg`~`12.jpg`를, 영상을 바꾸려면 `img/photo-silent.mp4`, `img/photo-music.mp4`를 같은 이름으로 덮어씁니다. 음악이 바뀌면 `index.html`의 `BT`(박자 시각)와 `TAG`의 빠르기도 고칩니다.
+- `img/photo/practice.zip`은 연습용 그림 12장과 음악입니다. 그림과 음악은 모두 이 자료를 위해 새로 만들었습니다.
+- 만든 코드: `tools/photo-video/` (그림 → 음악·박자 분석 → 영상)
 
 ## 파일
 

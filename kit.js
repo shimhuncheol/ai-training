@@ -256,7 +256,7 @@ $('#stBase').onclick = async () => { pw($('#stPw').value); if (!pw()) return msg
 /* ===== 설명 강조: 마우스를 올린 곳만 또렷하게 ===== */
 const FX = '.d>li,p.d,.u,.a>p,.a tr,.card,.boxc,.note,.refbox,.lad-r,.mc-node,.mc-plug,.mc-apps>div,.mc-res tr,.mc-kb,.mc-in,.club,.go,.go-bar,.vote,.nz-nt h3,.nz-nt .d,.cmp tr,.lvb,.lvr>div,.shot,.qr,.mdeck,.mg,.cv-box,.composer,.kpi>div,h1,h2';
 /* 이미지, 영상, 카드처럼 면이 있는 것은 흐리게 하지 않음 (하얗게 떠 보이는 문제) */
-const FACE = '.shot,.vid,.qr,.mdeck,.mg,.card,.club,.go,.go-bar,.boxc,.vote,.refbox,.cv-box,.composer,.u,.lad-r,.mc-node,.mc-plug,.mc-apps>div,.mc-dlg,.mc-kt,.mc-res,.nz-news,.kpi>div';
+const FACE = '.shot,.vid,.pv,.pv-box,.qr,.mdeck,.mg,.card,.club,.go,.go-bar,.boxc,.vote,.refbox,.cv-box,.composer,.u,.lad-r,.mc-node,.mc-plug,.mc-apps>div,.mc-dlg,.mc-kt,.mc-res,.nz-news,.kpi>div';
 const MK = '.ef-info tr,.ef-path tbody tr,.ef-files tr,.hpg p,.hpg .ht tr,.gm-b p>b,.gm-c,.gm-time';
 let spot = store.get('spot', true), hot = null, tmr;
 function spotOn(s, t) { clear(); if (!s || !t) return; hot = t; t.classList.add('fx-hot'); s.classList.add('fx-on'); s.querySelectorAll('.fx').forEach(x => { if (x !== t && !x.contains(t) && !t.contains(x) && !x.matches(FACE) && !x.closest(FACE)) x.classList.add('fx-dim') }) }
