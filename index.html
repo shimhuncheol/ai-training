@@ -371,9 +371,9 @@ button:focus-visible,.pill:focus-visible{outline:3px solid var(--ok);outline-off
 .clubs{display:grid;grid-template-columns:1fr 1fr;gap:36px}.club{display:flex;gap:30px;word-break:keep-all;align-items:center;border:1px solid var(--line);border-radius:32px;padding:34px;background:var(--bub)}.club .addr{margin:14px 0 0;font-size:21px;color:var(--mut);white-space:nowrap}
 .refbox{margin-top:22px;border:1px solid var(--line);border-radius:20px;padding:18px 22px}
 .cmp{width:100%;border-collapse:collapse;font-size:21px;margin-top:8px}
-.pv-two{grid-template-columns:592px 744px;gap:52px}.pv-two h2{margin-bottom:12px}.pv-ol{list-style:none;margin:0 0 16px;padding:0;counter-reset:p}.pv-ol li{counter-increment:p;display:flex;align-items:baseline;gap:12px;font-size:22px;padding:6px 0;border-bottom:1px solid var(--line)}.pv-ol li:before{content:counter(p);font-weight:700;color:var(--mut)}.pv-ol b{white-space:nowrap}.pv-ol span{color:var(--mut);font-size:20px;white-space:nowrap}.pv-ol em{margin-left:auto;font-style:normal;font-weight:600;white-space:nowrap}
-.pv-lim{font-size:18px;margin:0 0 10px}.pv-lim th,.pv-lim td{padding:6px 10px 6px 0!important;line-height:1.4;white-space:nowrap}.pv-two .note{font-size:18px;line-height:1.5;margin:0 0 12px}
-.pv{display:flex;flex-direction:column;gap:12px;width:100%;min-height:776px}
+.pv-two{grid-template-columns:592px 744px;gap:52px}.pv-two h2{margin-bottom:20px}.pv-two .plus{letter-spacing:0;margin-bottom:10px}.pv-ol{list-style:none;margin:0 0 22px;padding:0;counter-reset:p}.pv-ol li{counter-increment:p;display:grid;grid-template-columns:18px 142px 1fr auto;align-items:baseline;column-gap:14px;font-size:22px;line-height:1.55;padding:8px 0;border-bottom:1px solid var(--line)}.pv-ol li:before{content:counter(p);font-weight:700;color:var(--mut)}.pv-ol b{white-space:nowrap}.pv-ol span{color:var(--mut);font-size:20px;white-space:nowrap}.pv-ol em{margin-left:auto;font-style:normal;font-weight:600;white-space:nowrap}
+.pv-lim{font-size:18px;margin:0 0 18px}.pv-lim th,.pv-lim td{padding:8px 16px 8px 0!important;font-size:18px;line-height:1.5;white-space:nowrap}.pv-two .note{font-size:18px;line-height:1.6;margin:0 0 18px}
+.pv{display:flex;flex-direction:column;gap:14px;width:100%;min-height:812px}
 .pv-tabs{display:flex;gap:8px}.pv-tabs button{flex:1;font:inherit;font-size:21px;padding:9px 0;border:0;border-bottom:3px solid var(--line);background:none;color:var(--mut);cursor:pointer}.pv-tabs button.on{color:var(--ink);font-weight:700;border-color:var(--ink)}
 .pv-box{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#111;box-shadow:0 0 0 1px var(--line)}
 .pv-box video{position:absolute;inset:0;width:100%;height:100%;display:none;cursor:pointer}.pv[data-st="2"] #pvV2,.pv[data-st="3"] #pvV3{display:block}
@@ -382,8 +382,8 @@ button:focus-visible,.pill:focus-visible{outline:3px solid var(--ok);outline-off
 .pv-tag{position:absolute;right:14px;top:14px;background:rgba(0,0,0,.72);color:#fff;font-size:18px;line-height:1;padding:9px 13px;border-radius:8px;pointer-events:none}.pv[data-st="1"] .pv-tag{top:auto;bottom:14px}
 .pv[data-st="3"] .pv-box{animation:pvIn .55s cubic-bezier(.2,1.5,.4,1)}@keyframes pvIn{from{transform:scale(.9)}}
 .pv-beat{display:none;gap:5px;height:26px;align-items:center}.pv[data-st="3"] .pv-beat{display:flex}.pv-beat i{flex:1;height:9px;border-radius:3px;background:var(--line);transition:height .25s}.pv-beat i.on{background:var(--ok)}.pv-beat i.now{height:26px;transition:none}
-.pv-ask{display:flex;flex-direction:column;gap:10px}.pv-ask .u{font-size:19px;line-height:1.48;padding:13px 22px;border-radius:24px;max-width:100%}.pv[data-st="1"] #u29,.pv:not([data-st="1"]) #u28,.pv[data-st="1"] .pv-c2,.pv:not([data-st="1"]) .pv-c1{display:none}
-.pv-ask .acts{align-items:center;justify-content:flex-end;gap:12px}
+.pv-ask{display:flex;flex-direction:column;gap:12px}.pv-ask .u{font-size:19px;line-height:1.6;padding:16px 26px;border-radius:24px;max-width:100%}.pv[data-st="1"] #u29,.pv:not([data-st="1"]) #u28,.pv[data-st="1"] .pv-c2,.pv:not([data-st="1"]) .pv-c1{display:none}
+.pv-ask .acts{margin-top:0;align-items:center;justify-content:flex-end;gap:12px}
 @media (prefers-reduced-motion:reduce){.pv[data-st="3"] .pv-box{animation:none}}
 @media(prefers-reduced-motion:reduce){.tb-wrap{transition:none}.mg *{animation:none!important}}
 
