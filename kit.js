@@ -42,8 +42,14 @@ function md(src) {
 let setup = store.get('setup', null), saved = store.get('replays', {});
 const kDate = s => { const m = /^(\d+)-(\d+)-(\d+)/.exec(s || ''); return m ? +m[2] + '월 ' + +m[3] + '일' : '' };
 const baseQR = JSON.parse(JSON.stringify(K.QRS)); baseQR.att.at = '2026-12-23';
+/* 학교별 링크로 열면 저장된 설정보다 그 학교가 먼저. 같은 학교를 [설정]에서 저장하면 그 설정을 씁니다 */
+let PRE = (window.KIT_SCHOOLS || {})[new URLSearchParams(location.search).get('school') || (window.KIT_CONFIG || {}).school] || null;
+const now = () => PRE && (setup || {}).school !== PRE.school ? PRE : setup || {};
+const sess = () => K.BASE + (now().school ? ':' + now().school : '');
+if (PRE && PRE.qr) $('#kxQr').innerHTML = '<svg width="100%" height="100%" viewBox="-1 -1 ' + (PRE.qr[0] + 2) + ' ' + (PRE.qr[0] + 2) + '" shape-rendering="crispEdges"><path d="' + PRE.qr[1] + '"/></svg>';
+if (PRE) K.session = sess();
 function applySetup() {
-  const s = setup || {};
+  const s = now();
   $('#kxSchool').textContent = (s.school ? s.school + ' · ' : '') + '교원 연수 · 실습';
   if (s.url) $$('.kx-url').forEach(e => e.textContent = s.url);
   K.QRS.att = { k: '출석 체크', img: s.attImg || baseQR.att.img, url: s.attImg ? s.attUrl || '' : baseQR.att.url, at: s.attImg ? s.attAt : baseQR.att.at };
@@ -53,7 +59,7 @@ applySetup();
 (async () => {
   try { const u = API(); if (u) { const c = new AbortController(); setTimeout(() => c.abort(), 4500);
     const j = await (await fetch(u + '?only=setup&session=' + encodeURIComponent(K.BASE), { signal: c.signal })).json();
-    if (j.setup) { if (!setup || (j.setup.at || 0) >= (setup.at || 0) || !setup.local) { setup = j.setup; store.set('setup', setup) } if (j.setup.school) K.session = K.BASE + ':' + j.setup.school; applySetup() }
+    if (j.setup) { if (!setup || (j.setup.at || 0) >= (setup.at || 0) || !setup.local) { setup = j.setup; store.set('setup', setup) } if (now().school) K.session = sess(); applySetup() }
     if (j.replays) { saved = j.replays; store.set('replays', saved) } } } catch (e) {}
   K.kitGo(); K.refresh();
 })();
@@ -195,11 +201,11 @@ const pw = v => { try { if (v !== undefined) sessionStorage.setItem('kitpw', v);
 function repInfo() { const s = Object.values(saved).find(x => x && x.text); $('#stR').textContent = s ? s.by + ' · ' + kDate(s.at) + ' 저장' : 'Claude Opus 5.6 · 12월 25일 저장' }
 const curUrl = () => $('.kx-url').textContent.trim();
 /* 학교 이름을 적으면 단축 주소도 같은 이름으로 (수원동신초등학교 → 수원동신초) */
-const autoUrl = n => '숏.한국/심훈철/' + n.replace(/\s/g, '').replace(/등학교$|학교$/, '').replace(/[^0-9A-Za-z가-힣_-]/g, '');
+const autoUrl = n => PRE && n === PRE.school ? PRE.url : '숏.한국/심훈철/' + n.replace(/\s/g, '').replace(/등학교$|학교$/, '').replace(/[^0-9A-Za-z가-힣_-]/g, '');
 const shortSync = () => { $('#stShort').checked = $('#stUrl').value.trim() !== curUrl() };
 $('#stSchool').addEventListener('input', () => { const n = $('#stSchool').value.trim(); if (n) { $('#stUrl').value = autoUrl(n); shortSync() } });
 $('#stUrl').addEventListener('input', shortSync);
-function stOpen() { $('#stShort').checked = false; draft = {}; const s = setup || {}; $('#stSchool').value = s.school || ''; $('#stUrl').value = $('.kx-url').textContent; $('#stPw').value = pw(); $$('.st-q').forEach(q => q.querySelector('img').src = K.QRS[q.dataset.w].img); repInfo(); msg(''); K.applyAi(); S.classList.add('on') }
+function stOpen() { $('#stShort').checked = false; draft = {}; const s = now(); $('#stSchool').value = s.school || ''; $('#stUrl').value = $('.kx-url').textContent; $('#stPw').value = pw(); $$('.st-q').forEach(q => q.querySelector('img').src = K.QRS[q.dataset.w].img); repInfo(); msg(''); K.applyAi(); S.classList.add('on') }
 $('#tSet').onclick = stOpen; $('#stX').onclick = () => S.classList.remove('on'); S.addEventListener('mousedown', e => { if (e.target === S) S.classList.remove('on') });
 addEventListener('keydown', e => { if (e.key === 'Escape' && S.classList.contains('on')) { S.classList.remove('on'); e.stopImmediatePropagation() } }, true);
 async function qrFile(f, w) {
@@ -223,10 +229,11 @@ async function post(d) { const u = API(); if (!u) throw new Error('결과 저장
 S.querySelector('form').addEventListener('submit', async e => {
   e.preventDefault(); const old = (setup || {}).school || '', want = $('#stShort').checked, oldUrl = curUrl(); const n = { ...(setup || {}), ...draft, school: $('#stSchool').value.trim(), url: $('#stUrl').value.trim() || $('.kx-url').textContent, at: Date.now() };
   pw($('#stPw').value); const fresh = () => { if (old !== n.school) { store.set('done', {}); store.set('since', 0) } };
+  if (PRE && n.school !== PRE.school) PRE = null;
   if (!pw()) { if (want) n.url = oldUrl; setup = { ...n, local: 1 }; store.set('setup', setup); applySetup(); fresh(); return msg((want ? '단축 주소는 비밀번호를 넣어야 만들 수 있어요. ' : '') + '이 컴퓨터에 저장했어요. 다른 컴퓨터와 학교별 결과에도 쓰려면 비밀번호를 넣고 다시 저장하세요.', want) }
   msg('저장하는 중…');
   try { const j = await post({ type: 'setup', setup: n, short: want, oldUrl }); if (!j.ok) { if (want) n.url = oldUrl; setup = { ...n, local: 1 }; store.set('setup', setup); applySetup(); return msg(j.code === 'nopw' ? '이 컴퓨터에만 저장했어요. Apps Script의 스크립트 속성에 KIT_PASSWORD를 먼저 정해 주세요.' : (j.error || '저장하지 못했어요.') + ' 이 컴퓨터에는 저장했어요.', 1) }
-    setup = j.setup; store.set('setup', setup); K.session = K.BASE + (setup.school ? ':' + setup.school : ''); applySetup(); fresh(); K.refresh(); draft = {}; const h = j.short; $('#stShort').checked = false; if (h && !h.ok) $('#stUrl').value = curUrl();
+    setup = j.setup; store.set('setup', setup); K.session = sess(); applySetup(); fresh(); K.refresh(); draft = {}; const h = j.short; $('#stShort').checked = false; if (h && !h.ok) $('#stUrl').value = curUrl();
     msg(!h ? '저장했어요. 어느 컴퓨터에서 열어도 그대로 나옵니다.' : !h.ok ? '저장했지만 단축 주소는 못 만들었어요. ' + h.error : h.made ? '저장했어요. ' + h.url + ' 주소도 만들었어요.' : '저장했어요. ' + h.url + ' 는 이미 있는 주소라 그대로 씁니다. 한 번 열어 확인해 주세요.', h && !h.ok) }
   catch (x) { msg('연결이 안 됐어요. 인터넷을 확인하고 다시 눌러 주세요.', 1) }
 });
