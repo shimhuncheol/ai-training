@@ -72,3 +72,67 @@ tr.fx-hot>*{background:var(--mk)}
 @media(prefers-reduced-motion:reduce){#plGo,.pl.on{animation:none}}
 .d>li.fx-hot{box-shadow:0 0 0 4px var(--mk)}
 .st .st-c{flex-direction:row;align-items:center;gap:9px;font-size:15px;color:var(--ink);cursor:pointer}.st .st-c input{width:18px;height:18px;padding:0;margin:0;flex:none}
+
+/* ===== 간격 체계 =====
+   글자: 제목 -.02em, 본문 -.01em, 작은 글자 0. 줄 간격: 제목 1.22, 본문 1.6
+   요소: 붙는 것 12, 같은 묶음 20, 다른 묶음 32, 제목과 본문 판 40 (1920 기준 px) */
+.slide .k{letter-spacing:0;line-height:1.5;margin-bottom:14px}
+.slide h2{line-height:1.22;margin-bottom:24px}
+.slide .plus{display:table;letter-spacing:0;line-height:1.5;margin:0 0 14px;padding:3px 18px}.slide .plus+br{display:none}
+.slide :is(.d,.u,.a,.note,.pill,.boxc,.club,.go,.go-bar,.vote,.lad-r,.cmp,.tb,.nz-nt){letter-spacing:-.01em}
+.slide .d{line-height:1.6;margin-bottom:20px;text-wrap:pretty}
+.slide .d>li{padding:3px 0}
+.slide .note{line-height:1.6;margin:24px 0 0;text-wrap:pretty}
+.slide .links{gap:12px;margin-top:28px}
+.slide .pill{line-height:1.45}
+.slide .boxc li{word-break:keep-all}
+/* 말풍선과 그 버튼은 붙이고, 다음 말풍선과는 띄운다 */
+.slide .chat{gap:12px}.slide .chat>.att+.u{margin-top:0}
+.slide .acts{gap:12px;margin-top:0;align-items:center}
+.slide .chat>.acts+:not(.note){margin-top:20px!important}
+.slide .u{line-height:1.55}
+/* 한 단짜리 장: 작은 제목, 제목, 본문 판 */
+.full>.k:not(:has(+h1)){margin-bottom:-14px}
+.full>h2{margin-bottom:12px!important}.full>h2:has(+.d){margin-bottom:-6px!important}
+.full>.d{margin-block:0!important}.full>h2+.d{margin-bottom:12px!important}
+.slide .qz .who{margin-bottom:22px}
+.slide .club h3{font-size:36px!important}
+
+/* 스타일별 모양 */
+:root[data-ai=claude] .slide h2{line-height:1.3;letter-spacing:-.035em}
+:root[data-ai=claude] .slide .nz-nt h3{font-family:"Nanum Myeongjo",serif;letter-spacing:-.035em}
+:root[data-ai=claude] .slide .pill{border-radius:14px}:root[data-ai=claude] .slide .plus{border-radius:10px;font-family:"Noto Sans KR",sans-serif}
+:root[data-ai=claude] .slide .u{border-radius:22px}
+:root[data-ai=gemini] .slide h2{letter-spacing:-.015em}
+:root[data-ai=gemini] .slide .pill:not(.dark,.done-b.on){background:var(--bub);border-color:transparent}
+:root[data-ai=gemini] .slide .pill:not(.dark,.done-b.on):hover{background:var(--hov)}
+/* 계단 색: ChatGPT는 회색, Claude는 점토색, Gemini는 파랑 */
+
+:root[data-ai=claude]{--l0:#f7ebe3;--l1:#6e2c17}:root[data-ai=gemini]{--l0:#e8f0fe;--l1:#062e6f}
+:root:is([data-ai=claude],[data-ai=gemini]) .lad-r{background:color-mix(in oklab,var(--l0),var(--l1) calc(var(--i)/var(--n)*100%))!important}
+.lad{gap:6px;height:726px;--n:10}.lad4{gap:7px;height:652px;--n:6}
+.lad-r{height:56px}.lad .lad4-r{height:80px}
+.lad-r:last-child{box-shadow:0 12px 30px color-mix(in srgb,var(--acc) 28%,transparent)}
+.slide .links+.links{margin-top:12px}
+.slide .boxc:last-child li{padding-left:1.2em;text-indent:-1.2em}
+.slide .qrow>span:last-child:has(.pill){display:flex;gap:12px}
+/* 2-3: 요청문 그대로 검정 바탕, 흰 글씨, 초록 포인트 */
+.slide .mg{background:#0d0d0d;color:#fff}.slide .mg .no{color:#fff;opacity:.7}
+.slide .two:has(#mg) :is(.d,.u){font-size:23px!important}.slide .two:has(#mg) .u{padding:16px 26px}.slide .two:has(#mg) .chat>.acts+.u{margin-top:10px!important}
+.slide .pv-two :is(.note,.u,.pv-ol,.cmp){letter-spacing:0}
+/* 계단: 가운데 밝기 칸은 검은 글자가 더 잘 읽힌다 */
+.lad4 .lad-r:nth-child(5),#cheat .lad-r:nth-child(7){color:#0d0d0d!important}
+.lad4-r .lad-a,.lad-e{opacity:.95}
+.lad-base{background:repeating-linear-gradient(45deg,var(--line) 0 12px,var(--bub) 12px 24px)}
+:root[data-ai=gemini] .slide :is(.nz-nt,.club,.vote) .pill:not(.dark){background:var(--bg)}
+/* 뉴스 속 흰 카드는 어두운 화면에서도 밝은 색 그대로 */
+.slide .nz-nv{color-scheme:light;color:var(--ink)}
+.slide .mg{--ok:#10a37f}
+/* 실시간 결과: 열 명이 차도 한 장에 */
+.slide .full:has(>.lv){gap:26px!important}
+.lvk{margin-bottom:14px}.lvk b{font-size:64px}
+.lvb{padding:9px 0;font-size:22px;line-height:1.45;word-break:keep-all}
+.lvr div{padding:7px 18px;margin-bottom:7px}
+.slide .qz .q{word-break:keep-all;text-wrap:pretty}
+.slide .nz-ndots button{background:color-mix(in srgb,var(--ink) 28%,transparent)}
+.slide .nz-ndots :is(button.on,button.nz-on,button[aria-current=true]){background:var(--ink)}
